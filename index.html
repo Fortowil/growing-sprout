@@ -12,22 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="Росток">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon.svg">
-    .settings-modal{position:fixed;inset:0;background:rgba(0,0,0,0.75);display:none;align-items:center;justify-content:center;z-index:3000;backdrop-filter:blur(6px);padding:16px}
-  .settings-modal.show{display:flex}
-  .settings-content{background:linear-gradient(180deg,#1e3a2b,#0a1a10);border:2px solid var(--border-hi);border-radius:22px;padding:22px;max-width:420px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.7),0 0 40px rgba(102,187,106,0.2)}
-  .settings-title{font-size:18px;font-weight:800;color:#a5d6a7;margin-bottom:4px}
-  .settings-version{font-size:11px;color:var(--text-mute);margin-bottom:16px}
-  .settings-section{border-top:1px solid var(--border);padding-top:14px;margin-top:14px}
-  .settings-section h3{margin:0 0 8px;font-size:13px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px}
-  .settings-row{display:flex;justify-content:space-between;font-size:12px;color:var(--text-dim);padding:4px 0}
-  .settings-row b{color:#c8e6c9}
-  .settings-btn{width:100%;padding:11px;border-radius:11px;border:none;font-weight:700;font-size:13px;cursor:pointer;margin-top:8px;transition:filter 0.15s,transform 0.1s}
-  .settings-btn:hover:not(:disabled){filter:brightness(1.15)}
-  .settings-btn:active:not(:disabled){transform:scale(0.97)}
-  .settings-btn.primary{background:linear-gradient(180deg,#7ede7e 0%,#43a047 40%,#2e7d32 60%,#1b5e20 100%);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,0.35) inset,0 -2px 0 rgba(0,0,0,0.2) inset}
-  .settings-btn.danger{background:linear-gradient(180deg,#ef5350 0%,#c62828 40%,#8e0000 60%,#4a0000 100%);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,0.3) inset,0 -2px 0 rgba(0,0,0,0.2) inset}
-  .settings-btn.close{background:linear-gradient(180deg,#2f5f40,#1a3f28);color:var(--text-dim);border:1px solid var(--border-hi)}
-  .settings-btn:disabled{opacity:0.4;cursor:not-allowed}
+ 
 <style>
   :root { --bg-1: #0a1a10; --bg-2: #1e3a2b; --surface: #102a1c; --surface-2: #173a26; --border: #1f4a33; --border-hi: #2e7d52; --green: #66bb6a; --green-dark: #43a047; --gold: #ffd54f; --gold-dark: #ffb300; --red: #ef9a9a; --red-dark: #c62828; --text: #e8f5e9; --text-dim: #81c784; --text-mute: #6aa17a; --purple: #ba68c8; }
   * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -249,6 +234,23 @@
   .chest-btn:disabled { opacity: 0.5; cursor: default; }
   .hint { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%) translateY(20px); background: linear-gradient(180deg, #2b5a3d, #12291c); border: 1px solid var(--green); border-radius: 14px; padding: 11px 18px; font-size: 12px; color: var(--text); font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.15) inset, 0 4px 12px rgba(102,187,106,0.3); z-index: 1500; opacity: 0; transition: all 0.4s cubic-bezier(.34,1.56,.64,1); max-width: 85vw; text-align: center; pointer-events: none; text-shadow: 0 1px 2px rgba(0,0,0,0.4); }
   .hint.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      /* ===== SETTINGS MODAL v1.1.0 ===== */
+  .settings-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; z-index: 3000; backdrop-filter: blur(6px); padding: 16px; }
+  .settings-modal.show { display: flex; }
+  .settings-content { background: linear-gradient(180deg, #1e3a2b, #0a1a10); border: 2px solid var(--border-hi); border-radius: 22px; padding: 22px; max-width: 420px; width: 100%; max-height: 88vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 40px rgba(102,187,106,0.2); }
+  .settings-title { font-size: 18px; font-weight: 800; color: #a5d6a7; margin-bottom: 4px; }
+  .settings-version { font-size: 11px; color: var(--text-mute); margin-bottom: 16px; }
+  .settings-section { border-top: 1px solid var(--border); padding-top: 14px; margin-top: 14px; }
+  .settings-section h3 { margin: 0 0 8px; font-size: 13px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
+  .settings-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-dim); padding: 4px 0; }
+  .settings-row b { color: #c8e6c9; }
+  .settings-btn { width: 100%; padding: 11px; border-radius: 11px; border: none; font-weight: 700; font-size: 13px; cursor: pointer; margin-top: 8px; transition: filter 0.15s, transform 0.1s; }
+  .settings-btn:hover:not(:disabled) { filter: brightness(1.15); }
+  .settings-btn:active:not(:disabled) { transform: scale(0.97); }
+  .settings-btn.primary { background: linear-gradient(180deg, #7ede7e 0%, #43a047 40%, #2e7d32 60%, #1b5e20 100%); color: #fff; box-shadow: 0 1px 0 rgba(255,255,255,0.35) inset, 0 -2px 0 rgba(0,0,0,0.2) inset; }
+  .settings-btn.danger { background: linear-gradient(180deg, #ef5350 0%, #c62828 40%, #8e0000 60%, #4a0000 100%); color: #fff; box-shadow: 0 1px 0 rgba(255,255,255,0.3) inset, 0 -2px 0 rgba(0,0,0,0.2) inset; }
+  .settings-btn.close { background: linear-gradient(180deg, #2f5f40, #1a3f28); color: var(--text-dim); border: 1px solid var(--border-hi); }
+  .settings-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 </style>
 </head>
 <body>
