@@ -12,6 +12,22 @@
 <meta name="apple-mobile-web-app-title" content="Росток">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
 <link rel="apple-touch-icon" href="./icon.svg">
+    .settings-modal{position:fixed;inset:0;background:rgba(0,0,0,0.75);display:none;align-items:center;justify-content:center;z-index:3000;backdrop-filter:blur(6px);padding:16px}
+  .settings-modal.show{display:flex}
+  .settings-content{background:linear-gradient(180deg,#1e3a2b,#0a1a10);border:2px solid var(--border-hi);border-radius:22px;padding:22px;max-width:420px;width:100%;max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.7),0 0 40px rgba(102,187,106,0.2)}
+  .settings-title{font-size:18px;font-weight:800;color:#a5d6a7;margin-bottom:4px}
+  .settings-version{font-size:11px;color:var(--text-mute);margin-bottom:16px}
+  .settings-section{border-top:1px solid var(--border);padding-top:14px;margin-top:14px}
+  .settings-section h3{margin:0 0 8px;font-size:13px;color:var(--text-dim);text-transform:uppercase;letter-spacing:1px}
+  .settings-row{display:flex;justify-content:space-between;font-size:12px;color:var(--text-dim);padding:4px 0}
+  .settings-row b{color:#c8e6c9}
+  .settings-btn{width:100%;padding:11px;border-radius:11px;border:none;font-weight:700;font-size:13px;cursor:pointer;margin-top:8px;transition:filter 0.15s,transform 0.1s}
+  .settings-btn:hover:not(:disabled){filter:brightness(1.15)}
+  .settings-btn:active:not(:disabled){transform:scale(0.97)}
+  .settings-btn.primary{background:linear-gradient(180deg,#7ede7e 0%,#43a047 40%,#2e7d32 60%,#1b5e20 100%);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,0.35) inset,0 -2px 0 rgba(0,0,0,0.2) inset}
+  .settings-btn.danger{background:linear-gradient(180deg,#ef5350 0%,#c62828 40%,#8e0000 60%,#4a0000 100%);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,0.3) inset,0 -2px 0 rgba(0,0,0,0.2) inset}
+  .settings-btn.close{background:linear-gradient(180deg,#2f5f40,#1a3f28);color:var(--text-dim);border:1px solid var(--border-hi)}
+  .settings-btn:disabled{opacity:0.4;cursor:not-allowed}
 <style>
   :root { --bg-1: #0a1a10; --bg-2: #1e3a2b; --surface: #102a1c; --surface-2: #173a26; --border: #1f4a33; --border-hi: #2e7d52; --green: #66bb6a; --green-dark: #43a047; --gold: #ffd54f; --gold-dark: #ffb300; --red: #ef9a9a; --red-dark: #c62828; --text: #e8f5e9; --text-dim: #81c784; --text-mute: #6aa17a; --purple: #ba68c8; }
   * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
@@ -284,6 +300,7 @@
     <h1>🌱 Растущий росток</h1>
     <div class="header-btns">
       <button class="install-btn" id="installBtn">📲 Установить</button>
+            <button class="sound-toggle" id="settingsBtn" title="Настройки">⚙️</button>
       <button class="sound-toggle" id="soundToggle" title="Звук">🔊</button>
     </div>
   </div>
@@ -330,6 +347,31 @@
   <div class="tab-content" id="tab-prestige"><div id="prestigeBox"></div></div>
 </div>
 <div class="toast" id="toast"></div>
+  <div class="settings-modal" id="settingsModal">
+  <div class="settings-content">
+    <div class="settings-title">⚙️ Настройки</div>
+    <div class="settings-version">Растущий росток — версия <span id="settingsVersion">1.1.0</span></div>
+
+    <div class="settings-section">
+      <h3>📴 Оффлайн-режим</h3>
+      <div class="settings-row"><span>Уровень сборщика:</span><b id="offLevel">0</b></div>
+      <div class="settings-row"><span>Доход в час:</span><b id="offRate">0 💰</b></div>
+      <div class="settings-row"><span>Максимум за сессию:</span><b id="offMax">0 💰</b></div>
+      <div class="settings-row"><span>Лимит времени:</span><b>8 часов</b></div>
+      <div class="settings-row"><span>Всего заработано оффлайн:</span><b id="offTotal">0 💰</b></div>
+      <button class="settings-btn primary" id="offUpgradeBtn">Улучшить</button>
+    </div>
+
+    <div class="settings-section">
+      <h3>⚠️ Опасная зона</h3>
+      <button class="settings-btn danger" id="resetBtn">Сбросить весь прогресс</button>
+    </div>
+
+    <div class="settings-section">
+      <button class="settings-btn close" id="closeSettingsBtn">Закрыть</button>
+    </div>
+  </div>
+</div>
 <div class="chest-modal" id="chestModal">
   <div class="chest-content">
     <div class="chest-emoji" id="chestEmoji">🎁</div>
@@ -341,6 +383,10 @@
 
 <script>
 const TICK_MS = 1000;
+  const VERSION = '1.1.0';
+const OFFLINE_MAX_HOURS = 8;
+const OFFLINE_BASE_RATE = 100; // монет в час за уровень
+const OFFLINE_MIN_MS = 60000;  // минимум 1 минута
 const START_BALANCE = 1500;
 const MIN_BET = 5;
 const PRESTIGE_THRESHOLD = 5000;
@@ -446,6 +492,7 @@ const COIN_SKILLS = [
   { id: 'hunter', name: 'Кладоискатель', icon: '🗺️', desc: '+3% к шансу сундука за уровень.', max: 5, costs: [800, 2500, 6000, 14000, 30000], effectLabel: l => `Шанс сундука: ${Math.round((CHEST_CHANCE + l * 0.03) * 100)}%` },
   { id: 'patience', name: 'Терпение', icon: '⏱️', desc: '+2 сек к окну комбо за уровень.', max: 5, costs: [600, 2000, 5000, 12000, 25000], effectLabel: l => `Окно комбо: ${(COMBO_WINDOW + l * 2000) / 1000} сек` },
   { id: 'rush', name: 'Рывок', icon: '🚀', desc: '10% шанс пропустить стадию за уровень.', max: 5, costs: [2000, 5000, 12000, 25000, 50000], effectLabel: l => `Шанс рывка: ${l * 10}%` },
+  { id: 'offline', name: 'Оффлайн-сборщик', icon: '📴', desc: '+100 монет в час в оффлайне за уровень. Максимум 8 часов.', max: 10, costs: [800, 2000, 5000, 12000, 28000, 65000, 150000, 350000, 800000, 1800000], effectLabel: l => l ? `${l * OFFLINE_BASE_RATE} 💰/час (макс. ${l * OFFLINE_BASE_RATE * OFFLINE_MAX_HOURS})` : 'Не активен' },
 ];
 
 const SHOP_ITEMS = [
@@ -556,7 +603,7 @@ function defaultState() {
     prestige: 0, prestigePoints: 0, prestigeShards: 0, runEarnings: 0,
     unlockedPlots: 1, plots, unlockedPlants: ['common'],
     skills: { hardiness: 0, yield: 0, selection: 0, insurance: 0, intuition: 0, speed: 0, autoHarvest: 0, autoPlant: 0 },
-    coinSkills: { wallet: 0, discount: 0, aim: 0, hunter: 0, patience: 0, rush: 0 },
+    coinSkills: { wallet: 0, discount: 0, aim: 0, hunter: 0, patience: 0, rush: 0 offline: 0 },
     amulets,
     shop: { goldenSeal: 0, critStorm: 0, doubleChest: 0, fastStart: 0, coinMagnet: 0, goldenTicket: 0 },
     quests: {}, achievements: {},
@@ -573,8 +620,35 @@ let chestPending = null;
 let deferredInstallPrompt = null;
 const $ = id => document.getElementById(id);
 
-function save() { try { localStorage.setItem('plantMines9', JSON.stringify(state)); } catch(e) {} }
-function load() {
+function save() { try { state.lastSave = Date.now(); localStorage.setItem('plantMines9', JSON.stringify(state)); } catch(e) {} }
+function load() processOfflineIncome();  {function processOfflineIncome() {
+  try {
+    if (!state.lastSave) return;
+    const elapsed = Date.now() - state.lastSave;
+    if (elapsed < OFFLINE_MIN_MS) return;
+    const level = state.coinSkills.offline || 0;
+    if (level <= 0) return;
+    const hours = Math.min(elapsed / 3600000, OFFLINE_MAX_HOURS);
+    const income = Math.floor(hours * level * OFFLINE_BASE_RATE);
+    if (income <= 0) return;
+    state.balance += income;
+    state.stats.totalEarned = (state.stats.totalEarned || 0) + income;
+    state.runEarnings = (state.runEarnings || 0) + income;
+    state.stats.offlineEarned = (state.stats.offlineEarned || 0) + income;
+    save();
+    const h = Math.floor(hours);
+    const m = Math.floor((hours - h) * 60);
+    setTimeout(() => {
+      const toastEl = document.getElementById('toast');
+if (toastEl) {
+  toastEl.textContent = `📴 Оффлайн ${h}ч ${m}мин → +${income} 💰`;
+  toastEl.className = 'toast gold show';
+  setTimeout(() => toastEl.classList.remove('show'), 5000);
+}
+      }
+    }, 1200);
+  } catch(e) { console.warn('offline error', e); }
+}
   try {
     let raw = localStorage.getItem('plantMines9') || localStorage.getItem('plantMines8') || localStorage.getItem('plantMines7') || localStorage.getItem('plantMines6') || localStorage.getItem('plantMines5') || localStorage.getItem('plantMines4');
     if (!raw) return;
@@ -1139,6 +1213,89 @@ $('soundToggle').textContent = state.soundOn ? '🔊' : '🔇';
 $('soundToggle').classList.toggle('off', !state.soundOn);
 setTimeout(maybeShowTutorialHint, 600);
 document.body.addEventListener('click', function once() { initAudio(); document.body.removeEventListener('click', once); }, { once: true });
-</script>
+  // ============ SETTINGS + RESET + OFFLINE UI ============
+function refreshGameUI() {
+  ['updateAll', 'renderAll', 'updateUI', 'render'].forEach(fn => {
+    if (typeof window[fn] === 'function') {
+      try { window[fn](); } catch(e) {}
+    }
+  });
+}
+
+function updateSettingsUI() {
+  const level = state.coinSkills.offline || 0;
+  const skill = COIN_SKILLS.find(s => s.id === 'offline');
+  $('offLevel').textContent = level;
+  $('offRate').textContent = (level * OFFLINE_BASE_RATE) + ' 💰';
+  $('offMax').textContent = (level * OFFLINE_BASE_RATE * OFFLINE_MAX_HOURS) + ' 💰';
+  $('offTotal').textContent = ((state.stats.offlineEarned || 0)) + ' 💰';
+  const btn = $('offUpgradeBtn');
+  if (level >= skill.max) {
+    btn.textContent = '✅ Максимум';
+    btn.disabled = true;
+  } else {
+    const cost = skill.costs[level];
+    btn.textContent = `Улучшить (${cost} 💰)`;
+    btn.disabled = state.balance < cost;
+  }
+}
+
+function setupSettings() {
+  if (!$('settingsBtn')) return;
+  $('settingsBtn').addEventListener('click', () => {
+    updateSettingsUI();
+    $('settingsModal').classList.add('show');
+  });
+  $('closeSettingsBtn').addEventListener('click', () => {
+    $('settingsModal').classList.remove('show');
+  });
+  $('settingsModal').addEventListener('click', e => {
+    if (e.target.id === 'settingsModal') $('settingsModal').classList.remove('show');
+  });
+
+  $('offUpgradeBtn').addEventListener('click', () => {
+    const skill = COIN_SKILLS.find(s => s.id === 'offline');
+    const level = state.coinSkills.offline || 0;
+    if (level >= skill.max) return;
+    const cost = skill.costs[level];
+    if (state.balance < cost) return;
+    state.balance -= cost;
+    state.coinSkills.offline = level + 1;
+    state.stats.coinSkillsPurchased = (state.stats.coinSkillsPurchased || 0) + 1;
+    save();
+    updateSettingsUI();
+    refreshGameUI();
+    if (typeof showToast === 'function') showToast(`📴 Оффлайн-сборщик → ур. ${level + 1}`, 'gold');
+  });
+
+  $('resetBtn').addEventListener('click', () => {
+    if (!confirm('Сбросить весь прогресс? Это действие нельзя отменить.')) return;
+    if (!confirm('Точно? Монеты, растения, улучшения и престиж будут потеряны.')) return;
+    ['plantMines9','plantMines8','plantMines7','plantMines6','plantMines5','plantMines4'].forEach(k => {
+      try { localStorage.removeItem(k); } catch(e) {}
+    });
+    location.reload();
+  });
+}
+
+// Автосохранение при уходе с вкладки
+window.addEventListener('beforeunload', () => { try { save(); } catch(e) {} });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') {
+    try { save(); } catch(e) {}
+  } else if (document.visibilityState === 'visible') {
+    try { processOfflineIncome(); } catch(e) {}
+  }
+});
+
+// Инициализация настроек
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', setupSettings);
+} else {
+  setupSettings();
+}
+
+console.log(`🌱 Растущий росток v${VERSION} — настройки, сброс, оффлайн активны`);
+</script> 
 </body>
 </html>
