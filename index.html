@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffd700">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Casino Deluxe">
+<title>🎰 Casino Deluxe v8</title>
+<style>
+:root{--bg1:#2a0845;--bg2:#0b0014;--accent:#ffd700;--accent2:#ff8c00;--panel:#1a1a2e;--panel2:#0f0f1a;--green:#7bffb0;--red:#ff6b6b;--muted:#888;--card-bg:#fff;--card-text:#1a1a2e;--card-red:#d42a2a;--sym-h:62px;--reel-w:54px}
+body.theme-neon{--bg1:#0a0025;--bg2:#000;--accent:#00fff7;--accent2:#ff00e5;--panel:#12002a;--panel2:#05000a}
+body.theme-classic{--bg1:#0a3a0a;--bg2:#001a00;--accent:#ffd700;--accent2:#c9a227;--panel:#0f2a0f;--panel2:#051005}
+body.theme-newyear{--bg1:#1a472a;--bg2:#0a1f10;--accent:#ff3333;--accent2:#00cc55;--panel:#0f2a1a;--panel2:#051208;--green:#7bffb0}
+body.theme-newyear h1{background:linear-gradient(90deg,#ff3333,#ffd700,#00cc55,#ffd700,#ff3333);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(circle at 50% 0%,var(--bg1),var(--bg2) 70%);font-family:'Segoe UI',system-ui,sans-serif;color:#fff;padding:10px;transition:background .4s ease}
+.app{max-width:720px;margin:0 auto}
+button{font-family:inherit;transition:all .2s cubic-bezier(.4,0,.2,1)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:998;overflow:hidden;display:none}
+body.theme-newyear #snow{display:block}
+.snowflake{position:absolute;top:-30px;color:#fff;opacity:.85;animation:snowFall linear infinite;text-shadow:0 0 8px rgba(255,255,255,.8);user-select:none}
+@keyframes snowFall{to{transform:translateY(110vh) rotate(720deg)}}
+.coin{display:inline-block;width:1.05em;height:1.05em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8dc 0%,#ffd700 28%,#d4a017 62%,#8b6914 100%);box-shadow:inset 0 -0.15em 0.28em rgba(0,0,0,.4),inset 0 0.1em 0.18em rgba(255,255,255,.55),0 0.06em 0.14em rgba(0,0,0,.5);position:relative;vertical-align:middle;font-size:1em;line-height:1}
+.coin::before{content:'';position:absolute;inset:14%;border-radius:50%;border:0.05em dashed rgba(139,105,20,.75)}
+.coin::after{content:'₽';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.6em;font-weight:bold;color:#8b6914;text-shadow:0 0.04em 0 rgba(255,255,255,.4);font-family:serif}
+.money{display:inline-flex;align-items:center;gap:3px;font-weight:bold}
+.header{background:linear-gradient(160deg,var(--panel),var(--panel2));border:2px solid var(--accent);border-radius:20px;padding:14px;margin-bottom:10px;box-shadow:0 0 40px rgba(255,215,0,.2)}
+h1{text-align:center;font-size:20px;margin-bottom:10px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:titleShimmer 4s linear infinite}
+@keyframes titleShimmer{0%{background-position:0% 0%}100%{background-position:200% 0%}}
+.stats-bar{display:flex;gap:8px;margin-bottom:8px}
+.stat-box{flex:1;padding:8px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,215,0,.2);text-align:center}
+.stat-label{font-size:10px;color:var(--muted);letter-spacing:1px}
+.stat-value{font-size:17px;font-weight:bold;color:var(--accent);display:inline-flex;align-items:center;gap:4px}
+.icon-row{display:flex;gap:5px;flex-wrap:wrap}
+.icon-row button{flex:1;min-width:40px;padding:8px 4px;border:1px solid rgba(255,215,0,.3);border-radius:10px;background:rgba(255,255,255,.05);color:#ccc;cursor:pointer;font-size:13px;font-weight:bold;position:relative;overflow:hidden}
+.icon-row button:hover{background:rgba(255,215,0,.15);color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 16px rgba(255,215,0,.25)}
+.icon-row button:active{transform:translateY(0) scale(.95)}
+.icon-row button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1a2e;border-color:var(--accent)}
+.nav{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
+.nav-btn{flex:1;min-width:60px;padding:10px 2px;border:2px solid rgba(255,215,0,.3);border-radius:12px;background:var(--panel);color:var(--muted);cursor:pointer;font-size:10px;font-weight:bold}
+.nav-btn:hover:not(.active){background:rgba(255,215,0,.08);color:var(--accent);border-color:rgba(255,215,0,.55);transform:translateY(-1px)}
+.nav-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1a2e;border-color:var(--accent);box-shadow:0 4px 16px rgba(255,215,0,.4)}
+.game{background:linear-gradient(160deg,var(--panel),var(--panel2));border:2px solid var(--accent);border-radius:20px;padding:16px;box-shadow:0 0 30px rgba(255,215,0,.15);animation:gameFadeIn .3s ease-out}
+@keyframes gameFadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.game.hidden{display:none}
+.msg{min-height:26px;text-align:center;font-weight:bold;font-size:15px;margin:6px 0}
+.msg.win{color:var(--accent);text-shadow:0 0 12px rgba(255,215,0,.6);animation:msgPop .3s cubic-bezier(.34,1.56,.64,1)}
+.msg.lose{color:var(--muted)}.msg.error{color:var(--red)}.msg.info{color:#88c0ff}
+@keyframes msgPop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
+.bet-row{display:flex;gap:4px;justify-content:center;align-items:center;margin:6px 0;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.chip-btn{padding:7px 10px;border-radius:8px;border:1px solid rgba(255,215,0,.3);background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));color:#ccc;cursor:pointer;font-weight:bold;font-size:12px}
+.chip-btn:hover:not(:disabled){background:linear-gradient(135deg,rgba(255,215,0,.3),rgba(255,215,0,.12));color:#fff;transform:translateY(-2px);box-shadow:0 4px 14px rgba(255,215,0,.35)}
+.chip-btn:active:not(:disabled){transform:translateY(0) scale(.96)}
+.chip-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1a2e;border-color:var(--accent);box-shadow:0 2px 10px rgba(255,215,0,.4)}
+.chip-btn:disabled{opacity:.35;cursor:not-allowed}
+.action-btn{width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent2) 50%,var(--accent) 100%);background-size:200% 100%;color:#1a1a2e;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 4px 20px rgba(255,215,0,.4);letter-spacing:1px;position:relative;overflow:hidden;transition:transform .15s cubic-bezier(.4,0,.2,1),box-shadow .3s ease,background-position .6s ease}
+.action-btn::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transition:left .7s ease;pointer-events:none}
+.action-btn:hover:not(:disabled){box-shadow:0 8px 32px rgba(255,215,0,.7);transform:translateY(-2px);background-position:100% 0%}
+.action-btn:hover:not(:disabled)::before{left:150%}
+.action-btn:active:not(:disabled){transform:translateY(0) scale(.97);box-shadow:0 2px 10px rgba(255,215,0,.5)}
+.action-btn:disabled{opacity:.4;cursor:not-allowed}
+.action-btn.danger{background:linear-gradient(90deg,#c0392b 0%,#e74c3c 50%,#c0392b 100%);color:#fff;box-shadow:0 4px 20px rgba(231,76,60,.4)}
+.mini-btns{display:flex;gap:6px;margin-top:8px}
+.mini-btns button{flex:1;padding:9px;border:1px solid rgba(255,215,0,.3);border-radius:10px;background:rgba(255,255,255,.05);color:#ccc;cursor:pointer;font-size:12px;font-weight:bold}
+.mini-btns button:hover{background:rgba(255,215,0,.15);color:var(--accent);transform:translateY(-1px)}
+.mini-btns button.active{background:linear-gradient(135deg,#7b2ff7,#f107a3);color:#fff;border-color:#7b2ff7;box-shadow:0 4px 14px rgba(123,47,247,.4)}
+.free-badge{display:none;background:linear-gradient(135deg,#7b2ff7,#f107a3);padding:8px;border-radius:10px;margin-bottom:8px;font-weight:bold;font-size:12px;text-align:center;animation:pulse 1.2s ease-in-out infinite}
+.free-badge.show{display:block}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.8;transform:scale(1.02)}}
+.reels5{display:flex;gap:4px;justify-content:center;margin:10px 0;padding:8px;background:rgba(0,0,0,.35);border-radius:14px;border:2px solid rgba(255,215,0,.15)}
+.reel5{width:var(--reel-w);height:calc(var(--sym-h)*3);background:#fff;border-radius:8px;overflow:hidden;position:relative;box-shadow:inset 0 0 14px rgba(0,0,0,.25)}
+.strip5{position:absolute;top:0;left:0;right:0;will-change:transform}
+.sym5{height:var(--sym-h);display:flex;align-items:center;justify-content:center;font-size:calc(var(--sym-h)*.62);transition:filter .2s;position:relative}
+.sym5.bomb{filter:drop-shadow(0 0 4px rgba(255,80,80,.6));animation:bombPulse 1.8s ease-in-out infinite}
+@keyframes bombPulse{0%,100%{filter:drop-shadow(0 0 3px rgba(255,80,80,.5))}50%{filter:drop-shadow(0 0 10px rgba(255,80,80,.95))}}
+.sym5.multiplier{filter:drop-shadow(0 0 6px rgba(255,215,0,.9));animation:multPulse 1s ease-in-out infinite}
+@keyframes multPulse{0%,100%{filter:drop-shadow(0 0 5px rgba(255,215,0,.7));transform:scale(1)}50%{filter:drop-shadow(0 0 14px rgba(255,215,0,1));transform:scale(1.08)}}
+.sym5.collector{filter:drop-shadow(0 0 6px rgba(123,255,176,.9));animation:collPulse 1s ease-in-out infinite}
+@keyframes collPulse{0%,100%{filter:drop-shadow(0 0 5px rgba(123,255,176,.7))}50%{filter:drop-shadow(0 0 14px rgba(123,255,176,1))}}
+.sym5.win-line{background:linear-gradient(135deg,#fff8dc,#ffd700);animation:symWin .6s ease-in-out}
+.sym5.win-line::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.8),transparent 70%);animation:flash .5s}
+.sym5.sticky{box-shadow:inset 0 0 0 2px #00ffff;animation:stickyGlow 1.2s infinite}
+.sym5.sticky-expanded{box-shadow:inset 0 0 0 2px #ff00ff,inset 0 0 15px #ff00ff;animation:expandedGlow 1.2s infinite}
+.sym5.poof{animation:poof 0.4s ease-in forwards}
+.sym5.cascade-new{animation:cascadeFall 0.45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes poof{0%{transform:scale(1);opacity:1}50%{transform:scale(1.2) rotate(20deg);opacity:.7}100%{transform:scale(0) rotate(180deg);opacity:0}}
+@keyframes cascadeFall{from{transform:translateY(-60px) scale(0.9);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+@keyframes stickyGlow{0%,100%{box-shadow:inset 0 0 0 2px #00ffff,inset 0 0 8px #00ffff}50%{box-shadow:inset 0 0 0 2px #00ffff,inset 0 0 20px #00ffff}}
+@keyframes expandedGlow{0%,100%{box-shadow:inset 0 0 0 2px #ff00ff,inset 0 0 10px #ff00ff}50%{box-shadow:inset 0 0 0 2px #ff00ff,inset 0 0 25px #ff00ff}}
+@keyframes symWin{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+.paylines-info{margin-top:10px;padding:8px;background:rgba(255,255,255,.03);border-radius:10px;font-size:10px;color:#999;line-height:1.6;text-align:left}
+.paylines-info b{color:var(--accent)}
+.slots-stats{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:10px;font-size:11px;color:var(--muted)}
+.slots-stats b{color:var(--accent)}
+.craps-display{text-align:center;padding:20px;background:linear-gradient(160deg,rgba(0,80,0,.3),rgba(0,40,0,.3));border-radius:12px;margin-bottom:10px;border:1px solid rgba(0,255,0,.15)}
+.craps-dice{display:flex;gap:12px;justify-content:center;margin-bottom:10px}
+.die{width:60px;height:60px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:50px;color:#c41e3a;box-shadow:0 4px 12px rgba(0,0,0,.3);line-height:1}
+.die.rolling{animation:diceRoll 0.15s linear infinite}
+@keyframes diceRoll{0%{transform:rotate(-15deg) translateY(-4px)}50%{transform:rotate(15deg) translateY(4px)}100%{transform:rotate(-15deg) translateY(-4px)}}
+.craps-sum{font-size:18px;color:#ffd700;font-weight:bold}
+.craps-bets{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:10px 0}
+.craps-bet{padding:10px;border:1px solid rgba(255,215,0,.3);border-radius:8px;background:rgba(255,255,255,.05);color:#ccc;cursor:pointer;font-weight:bold;font-size:12px;position:relative;text-align:center}
+.craps-bet:hover{background:rgba(255,215,0,.15);color:var(--accent);transform:translateY(-1px)}
+.craps-bet.has-bet{background:rgba(255,215,0,.25);color:var(--accent);border-color:var(--accent)}
+.craps-bet.has-bet::after{content:attr(data-betchip);position:absolute;top:-4px;right:-4px;background:var(--accent);color:#000;border-radius:50%;width:20px;height:20px;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.wheel-modal-content{background:rgba(10,5,25,.95);border:3px solid var(--accent);border-radius:20px;padding:20px;text-align:center;box-shadow:0 0 80px rgba(255,215,0,.6);max-width:360px}
+.wheel-modal-content h2{color:var(--accent);font-size:20px;margin-bottom:14px;text-shadow:0 0 20px rgba(255,215,0,.8);letter-spacing:2px}
+.wheel-wrap{position:relative;width:280px;height:280px;margin:0 auto}
+.wheel-pointer{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:32px;color:#ffd700;z-index:10;filter:drop-shadow(0 0 8px rgba(255,215,0,1));animation:ptrBounce 0.5s infinite}
+@keyframes ptrBounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
+.wheel-svg{width:100%;height:100%;filter:drop-shadow(0 0 20px rgba(255,215,0,.5))}
+#wheelRotate{transform-origin:center;transform-box:fill-box;transition:transform 4s cubic-bezier(0.17,0.67,0.12,0.99)}
+#wheelResult{text-align:center;font-size:17px;font-weight:bold;color:var(--accent);min-height:30px;margin-top:14px}
+#spinWheelBtn{margin-top:12px}
+.wheel-seg-label{font-family:'Segoe UI',sans-serif;font-weight:900;fill:#0b0014;font-size:16px}
+.gamble-content{background:linear-gradient(160deg,#2a0845,#0b0014);border:2px solid var(--accent);border-radius:18px;padding:20px;text-align:center;max-width:380px;box-shadow:0 0 60px rgba(255,215,0,.4)}
+.gamble-content h2{color:var(--accent);font-size:19px;margin-bottom:10px}
+.gamble-amount{font-size:20px;margin:10px 0;font-weight:bold}
+.gamble-hint{color:#aaa;font-size:12px;margin-bottom:14px;line-height:1.5}
+.gamble-pick-btns{display:flex;gap:10px;margin-bottom:12px}
+.gamble-pick-btns button{flex:1;padding:14px;border:none;border-radius:12px;font-size:14px;font-weight:bold;cursor:pointer;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.gamble-pick-btns button:disabled{opacity:.4;cursor:not-allowed}
+.gamble-red{background:linear-gradient(135deg,#c41e3a,#ff4444)}
+.gamble-black{background:linear-gradient(135deg,#1a1a1a,#444)}
+.gamble-result{min-height:50px;margin:10px 0;font-size:16px;font-weight:bold}
+.gamble-card{font-size:56px;margin:8px 0;animation:cardReveal .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes cardReveal{from{transform:rotateY(90deg) scale(.8);opacity:0}to{transform:rotateY(0) scale(1);opacity:1}}
+.roulette-info{text-align:center;padding:10px;background:rgba(255,255,255,.04);border-radius:10px;margin-bottom:8px;font-size:14px;min-height:44px}
+.num-0{width:100%;padding:9px;margin-bottom:4px;background:#0a7a3a;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;font-weight:bold;cursor:pointer;font-size:13px}
+.num-0:hover{filter:brightness(1.2);transform:translateY(-1px)}
+.numbers-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.num{padding:7px 2px;border:1px solid rgba(255,255,255,.15);border-radius:6px;color:#fff;font-weight:bold;font-size:11px;cursor:pointer;position:relative}
+.num:hover{filter:brightness(1.3);transform:scale(1.05);z-index:2}
+.num.red{background:#c41e3a}.num.black{background:#1a1a1a}
+.num.has-bet::after,.outside-bet.has-bet::after{content:attr(data-betchip);position:absolute;top:-4px;right:-4px;background:var(--accent);color:#000;border-radius:50%;width:17px;height:17px;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:bold}
+.outside-bets{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin:8px 0}
+.outside-bet{padding:7px 4px;border:1px solid rgba(255,255,255,.2);border-radius:6px;background:rgba(255,255,255,.06);color:#ccc;cursor:pointer;font-size:10px;font-weight:bold;position:relative}
+.outside-bet:hover{background:rgba(255,215,0,.15);color:var(--accent);transform:translateY(-1px)}
+.outside-bet.has-bet{background:rgba(255,215,0,.3);color:var(--accent)}
+.total-bet{text-align:center;margin:6px 0;font-size:13px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
+.total-bet b{color:var(--accent);font-size:15px}
+.bj-table{padding:12px;background:rgba(0,80,0,.3);border-radius:12px;margin-bottom:8px;border:1px solid rgba(0,255,0,.1)}
+.bj-side{margin:6px 0}
+.bj-label{font-size:11px;color:var(--muted);margin-bottom:4px;letter-spacing:1px}
+.bj-cards{display:flex;gap:6px;min-height:58px;flex-wrap:wrap}
+.card{width:46px;height:64px;background:var(--card-bg);color:var(--card-text);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:bold;box-shadow:0 2px 8px rgba(0,0,0,.3);animation:cardDeal .32s cubic-bezier(.34,1.56,.64,1);flex-shrink:0;user-select:none}
+.card.red{color:var(--card-red)}
+.card.hidden{background:linear-gradient(135deg,#333,#1a1a1a);color:transparent}
+.card.empty{background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.2);box-shadow:none;animation:none}
+.card.clickable{cursor:pointer;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s}
+.card.clickable:hover{transform:translateY(-8px);box-shadow:0 6px 20px rgba(255,215,0,.4)}
+@keyframes cardDeal{from{transform:translateY(-16px) scale(.7) rotate(-4deg);opacity:0}to{transform:translateY(0) scale(1) rotate(0);opacity:1}}
+.bj-actions{display:flex;gap:6px;margin-top:8px}
+.bj-actions button{flex:1;padding:11px;border:1px solid rgba(255,215,0,.3);border-radius:10px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-weight:bold;font-size:13px}
+.bj-actions button:hover:not(:disabled){background:rgba(255,215,0,.2);transform:translateY(-2px);box-shadow:0 4px 14px rgba(255,215,0,.3)}
+.bj-actions button:disabled{opacity:.4;cursor:not-allowed}
+.bj-actions.hidden{display:none}
+.poker-table{background:radial-gradient(ellipse at center,#0d4d2b,#062a17 70%);border-radius:16px;padding:12px;margin-bottom:8px;border:3px solid #5a3a1a;box-shadow:inset 0 0 40px rgba(0,0,0,.6)}
+.poker-pot{text-align:center;padding:6px;margin-bottom:8px;background:rgba(0,0,0,.4);border-radius:8px;font-size:13px;color:#ffd700;display:flex;align-items:center;justify-content:center;gap:4px}
+.poker-pot b{font-size:15px;display:inline-block;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.poker-seat{display:flex;align-items:center;gap:8px;padding:6px;margin:5px 0;background:rgba(0,0,0,.25);border-radius:10px}
+.poker-seat-human{background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.25)}
+.seat-name{font-size:11px;font-weight:bold;color:#fff;min-width:58px;display:flex;flex-direction:column;gap:2px}
+.seat-bet{font-size:10px;color:var(--accent);font-weight:normal}
+.poker-cards{display:flex;gap:4px;flex:1;flex-wrap:wrap;min-height:60px}
+.poker-cards .card{width:40px;height:56px;font-size:15px}
+.poker-community{text-align:center;padding:6px 0;margin:4px 0}
+.community-label{font-size:10px;color:#8fbf8f;letter-spacing:2px;margin-bottom:4px}
+.poker-community .poker-cards{justify-content:center}
+.poker-actions{margin-top:8px}
+.poker-actions .hidden{display:none}
+.pk-btns{display:flex;gap:6px;margin-top:8px}
+.pk-btn{flex:1;padding:11px 6px;border-radius:10px;border:1px solid rgba(255,215,0,.4);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-weight:bold;font-size:12px}
+.pk-btn:hover:not(:disabled){background:rgba(255,215,0,.22);transform:translateY(-2px);box-shadow:0 4px 14px rgba(255,215,0,.3)}
+.pk-btn:disabled{opacity:.35;cursor:not-allowed}
+.pk-btn.fold{background:rgba(255,80,80,.2);border-color:#ff6b6b}
+.pk-btn.raise{background:rgba(255,215,0,.2);border-color:var(--accent);color:var(--accent)}
+.poker-log{margin-top:8px;max-height:80px;overflow-y:auto;font-size:11px;color:#999;background:rgba(0,0,0,.3);border-radius:8px;padding:8px;line-height:1.5}
+.poker-log .log-win{color:var(--accent);font-weight:bold}
+.poker-log .log-human{color:#88c0ff}
+.durak-info{display:flex;justify-content:space-between;padding:10px;background:rgba(255,215,0,.08);border-radius:10px;margin-bottom:8px;font-size:12px;border:1px solid rgba(255,215,0,.2)}
+.durak-info b{color:var(--accent);font-size:15px}
+.durak-table{background:radial-gradient(ellipse at center,#0d4d2b,#062a17 70%);border-radius:16px;padding:12px;margin-bottom:8px;border:3px solid #5a3a1a;box-shadow:inset 0 0 40px rgba(0,0,0,.6)}
+.durak-side{margin:8px 0}
+.durak-table-area{min-height:90px;padding:10px;background:rgba(0,0,0,.35);border-radius:10px;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.durak-table-pair{display:flex;gap:4px;align-items:center;background:rgba(0,0,0,.2);padding:4px;border-radius:8px;animation:pairIn .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pairIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.durak-empty{color:#666;font-size:12px;text-align:center;width:100%}
+.durak-hand{display:flex;gap:4px;flex-wrap:wrap;min-height:64px;padding:4px;background:rgba(0,0,0,.2);border-radius:8px;justify-content:center}
+.durak-hand .card{width:44px;height:60px;font-size:16px}
+.durak-hand .card.trump{box-shadow:0 0 12px #ffd700,0 2px 8px rgba(0,0,0,.3)}
+.durak-actions{display:flex;gap:6px;margin-top:8px}
+.durak-actions.hidden{display:none}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px;animation:modalFadeIn .22s ease-out}
+@keyframes modalFadeIn{from{opacity:0}to{opacity:1}}
+.modal.hidden{display:none}
+.modal-content{background:var(--panel);border:2px solid var(--accent);border-radius:16px;padding:18px;max-width:500px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 0 60px rgba(255,215,0,.3);animation:modalSlideIn .3s cubic-bezier(.34,1.56,.64,1)}
+@keyframes modalSlideIn{from{opacity:0;transform:translateY(-30px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
+.modal-content h2{text-align:center;margin-bottom:10px;color:var(--accent);font-size:19px}
+.close-btn{width:100%;margin-top:12px;padding:11px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1a2e;font-weight:bold;cursor:pointer;font-size:14px;box-shadow:0 4px 14px rgba(255,215,0,.35)}
+.close-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(255,215,0,.55)}
+.ach-item{display:flex;gap:10px;padding:9px;margin-bottom:5px;background:rgba(255,255,255,.04);border-radius:10px;align-items:center;border:1px solid transparent}
+.ach-item.unlocked{border-color:var(--accent);background:rgba(255,215,0,.08)}
+.ach-item.locked{opacity:.5}
+.ach-icon{font-size:22px}.ach-info{flex:1}.ach-name{font-weight:bold;font-size:13px}.ach-desc{font-size:11px;color:var(--muted)}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:12px;font-size:11px;color:var(--muted)}
+.stats-grid b{color:var(--accent)}
+.settings-info{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.settings-row{display:flex;justify-content:space-between;padding:10px 14px;background:rgba(255,255,255,.04);border-radius:10px;font-size:13px;border:1px solid rgba(255,215,0,.15)}
+.settings-row b{color:var(--accent)}
+.version-badge{display:inline-block;padding:3px 10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1a2e;border-radius:8px;font-size:12px;font-weight:bold;letter-spacing:1px}
+.settings-section-title{text-align:center;color:var(--accent);margin:12px 0 8px;font-size:13px;letter-spacing:1px}
+.anim-speed-row{display:flex;gap:6px;margin-bottom:14px}
+.anim-speed-row button{flex:1}
+.chests{display:flex;gap:12px;justify-content:center;margin:18px 0}
+.chest{font-size:56px;background:none;border:2px solid var(--accent);border-radius:12px;padding:14px;cursor:pointer;animation:bounce 1s infinite}
+.chest:hover{transform:scale(1.1);animation:none;box-shadow:0 0 20px rgba(255,215,0,.6)}
+.chest.opened{animation:none;opacity:.5;cursor:default}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#chestResult{text-align:center;font-size:17px;font-weight:bold;color:var(--accent);min-height:28px}
+#toasts{position:fixed;top:16px;right:16px;z-index:2000;display:flex;flex-direction:column;gap:8px}
+.toast{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1a2e;padding:10px 15px;border-radius:12px;font-weight:bold;font-size:12px;box-shadow:0 4px 20px rgba(255,215,0,.5);animation:slideIn .35s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;gap:6px;max-width:280px}
+@keyframes slideIn{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
+.toast.out{animation:slideOut .3s ease-in forwards}
+@keyframes slideOut{to{transform:translateX(120%);opacity:0}}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:999}
+.confetti-piece{position:absolute;top:-20px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
+@media(max-width:520px){:root{--sym-h:52px;--reel-w:46px}.card{width:40px;height:56px;font-size:15px}.poker-cards .card{width:34px;height:48px;font-size:13px}.durak-hand .card{width:38px;height:52px;font-size:14px}h1{font-size:17px}.nav-btn{font-size:9px;padding:8px 2px}.wheel-wrap{width:240px;height:240px}.die{width:48px;height:48px;font-size:38px}.icon-row button{min-width:36px;padding:7px 2px;font-size:12px}}
+</style>
+</head>
+<body class="theme-gold">
+<div id="snow"></div>
+<div id="confetti"></div>
+<div id="toasts"></div>
+
+<div class="app">
+  <div class="header">
+    <h1>🎰 CASINO DELUXE</h1>
+    <div class="stats-bar">
+      <div class="stat-box"><div class="stat-label">БАЛАНС</div><div class="stat-value" id="balance"></div></div>
+      <div class="stat-box"><div class="stat-label">🎰 ДЖЕКПОТ</div><div class="stat-value" id="jackpot"></div></div>
+    </div>
+    <div class="icon-row">
+      <button id="addBtn">+1000</button>
+      <button id="themeBtn">🎨</button>
+      <button id="achBtn">🏆</button>
+      <button id="soundBtn">🔊</button>
+      <button id="musicBtn">🎵</button>
+      <button id="settingsBtn">⚙️</button>
+      <button id="installBtn" style="display:none">📲</button>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <button class="nav-btn active" data-game="slots">🎰 Слоты</button>
+    <button class="nav-btn" data-game="roulette">🎡 Рулетка</button>
+    <button class="nav-btn" data-game="blackjack">🃏 Блэкджек</button>
+    <button class="nav-btn" data-game="poker">♠️ Покер</button>
+    <button class="nav-btn" data-game="durak">🃏 Дурак</button>
+    <button class="nav-btn" data-game="craps">🎲 Крэпс</button>
+  </nav>
+
+  <section class="game" id="game-slots">
+    <div class="free-badge" id="freeBadge"></div>
+    <div class="reels5">
+      <div class="reel5"><div class="strip5" id="strip0"></div></div>
+      <div class="reel5"><div class="strip5" id="strip1"></div></div>
+      <div class="reel5"><div class="strip5" id="strip2"></div></div>
+      <div class="reel5"><div class="strip5" id="strip3"></div></div>
+      <div class="reel5"><div class="strip5" id="strip4"></div></div>
+    </div>
+    <div class="msg" id="slotsMsg"></div>
+    <div class="bet-row" id="slotsBetRow">Ставка:
+      <button class="chip-btn" data-bet="10">10</button>
+      <button class="chip-btn" data-bet="25">25</button>
+      <button class="chip-btn" data-bet="50">50</button>
+      <button class="chip-btn" data-bet="100">100</button>
+      <button class="chip-btn" data-bet="250">250</button>
+      <button class="chip-btn" data-bet="500">500</button>
+      <button class="chip-btn" data-bet="1000">1000</button>
+    </div>
+    <button class="action-btn" id="spinBtn">КРУТИТЬ</button>
+    <div class="mini-btns"><button id="autoBtn">АВТО ▶</button></div>
+    <div class="slots-stats" id="slotsStats"></div>
+    <div class="paylines-info">
+      <b>10 линий</b> · <b>💎 WILD</b> (липкий + расширяется!) · <b>🎁 SCATTER</b> → <b>КОЛЕСО</b> · <b>💣 БОМБА</b> рвёт линию<br>
+      <b>⚡ МНОЖИТЕЛЬ</b> — ×2/×4/×8/×16 · <b>💰 СБОРЩИК</b> — +50% за каждый · <b>⚡ КАСКАД</b> до 5 раз!<br>
+      7️⃣×5 = ДЖЕКПОТ · ⭐×5 = 250× · 🍒×5 = 120× · 🔔×5 = 80× · 🍋×5 = 50×
+    </div>
+  </section>
+
+  <section class="game hidden" id="game-roulette">
+    <div class="roulette-info" id="rouletteInfo">Сделайте ставку</div>
+    <div class="roulette-board">
+      <button class="num num-0" data-bet="n0">0</button>
+      <div class="numbers-grid" id="numbersGrid"></div>
+    </div>
+    <div class="outside-bets" id="outsideBets"></div>
+    <div class="bet-row">Чип:
+      <button class="chip-btn active" data-chip="10">10</button>
+      <button class="chip-btn" data-chip="50">50</button>
+      <button class="chip-btn" data-chip="100">100</button>
+    </div>
+    <div class="total-bet">Ставка: <b id="rouletteTotal">0</b><span class="coin"></span></div>
+    <button class="action-btn" id="spinRouletteBtn">КРУТИТЬ 🎡</button>
+    <div class="mini-btns"><button id="clearBetsBtn">ОЧИСТИТЬ СТАВКИ</button></div>
+  </section>
+
+  <section class="game hidden" id="game-blackjack">
+    <div class="bj-table">
+      <div class="bj-side"><div class="bj-label">ДИЛЕР <span id="dealerScore"></span></div><div class="bj-cards" id="dealerCards"></div></div>
+      <div class="bj-side"><div class="bj-label">ВЫ <span id="playerScore"></span></div><div class="bj-cards" id="playerCards"></div></div>
+    </div>
+    <div class="msg" id="bjMsg"></div>
+    <div class="bet-row">Ставка:
+      <button class="chip-btn" data-bjbet="50">50</button>
+      <button class="chip-btn" data-bjbet="100">100</button>
+      <button class="chip-btn" data-bjbet="200">200</button>
+    </div>
+    <button class="action-btn" id="dealBtn">РАЗДАТЬ 🃏</button>
+    <div class="bj-actions hidden" id="bjActions">
+      <button id="hitBtn">ЕЩЁ</button>
+      <button id="standBtn">ХВАТИТ</button>
+      <button id="doubleBtn">УДВОИТЬ</button>
+    </div>
+  </section>
+
+  <section class="game hidden" id="game-poker">
+    <div class="poker-table">
+      <div class="poker-pot">ПОТ: <b id="pokerPot">0</b><span class="coin"></span></div>
+      <div id="aiSeats"></div>
+      <div class="poker-community">
+        <div class="community-label">КОММУНАЛЬНЫЕ КАРТЫ</div>
+        <div class="poker-cards" id="communityCards"></div>
+      </div>
+      <div class="poker-seat poker-seat-human">
+        <div class="seat-name">ВЫ<span class="seat-bet" id="bet0"></span></div>
+        <div class="poker-cards" id="cards0"></div>
+      </div>
+    </div>
+    <div class="msg" id="pokerMsg"></div>
+    <div class="bet-row">Ботов:
+      <button class="chip-btn" data-poker-bots="1">1</button>
+      <button class="chip-btn active" data-poker-bots="2">2</button>
+      <button class="chip-btn" data-poker-bots="3">3</button>
+      <button class="chip-btn" data-poker-bots="4">4</button>
+    </div>
+    <div class="poker-actions">
+      <button class="action-btn" id="dealPokerBtn">НОВАЯ РАЗДАЧА 🂠</button>
+      <div class="pk-btns hidden" id="pokerActionBtns">
+        <button class="pk-btn fold" id="foldBtn">FOLD</button>
+        <button class="pk-btn" id="callBtn">CHECK</button>
+        <button class="pk-btn raise" id="raiseBtn">RAISE 20</button>
+      </div>
+    </div>
+    <div class="poker-log" id="pokerLog"></div>
+  </section>
+
+  <section class="game hidden" id="game-durak">
+    <div class="durak-info">
+      <span>Козырь: <b id="durakTrump"></b></span>
+      <span>Колода: <b id="durakDeckCount">0</b></span>
+      <span>Счёт: <b id="durakScore">0:0</b></span>
+    </div>
+    <div class="durak-table">
+      <div class="durak-side"><div class="bj-label">БОТ (<span id="durakBotCount">0</span> карт)</div><div class="durak-hand" id="durakBotHand"></div></div>
+      <div class="durak-table-area" id="durakTable"></div>
+      <div class="durak-side"><div class="bj-label">ВЫ (<span id="durakPlayerCount">0</span> карт)</div><div class="durak-hand" id="durakPlayerHand"></div></div>
+    </div>
+    <div class="msg" id="durakMsg"></div>
+    <button class="action-btn" id="durakStartBtn">НАЧАТЬ 🃏</button>
+    <div class="durak-actions hidden" id="durakActions">
+      <button class="pk-btn fold" id="durakTakeBtn">ВЗЯТЬ</button>
+      <button class="pk-btn raise" id="durakPassBtn">БИТО</button>
+    </div>
+  </section>
+
+  <section class="game hidden" id="game-craps">
+    <div class="craps-display">
+      <div class="craps-dice"><div class="die" id="die1">⚀</div><div class="die" id="die2">⚀</div></div>
+      <div class="craps-sum" id="crapsSum">Сумма: —</div>
+    </div>
+    <div class="msg" id="crapsMsg"></div>
+    <div class="craps-bets" id="crapsBets"></div>
+    <div class="bet-row">Чип:
+      <button class="chip-btn active" data-craps-chip="10">10</button>
+      <button class="chip-btn" data-craps-chip="50">50</button>
+      <button class="chip-btn" data-craps-chip="100">100</button>
+    </div>
+    <div class="total-bet">Ставка: <b id="crapsTotal">0</b><span class="coin"></span></div>
+    <button class="action-btn" id="rollCrapsBtn">🎲 БРОСИТЬ КОСТИ</button>
+    <div class="mini-btns"><button id="clearCrapsBtn">ОЧИСТИТЬ СТАВКИ</button></div>
+  </section>
+</div>
+
+<div class="modal hidden" id="wheelModal">
+  <div class="wheel-modal-content">
+    <h2>🎡 БОНУСНОЕ КОЛЕСО</h2>
+    <div class="wheel-wrap">
+      <div class="wheel-pointer">▼</div>
+      <svg viewBox="-100 -100 200 200" class="wheel-svg">
+        <g id="wheelRotate"></g>
+        <circle cx="0" cy="0" r="16" fill="#ffd700" stroke="#8b6914" stroke-width="2"/>
+        <circle cx="0" cy="0" r="8" fill="#1a1a2e"/>
+      </svg>
+    </div>
+    <div id="wheelResult"></div>
+    <button class="action-btn" id="spinWheelBtn">КРУТИТЬ КОЛЕСО 🎡</button>
+  </div>
+</div>
+
+<div class="modal hidden" id="gambleModal">
+  <div class="gamble-content">
+    <h2>🎲 РИСКНУТЬ?</h2>
+    <div class="gamble-amount">Выигрыш: <b id="gambleWin" style="color:#ffd700"></b></div>
+    <div class="gamble-hint">Угадай цвет карты — удвой выигрыш!<br>Не угадаешь — потеряешь всё</div>
+    <div class="gamble-pick-btns">
+      <button class="gamble-red" id="gambleRed">🔴 КРАСНАЯ</button>
+      <button class="gamble-black" id="gambleBlack">⚫ ЧЁРНАЯ</button>
+    </div>
+    <div class="gamble-result" id="gambleResult"></div>
+    <button class="close-btn" id="gambleCollect">ЗАБРАТЬ 💰</button>
+  </div>
+</div>
+
+<div class="modal hidden" id="statsModal">
+  <div class="modal-content">
+    <h2>📊 Статистика</h2>
+    <div class="stats-grid" id="statsContent"></div>
+    <h2 style="margin-top:14px">🏆 Достижения</h2>
+    <div id="achContent"></div>
+    <button class="close-btn" data-close="statsModal">ЗАКРЫТЬ</button>
+  </div>
+</div>
+
+<div class="modal hidden" id="settingsModal">
+  <div class="modal-content">
+    <h2>⚙️ НАСТРОЙКИ</h2>
+    <div class="settings-info">
+      <div class="settings-row"><span>Версия игры</span><b class="version-badge" id="settingsVersion">v8.0</b></div>
+      <div class="settings-row"><span>Баланс</span><b id="settingsBalance">1000</b></div>
+      <div class="settings-row"><span>Достижений</span><b id="settingsAch">0 / 21</b></div>
+      <div class="settings-row"><span>Тема</span><b id="settingsTheme">Золото</b></div>
+      <div class="settings-row"><span>Дневная серия</span><b id="settingsStreak">0</b></div>
+    </div>
+    <div class="settings-section-title">СКОРОСТЬ АНИМАЦИЙ</div>
+    <div class="anim-speed-row">
+      <button class="chip-btn" data-anim-speed="slow">🐢 Медленно</button>
+      <button class="chip-btn active" data-anim-speed="normal">🚶 Обычно</button>
+      <button class="chip-btn" data-anim-speed="fast">🐇 Быстро</button>
+    </div>
+    <button class="action-btn danger" id="resetBtn">🗑️ СБРОСИТЬ ПРОГРЕСС</button>
+    <button class="close-btn" data-close="settingsModal">ЗАКРЫТЬ</button>
+  </div>
+</div>
+
+<div class="modal hidden" id="minigameModal">
+  <div class="modal-content">
+    <h2>🎁 БОНУСНЫЙ СУНДУК!</h2>
+    <div class="chests">
+      <button class="chest" data-chest="0">🎁</button>
+      <button class="chest" data-chest="1">🎁</button>
+      <button class="chest" data-chest="2">🎁</button>
+    </div>
+    <div id="chestResult"></div>
+    <button class="close-btn" id="closeMinigameBtn">ПРОПУСТИТЬ</button>
+  </div>
+</div>
+
+<script>
+const VERSION='8.0',STORAGE_KEY='casino-deluxe-v8';
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rnd=n=>Math.floor(Math.random()*n);
+const COIN='<span class="coin"></span>';
+const SUITS=['♠','♥','♦','♣'],VALS=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
+const VMAP={'2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9,'10':10,'J':11,'Q':12,'K':13,'A':14};
+const REDS=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
+const BASE_JACKPOT=10000,WILD='💎',SCATTER='🎁',BLOCKER='💣',MULTIPLIER='⚡',COLLECTOR='💰';
+const DICE=['⚀','⚁','⚂','⚃','⚄','⚅'];
+
+// ===== ICON + PWA =====
+const ICON_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><radialGradient id="bg" cx="50%" cy="40%" r="80%"><stop offset="0%" stop-color="#5a1a9a"/><stop offset="60%" stop-color="#2a0845"/><stop offset="100%" stop-color="#0b0014"/></radialGradient><linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff8dc"/><stop offset="40%" stop-color="#ffd700"/><stop offset="100%" stop-color="#b8860b"/></linearGradient><linearGradient id="red" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ff5555"/><stop offset="100%" stop-color="#8b0000"/></linearGradient><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="512" height="512" fill="url(#bg)"/><rect x="20" y="20" width="472" height="472" rx="100" fill="none" stroke="url(#gold)" stroke-width="10"/><polygon points="256,80 268,110 305,110 275,132 288,162 256,144 224,162 237,132 207,110 244,110" fill="url(#gold)" filter="url(#glow)"/><rect x="86" y="196" width="102" height="180" rx="14" fill="#fff" stroke="#8b6914" stroke-width="4"/><rect x="205" y="196" width="102" height="180" rx="14" fill="#fff" stroke="#8b6914" stroke-width="4"/><rect x="324" y="196" width="102" height="180" rx="14" fill="#fff" stroke="#8b6914" stroke-width="4"/><g filter="url(#glow)"><text x="137" y="342" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="120" text-anchor="middle" fill="url(#red)">7</text><text x="256" y="342" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="120" text-anchor="middle" fill="url(#red)">7</text><text x="375" y="342" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="120" text-anchor="middle" fill="url(#red)">7</text></g><g fill="url(#gold)" filter="url(#glow)"><circle cx="130" cy="130" r="8"/><circle cx="382" cy="130" r="6"/><circle cx="150" cy="420" r="10"/><circle cx="362" cy="420" r="8"/></g></svg>`;
+const iconDataUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ICON_SVG);
+{const favLink=document.createElement('link');favLink.rel='icon';favLink.type='image/svg+xml';favLink.href=iconDataUrl;document.head.appendChild(favLink);}
+{const appleLink=document.createElement('link');appleLink.rel='apple-touch-icon';appleLink.href=iconDataUrl;document.head.appendChild(appleLink);}
+{const manifest={name:'Casino Deluxe',short_name:'Casino',description:'Виртуальное казино',start_url:'.',scope:'.',display:'standalone',background_color:'#0b0014',theme_color:'#ffd700',lang:'ru',icons:[{src:iconDataUrl,sizes:'any',type:'image/svg+xml',purpose:'any maskable'},{src:iconDataUrl,sizes:'192x192',type:'image/svg+xml',purpose:'any'},{src:iconDataUrl,sizes:'512x512',type:'image/svg+xml',purpose:'any'}]};const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(manifest));document.head.appendChild(l);}
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const b=$('installBtn');if(b){b.style.display='block';b.style.animation='pulse 1.5s infinite';}setTimeout(()=>toast('📲 Игру можно установить!','📲'),500);});
+window.addEventListener('appinstalled',()=>{toast('Установлено! Ищи 🎰 на экране','🎉');deferredPrompt=null;const b=$('installBtn');if(b)b.style.display='none';});
+
+// ===== SYMBOLS =====
+const SYMBOL_WEIGHTS=[[BLOCKER,18],['🍒',20],['🍋',20],['🔔',15],['⭐',10],['7️⃣',5],[WILD,5],[SCATTER,5],[MULTIPLIER,3],[COLLECTOR,3]];
+const SYM_TOTAL=SYMBOL_WEIGHTS.reduce((s,[,w])=>s+w,0);
+function rndSym(){let r=Math.random()*SYM_TOTAL;for(const[s,w]of SYMBOL_WEIGHTS){r-=w;if(r<=0)return s;}return '🍒';}
+const PAY={'7️⃣':{3:20,4:150,5:'JP'},'⭐':{3:15,4:60,5:250},'🍒':{3:8,4:30,5:120},'🔔':{3:5,4:20,5:80},'🍋':{3:4,4:15,5:50},[WILD]:{3:30,4:300,5:3000}};
+const LINES=[
+  [1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],
+  [0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[0,1,0,1,0]
+];
+const WHEEL=[
+  {label:'5×',type:'mult',amount:5,weight:25,color:'#f38181'},{label:'10 FS',type:'fs',amount:10,weight:20,color:'#4ecdc4'},
+  {label:'10×',type:'mult',amount:10,weight:15,color:'#ffd700'},{label:'5 FS',type:'fs',amount:5,weight:18,color:'#aa96da'},
+  {label:'20×',type:'mult',amount:20,weight:10,color:'#95e1d3'},{label:'15 FS',type:'fs',amount:15,weight:6,color:'#ff6b6b'},
+  {label:'50×',type:'mult',amount:50,weight:4,color:'#7b2ff7'},{label:'JP',type:'jackpot',amount:0,weight:2,color:'#ff0044'},
+];
+const DURAK_SUITS=['♠','♥','♦','♣'],DURAK_RANKS=['6','7','8','9','10','J','Q','K','A'];
+const DURAK_VALS={'6':6,'7':7,'8':8,'9':9,'10':10,'J':11,'Q':12,'K':13,'A':14};
+const THEME_NAMES={gold:'Золото',neon:'Неон',classic:'Классика',newyear:'🎄 Новый год'};
+const CRAPS_BETS=[
+  {key:'7',label:'7',payout:5,cond:s=>s===7},{key:'6_8',label:'6 или 8',payout:6,cond:s=>s===6||s===8},
+  {key:'5_9',label:'5 или 9',payout:8,cond:s=>s===5||s===9},{key:'4_10',label:'4 или 10',payout:10,cond:s=>s===4||s===10},
+  {key:'3_11',label:'3 или 11',payout:15,cond:s=>s===3||s===11},{key:'2_12',label:'2 или 12',payout:30,cond:s=>s===2||s===12},
+  {key:'even',label:'Чёт',payout:2,cond:s=>s%2===0},{key:'odd',label:'Нечёт',payout:2,cond:s=>s%2===1},
+];
+const DAILY_COOLDOWN=24*60*60*1000,DAILY_BASE=500,DAILY_STREAK_BONUS=100,DAILY_MAX_STREAK=7;
+
+const S={
+  balance:1000,theme:'gold',soundOn:true,musicOn:false,animSpeed:'normal',currentGame:'slots',achievements:{},
+  lastDailyClaim:0,dailyStreak:0,
+  slots:{bet:10,jackpot:BASE_JACKPOT,freeSpins:0,spinning:false,autoSpin:false,autoSpinPaused:false,
+    xp:0,winStreak:0,inFreeSpins:false,freeSpinMult:1,stickyWilds:[],gambleWin:0,
+    stats:{spins:0,wins:0,biggestWin:0,totalWon:0,jackpots:0,freeSpinsWon:0,wheels:0,gambles:0,cascades:0}},
+  roulette:{chip:10,bets:{},spinning:false,wins:0},
+  blackjack:{deck:[],player:[],dealer:[],bet:50,phase:'idle',doubled:false,wins:0},
+  poker:{phase:'idle',deck:[],community:[],pot:0,currentBet:0,minRaise:10,dealerIndex:0,
+    activePlayer:-1,waitingForHuman:false,revealAI:false,smallBlind:5,bigBlind:10,log:[],wins:0,botCount:2,
+    players:[
+      {name:'ВЫ',hole:[],bet:0,folded:false,isHuman:true,hasActed:false,allIn:false,stack:0,handResult:null},
+      {name:'AI 1',hole:[],bet:0,folded:false,isHuman:false,hasActed:false,allIn:false,stack:10000,handResult:null},
+      {name:'AI 2',hole:[],bet:0,folded:false,isHuman:false,hasActed:false,allIn:false,stack:10000,handResult:null},
+    ]},
+  durak:{deck:[],trump:'♠',trumpCard:null,playerHand:[],botHand:[],table:[],phase:'idle',winner:null,playerWins:0,botWins:0},
+  craps:{chip:10,bets:{},spinning:false,wins:0},
+};
+
+const ACH={
+  firstWin:{icon:'🏆',name:'Первая победа',desc:'Выиграй в первый раз'},
+  jackpot:{icon:'💎',name:'Джекпот!',desc:'Сорви джекпот в слотах'},
+  bigBettor:{icon:'💰',name:'Крупный игрок',desc:'Поставь 100+'},
+  streak:{icon:'🔥',name:'Удачная серия',desc:'5 побед подряд в слотах'},
+  highRoller:{icon:'🎩',name:'Хайроллер',desc:'Накопи 10000 фишек'},
+  rouletteRuler:{icon:'🎡',name:'Король рулетки',desc:'Выиграй 10 ставок'},
+  blackjackMaster:{icon:'🃏',name:'Мастер блэкджека',desc:'Выиграй 5 раз'},
+  luckyChest:{icon:'🎁',name:'Счастливый сундук',desc:'Открой бонусный сундук'},
+  pokerFirst:{icon:'♠️',name:'Первая раздача',desc:'Выиграй в покер'},
+  pokerMaster:{icon:'👑',name:'Покер-мастер',desc:'Выиграй 10 раздач'},
+  freeSpins:{icon:'🎰',name:'Бесплатные вращения',desc:'Получи 10+ фри-спинов'},
+  scatter:{icon:'✨',name:'Скаттер!',desc:'Поймай 3+ скаттера'},
+  wheel:{icon:'🎡',name:'Колесо фортуны',desc:'Крути бонусное колесо'},
+  gambleWin:{icon:'🎲',name:'Азартный игрок',desc:'Выиграй в гэмбле'},
+  bigWheel:{icon:'💥',name:'Крупный куш',desc:'50× на колесе'},
+  stickyWild:{icon:'💎',name:'Липкий вайлд',desc:'Поймай липкий вайлд'},
+  durakWin:{icon:'🃏',name:'Первая победа в дурака',desc:'Оставь бота в дураках'},
+  durakMaster:{icon:'👑',name:'Король дурака',desc:'Выиграй 5 раз в дурака'},
+  crapsWin:{icon:'🎲',name:'Первая победа в крэпсе',desc:'Выиграй в крэпс'},
+  multiplier:{icon:'⚡',name:'Молния!',desc:'Поймай множитель ⚡'},
+  collector:{icon:'💰',name:'Сборщик',desc:'Поймай 💰'},
+};
+
+let audioCtx=null,musicInterval=null,musicStarted=false;
+function getAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
+function beep(f,d=0.1,t='sine',v=0.08){if(!S.soundOn)return;try{const c=getAudio(),o=c.createOscillator(),g=c.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d);}catch(e){}}
+function winSound(l){const n={0:[523,659],1:[523,659,784],2:[523,659,784,1047],3:[523,659,784,1047,1319,1568,2093]}[l]||[523];n.forEach((f,i)=>setTimeout(()=>beep(f,0.18,'triangle',0.12),i*90));}
+function loseSound(){beep(200,0.12,'sawtooth',0.05);setTimeout(()=>beep(150,0.2,'sawtooth',0.05),90);}
+
+const MUSIC_NOTES=[523,659,784,659,880,784,659,523,587,740,880,740];
+function startMusic(){if(musicInterval||!S.musicOn)return;try{const ctx=getAudio();let idx=0;const play=()=>{if(!S.musicOn)return;try{const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=MUSIC_NOTES[idx%MUSIC_NOTES.length];g.gain.setValueAtTime(0.03,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.45);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.45);idx++;}catch(e){}};musicInterval=setInterval(play,500);}catch(e){}}
+function stopMusic(){if(musicInterval){clearInterval(musicInterval);musicInterval=null;}}
+function toggleMusic(){S.musicOn=!S.musicOn;if(S.musicOn){getAudio();startMusic();}else{stopMusic();}save();updateUI();}
+
+function animMult(){return S.animSpeed==='slow'?1.5:S.animSpeed==='fast'?0.6:1;}
+function ssleep(ms){return sleep(ms*animMult());}
+
+// ===== SNOW =====
+function buildSnow(){
+  const layer=$('snow');if(!layer)return;layer.innerHTML='';
+  for(let i=0;i<50;i++){
+    const s=document.createElement('div');s.className='snowflake';
+    s.textContent=['❄','❅','❆','✻','✽'][rnd(5)];
+    s.style.left=Math.random()*100+'%';
+    s.style.fontSize=(10+Math.random()*14)+'px';
+    s.style.animationDuration=(5+Math.random()*8)+'s';
+    s.style.animationDelay=(Math.random()*8)+'s';
+    layer.appendChild(s);
+  }
+}
+
+function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({
+  balance:S.balance,theme:S.theme,soundOn:S.soundOn,musicOn:S.musicOn,animSpeed:S.animSpeed,
+  achievements:S.achievements,lastDailyClaim:S.lastDailyClaim,dailyStreak:S.dailyStreak,
+  slotsBet:S.slots.bet,slotsJackpot:S.slots.jackpot,slotsStats:S.slots.stats,slotsXp:S.slots.xp,
+  rouletteWins:S.roulette.wins,bjBet:S.blackjack.bet,bjWins:S.blackjack.wins,
+  pokerWins:S.poker.wins,pokerBots:S.poker.botCount,durakPlayerWins:S.durak.playerWins,durakBotWins:S.durak.botWins,
+  crapsWins:S.craps.wins,crapsChip:S.craps.chip,
+}));}catch(e){}}
+function load(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY));if(!d)return;
+  S.balance=d.balance??1000;S.theme=d.theme??'gold';S.soundOn=d.soundOn??true;S.musicOn=d.musicOn??false;
+  S.animSpeed=d.animSpeed??'normal';S.achievements=d.achievements||{};
+  S.lastDailyClaim=d.lastDailyClaim??0;S.dailyStreak=d.dailyStreak??0;
+  S.slots.bet=d.slotsBet??10;S.slots.jackpot=d.slotsJackpot??BASE_JACKPOT;
+  if(d.slotsStats)Object.assign(S.slots.stats,d.slotsStats);
+  S.slots.xp=d.slotsXp??0;S.roulette.wins=d.rouletteWins??0;
+  S.blackjack.bet=d.bjBet??50;S.blackjack.wins=d.bjWins??0;S.poker.wins=d.pokerWins??0;
+  if(d.pokerBots)setPokerBotCount(d.pokerBots,true);
+  S.durak.playerWins=d.durakPlayerWins??0;S.durak.botWins=d.durakBotWins??0;
+  S.craps.wins=d.crapsWins??0;S.craps.chip=d.crapsChip??10;
+}catch(e){}}
+
+function checkDailyBonus(){
+  const now=Date.now(),last=S.lastDailyClaim||0,elapsed=now-last;
+  if(last&&elapsed>DAILY_COOLDOWN*2)S.dailyStreak=0;
+  if(!last||elapsed>=DAILY_COOLDOWN){
+    S.dailyStreak=Math.min(S.dailyStreak+1,DAILY_MAX_STREAK);
+    const reward=DAILY_BASE+(S.dailyStreak-1)*DAILY_STREAK_BONUS;
+    S.balance+=reward;S.lastDailyClaim=now;save();
+    setTimeout(()=>{toast(`🎁 Ежедневный бонус: +${reward}! Серия: ${S.dailyStreak} дн.`,'🎁');
+      confetti(50);winSound(1);updateUI();},500);
+    return true;
+  }
+  return false;
+}
+
+function resetProgress(){
+  if(!confirm('⚠️ Весь прогресс будет удалён безвозвратно!\n\nБаланс, достижения, статистика — всё сбросится.'))return;
+  try{localStorage.removeItem(STORAGE_KEY);}catch(e){}
+  S.balance=1000;S.theme='gold';S.soundOn=true;S.musicOn=false;S.animSpeed='normal';S.achievements={};S.currentGame='slots';
+  S.lastDailyClaim=0;S.dailyStreak=0;
+  S.slots={bet:10,jackpot:BASE_JACKPOT,freeSpins:0,spinning:false,autoSpin:false,autoSpinPaused:false,
+    xp:0,winStreak:0,inFreeSpins:false,freeSpinMult:1,stickyWilds:[],gambleWin:0,
+    stats:{spins:0,wins:0,biggestWin:0,totalWon:0,jackpots:0,freeSpinsWon:0,wheels:0,gambles:0,cascades:0}};
+  S.roulette={chip:10,bets:{},spinning:false,wins:0};
+  S.blackjack={deck:[],player:[],dealer:[],bet:50,phase:'idle',doubled:false,wins:0};
+  S.poker.wins=0;S.poker.botCount=2;S.poker.phase='idle';S.poker.community=[];S.poker.pot=0;
+  S.poker.players=[S.poker.players[0],
+    {name:'AI 1',hole:[],bet:0,folded:false,isHuman:false,hasActed:false,allIn:false,stack:10000,handResult:null},
+    {name:'AI 2',hole:[],bet:0,folded:false,isHuman:false,hasActed:false,allIn:false,stack:10000,handResult:null}];
+  S.durak={deck:[],trump:'♠',trumpCard:null,playerHand:[],botHand:[],table:[],phase:'idle',winner:null,playerWins:0,botWins:0};
+  S.craps={chip:10,bets:{},spinning:false,wins:0};
+  stopMusic();document.body.className='theme-gold';
+  [0,1,2,3,4].forEach(i=>{const c=[];for(let r=0;r<3;r++)c.push(rndSym());
+    $('strip'+i).innerHTML=c.map(s=>symHTML(s)).join('');});
+  buildRouletteBoard();buildCrapsBoard();renderPoker();renderDurak();updateUI();save();
+  $('settingsModal').classList.add('hidden');
+  toast('Прогресс полностью сброшен!','🗑️');
+  beep(600,0.1,'sine',0.08);setTimeout(()=>beep(400,0.15,'sine',0.08),100);
+}
+
+function updateSettingsModal(){
+  $('settingsVersion').textContent='v'+VERSION;
+  $('settingsBalance').innerHTML=money(S.balance);
+  const unlocked=Object.values(S.achievements).filter(Boolean).length;
+  $('settingsAch').textContent=`${unlocked} / ${Object.keys(ACH).length}`;
+  $('settingsTheme').textContent=THEME_NAMES[S.theme]||S.theme;
+  $('settingsStreak').textContent=`${S.dailyStreak} дн.`;
+  document.querySelectorAll('[data-anim-speed]').forEach(b=>
+    b.classList.toggle('active',b.dataset.animSpeed===S.animSpeed));
+}
+
+function toast(t,icon='🏆'){const el=document.createElement('div');el.className='toast';
+  el.innerHTML=`<span style="font-size:18px">${icon}</span><span>${t}</span>`;
+  $('toasts').appendChild(el);setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),300);},3500);}
+function unlockAch(id){if(S.achievements[id])return;S.achievements[id]=true;
+  const a=ACH[id];toast(`Достижение: ${a.name}`,a.icon);
+  beep(1200,0.1,'sine',0.08);setTimeout(()=>beep(1600,0.15,'sine',0.08),100);save();}
+function confetti(count=60){const layer=$('confetti');
+  const colors=['#ffd700','#ff6b6b','#4ecdc4','#95e1d3','#f38181','#aa96da','#7b2ff7'];
+  for(let i=0;i<count;i++){const p=document.createElement('div');p.className='confetti-piece';
+    const size=6+Math.random()*8;p.style.left=Math.random()*100+'%';
+    p.style.width=p.style.height=size+'px';p.style.background=colors[rnd(colors.length)];
+    p.style.animationDuration=(1.4+Math.random()*1.6)+'s';p.style.animationDelay=(Math.random()*0.3)+'s';
+    p.style.borderRadius=Math.random()>0.5?'50%':'2px';layer.appendChild(p);setTimeout(()=>p.remove(),4000);}}
+function money(n){return `<span class="money">${n}${COIN}</span>`;}
+
+function symHTML(s,id,extraClass){
+  let cls='sym5';
+  if(s===BLOCKER)cls+=' bomb';
+  if(s===MULTIPLIER)cls+=' multiplier';
+  if(s===COLLECTOR)cls+=' collector';
+  if(extraClass)cls+=' '+extraClass;
+  return `<div class="${cls}"${id?` id="${id}"`:''}>${s}</div>`;
+}
+
+function updateUI(){
+  $('balance').innerHTML=money(S.balance);
+  $('jackpot').innerHTML=money(S.slots.jackpot);
+  if(S.balance>=10000)unlockAch('highRoller');
+  if(S.currentGame==='slots'){
+    $('spinBtn').disabled=S.slots.spinning||(S.balance<S.slots.bet&&S.slots.freeSpins===0);
+    $('spinBtn').textContent='КРУТИТЬ';
+    const badge=$('freeBadge');
+    if(S.slots.inFreeSpins||S.slots.freeSpins>0){badge.classList.add('show');
+      badge.innerHTML=`🎁 ФРИ-СПИНЫ: ${S.slots.freeSpins} · МНОЖИТЕЛЬ ×${S.slots.freeSpinMult} · СТАВКА ЗАБЛОКИРОВАНА`;
+    }else{badge.classList.remove('show');}
+    const betLocked=S.slots.inFreeSpins||S.slots.freeSpins>0;
+    document.querySelectorAll('[data-bet]').forEach(b=>{
+      if(!b.closest('.roulette-board')&&!b.classList.contains('outside-bet')){
+        b.disabled=betLocked;b.classList.toggle('active',parseInt(b.dataset.bet)===S.slots.bet);}});
+    $('autoBtn').classList.toggle('active',S.slots.autoSpin);
+    $('autoBtn').textContent=S.slots.autoSpin?'АВТО ⏹':'АВТО ▶';
+    $('slotsStats').innerHTML=`
+      <div>Спинов: <b>${S.slots.stats.spins}</b></div>
+      <div>Побед: <b>${S.slots.stats.wins}</b></div>
+      <div>Макс: <b>${S.slots.stats.biggestWin}</b></div>
+      <div>Каскадов: <b>${S.slots.stats.cascades}</b></div>`;
+  }
+  $('soundBtn').textContent=S.soundOn?'🔊':'🔇';
+  $('musicBtn').classList.toggle('active',S.musicOn);
+  if(S.currentGame==='roulette')updateRouletteUI();
+  if(S.currentGame==='craps')updateCrapsUI();
+  document.querySelectorAll('[data-bjbet]').forEach(b=>b.classList.toggle('active',parseInt(b.dataset.bjbet)===S.blackjack.bet));
+  if(S.currentGame==='poker')renderPoker();
+  if(S.currentGame==='durak')renderDurak();
+}
+
+// ===== SLOTS =====
+async function spinReel5(idx,final3,duration){
+  const strip=$('strip'+idx);const COUNT=12;
+  const rand=[];for(let i=0;i<COUNT*3;i++)rand.push(rndSym());
+  strip.innerHTML=[...rand,...final3].map(s=>symHTML(s)).join('');
+  const SYM_H=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sym-h'))||62;
+  strip.style.transition='none';strip.style.transform='translateY(0)';void strip.offsetHeight;
+  strip.style.transition=`transform ${duration}ms cubic-bezier(0.15,0.9,0.3,1)`;
+  strip.style.transform=`translateY(-${COUNT*3*SYM_H}px)`;
+  await sleep(duration);
+  strip.style.transition='none';
+  strip.innerHTML=final3.map((s,r)=>symHTML(s,`sym-${idx}-${r}`)).join('');
+  strip.style.transform='translateY(0)';
+  beep(700+idx*100,0.05,'square',0.04);
+}
+
+function evaluateSlots(grid,bet){
+  let totalWin=0;const wins=[];
+  const flat=grid.flat();
+  const mCount=flat.filter(s=>s===MULTIPLIER).length;
+  const cCount=flat.filter(s=>s===COLLECTOR).length;
+  for(let li=0;li<LINES.length;li++){
+    const line=LINES[li];const syms=line.map((row,reel)=>grid[reel][row]);
+    let matchSym=null,count=0;
+    for(let i=0;i<5;i++){const s=syms[i];
+      if(s===SCATTER||s===BLOCKER||s===MULTIPLIER||s===COLLECTOR)break;
+      if(s===WILD){count++;continue;}
+      if(matchSym===null){matchSym=s;count++;}
+      else if(s===matchSym)count++;else break;}
+    if(count>=3){
+      if(matchSym===null)matchSym=WILD;
+      const mult=PAY[matchSym]?.[count];
+      if(mult){const payout=mult==='JP'?S.slots.jackpot:bet*mult;
+        totalWin+=payout;wins.push({line:li,lineIdx:line,count,sym:matchSym,payout,jp:mult==='JP'});}}}
+  // Применяем множитель ⚡
+  let mult=1;
+  if(mCount>0){mult=Math.pow(2,Math.min(mCount,4));if(totalWin>0)unlockAch('multiplier');}
+  let afterMult=totalWin*mult;
+  // Сборщик 💰
+  let collectorBonus=0;
+  if(cCount>0&&afterMult>0){
+    collectorBonus=Math.floor(afterMult*0.5*cCount);
+    unlockAch('collector');
+  }
+  totalWin=afterMult+collectorBonus;
+  return {totalWin,wins,baseWin:totalWin-collectorBonus,mCount,cCount,mult,collectorBonus};
+}
+
+function showSlotsMsg(t,c){const m=$('slotsMsg');m.textContent=t;m.className='msg '+(c||'');}
+
+async function spinSlots(){
+  if(S.slots.spinning)return;
+  const bet=S.slots.bet;const usingFreeSpin=S.slots.freeSpins>0;
+  if(usingFreeSpin){
+    if(!S.slots.inFreeSpins){S.slots.inFreeSpins=true;S.slots.freeSpinMult=1;S.slots.stickyWilds=[];}
+    S.slots.freeSpins--;
+  }else{
+    if(S.slots.inFreeSpins){S.slots.inFreeSpins=false;S.slots.freeSpinMult=1;S.slots.stickyWilds=[];}
+    if(S.balance<bet){showSlotsMsg('❌ Не хватает фишек!','error');S.slots.autoSpin=false;updateUI();return;}
+    S.balance-=bet;S.slots.jackpot+=Math.floor(bet*0.5);
+    if(bet>=100)unlockAch('bigBettor');
+  }
+  S.slots.spinning=true;updateUI();showSlotsMsg('');
+  document.querySelectorAll('.sym5').forEach(s=>s.classList.remove('win-line','sticky','sticky-expanded','poof','cascade-new'));
+  const AS=animMult();
+  const grid=[];
+  for(let r=0;r<5;r++){const col=[];for(let row=0;row<3;row++)col.push(rndSym());grid.push(col);}
+  // Применяем sticky wilds
+  if(S.slots.inFreeSpins){
+    for(const sw of S.slots.stickyWilds){grid[sw.reel][sw.row]=WILD;}
+  }
+  const durations=[800,1000,1200,1400,1600].map(d=>d*AS);
+  await Promise.all(grid.map((col,i)=>spinReel5(i,col,durations[i])));
+  const initialFlat=grid.flat();
+  const initialSc=initialFlat.filter(s=>s===SCATTER).length;
+  const initialMult=initialFlat.filter(s=>s===MULTIPLIER).length;
+  const initialColl=initialFlat.filter(s=>s===COLLECTOR).length;
+
+  let totalWin=0,cascadeLevel=0,hadJackpot=false,firstEval=null;
+  const MAX_CASCADE=5;
+  while(cascadeLevel<=MAX_CASCADE){
+    const result=evaluateSlots(grid,bet);
+    if(cascadeLevel===0)firstEval=result;
+    if(result.totalWin===0)break;
+    totalWin+=result.totalWin;
+    if(result.wins.some(w=>w.jp))hadJackpot=true;
+    for(const w of result.wins){
+      for(let r=0;r<w.count;r++){
+        const row=w.lineIdx[r];const el=$(`sym-${r}-${row}`);
+        if(el)el.classList.add('win-line');}}
+    await ssleep(650);
+    if(cascadeLevel>=MAX_CASCADE)break;
+    const toRemove=new Set();
+    for(const w of result.wins){
+      for(let r=0;r<w.count;r++)toRemove.add(`${r}-${w.lineIdx[r]}`);}
+    if(toRemove.size===0)break;
+    for(const cell of toRemove){
+      const el=$(`sym-${cell}`);
+      if(el){el.classList.remove('win-line');el.classList.add('poof');}}
+    await ssleep(400);
+    for(let r=0;r<5;r++){
+      const oldCol=grid[r];const remaining=[];
+      for(let row=0;row<3;row++){if(!toRemove.has(`${r}-${row}`))remaining.push(oldCol[row]);}
+      const numNew=3-remaining.length;const newCol=[];
+      for(let i=0;i<numNew;i++)newCol.push(rndSym());
+      newCol.push(...remaining);
+      if(S.slots.inFreeSpins){for(const sw of S.slots.stickyWilds){
+        if(sw.reel===r)newCol[sw.row]=WILD;}}
+      grid[r]=newCol;
+      const strip=$('strip'+r);
+      strip.innerHTML=newCol.map((s,i)=>symHTML(s,`sym-${r}-${i}`,i<numNew?'cascade-new':'')).join('');
+    }
+    await ssleep(450);cascadeLevel++;
+    if(cascadeLevel>1)S.slots.stats.cascades++;
+  }
+  // Free spin multiplier
+  if(S.slots.inFreeSpins&&totalWin>0)totalWin=Math.floor(totalWin*S.slots.freeSpinMult);
+  S.slots.stats.spins++;
+  if(totalWin>0){
+    S.slots.stats.wins++;S.slots.stats.totalWon+=totalWin;
+    if(totalWin>S.slots.stats.biggestWin)S.slots.stats.biggestWin=totalWin;
+    S.balance+=totalWin;S.slots.xp+=totalWin;S.slots.winStreak++;
+    unlockAch('firstWin');if(S.slots.winStreak>=5)unlockAch('streak');
+    let msg='✨ Выигрыш';
+    if(firstEval&&firstEval.mult>1)msg+=` ×${firstEval.mult} (⚡)`;
+    if(firstEval&&firstEval.collectorBonus>0)msg+=` +💰${firstEval.collectorBonus}`;
+    if(S.slots.inFreeSpins)msg+=` ×${S.slots.freeSpinMult} (FREE)`;
+    msg+=`: +${totalWin} ${COIN}`;
+    if(hadJackpot){S.slots.stats.jackpots++;S.slots.jackpot=BASE_JACKPOT;confetti(180);winSound(3);
+      showSlotsMsg(`💎 ДЖЕКПОТ! +${totalWin} ${COIN}`,'win');unlockAch('jackpot');}
+    else if(totalWin>=bet*50){confetti(80);winSound(2);showSlotsMsg(`🔥 КРУПНЫЙ! ${msg}`,'win');}
+    else{confetti(25);winSound(1);showSlotsMsg(msg,'win');}
+  }else{S.slots.winStreak=0;loseSound();showSlotsMsg('😔 Мимо...','lose');}
+
+  // Sticky/Expanding wilds в free spins
+  if(S.slots.inFreeSpins){
+    let newSticky=false,expandedWild=false;
+    for(let r=0;r<5;r++)for(let row=0;row<3;row++){
+      if(grid[r][row]===WILD){
+        if(!S.slots.stickyWilds.some(w=>w.reel===r&&w.row===row)){
+          // 40% шанс расширения
+          if(Math.random()<0.4&&S.slots.stickyWilds.filter(w=>w.reel===r).length<3){
+            for(let rr=0;rr<3;rr++){
+              if(!S.slots.stickyWilds.some(w=>w.reel===r&&w.row===rr)){
+                S.slots.stickyWilds.push({reel:r,row:rr,expanded:true});
+              }
+            }
+            expandedWild=true;newSticky=true;
+          }else{
+            S.slots.stickyWilds.push({reel:r,row});newSticky=true;
+          }
+        }
+      }
+    }
+    if(newSticky)unlockAch('stickyWild');
+    if(expandedWild)showSlotsMsg('💎 РАСШИРЯЮЩИЙСЯ ВАЙЛД!','win');
+    for(const sw of S.slots.stickyWilds){
+      const el=$(`sym-${sw.reel}-${sw.row}`);
+      if(el)el.classList.add(sw.expanded?'sticky-expanded':'sticky');}
+  }
+
+  // Scatter wheel
+  if(initialSc>=3&&!S.slots.inFreeSpins){
+    unlockAch('scatter');showSlotsMsg(`🎁 ${initialSc} SCATTER — КОЛЕСО!`,'win');
+    confetti(80);setTimeout(()=>showBonusWheel(),1200*AS);
+  }else if(initialSc>=3&&S.slots.inFreeSpins){showSlotsMsg('🚫 Фри-спины не копятся!','info');}
+  if(Math.random()<0.05&&initialSc<3&&!S.slots.inFreeSpins)setTimeout(showMinigame,1500*AS);
+  if(totalWin>0&&!S.slots.inFreeSpins&&!S.slots.autoSpin&&!hadJackpot&&S.slots.freeSpins===0){
+    S.slots.gambleWin=totalWin;setTimeout(showGamble,1300*AS);}
+  if(S.slots.inFreeSpins)S.slots.freeSpinMult++;
+  if(usingFreeSpin&&S.slots.freeSpins===0){S.slots.inFreeSpins=false;S.slots.freeSpinMult=1;S.slots.stickyWilds=[];}
+  S.slots.spinning=false;save();updateUI();
+  if(S.slots.autoSpin&&(S.balance>=S.slots.bet||S.slots.freeSpins>0)&&$('wheelModal').classList.contains('hidden')){
+    setTimeout(()=>{if(S.slots.autoSpin&&$('wheelModal').classList.contains('hidden'))spinSlots();},700);
+  }else if(S.slots.autoSpin&&!$('wheelModal').classList.contains('hidden')){
+    S.slots.autoSpinPaused=true;S.slots.autoSpin=false;updateUI();
+  }else if(S.slots.autoSpin&&S.balance<S.slots.bet&&S.slots.freeSpins===0){
+    S.slots.autoSpin=false;updateUI();}
+}
+
+// ===== WHEEL =====
+function buildWheel(){
+  const g=$('wheelRotate');const n=WHEEL.length,segAngle=360/n,R=100;let html='';
+  for(let i=0;i<n;i++){
+    const a1=i*segAngle,a2=(i+1)*segAngle;
+    const a1Rad=a1*Math.PI/180,a2Rad=a2*Math.PI/180;
+    const x1=R*Math.sin(a1Rad),y1=-R*Math.cos(a1Rad);
+    const x2=R*Math.sin(a2Rad),y2=-R*Math.cos(a2Rad);
+    const seg=WHEEL[i];
+    html+=`<path d="M 0 0 L ${x1} ${y1} A ${R} ${R} 0 0 1 ${x2} ${y2} Z" fill="${seg.color}" stroke="#1a1a2e" stroke-width="2"/>`;
+    const midAngle=(a1+a2)/2;
+    html+=`<text x="0" y="0" transform="rotate(${midAngle}) translate(0, -62)" text-anchor="middle" dominant-baseline="middle" class="wheel-seg-label">${seg.label}</text>`;
+  }
+  g.innerHTML=html;
+}
+function pickWheelSegment(){const total=WHEEL.reduce((s,w)=>s+w.weight,0);let r=Math.random()*total;
+  for(let i=0;i<WHEEL.length;i++){r-=WHEEL[i].weight;if(r<=0)return i;}return WHEEL.length-1;}
+function showBonusWheel(){
+  if(!$('wheelRotate').innerHTML)buildWheel();
+  if(S.slots.autoSpin){S.slots.autoSpinPaused=true;S.slots.autoSpin=false;updateUI();}
+  $('wheelResult').textContent='';$('spinWheelBtn').disabled=false;$('spinWheelBtn').style.display='block';
+  $('wheelRotate').style.transition='none';$('wheelRotate').style.transform='rotate(0deg)';
+  $('wheelModal').classList.remove('hidden');
+  beep(600,0.15,'triangle',0.1);setTimeout(()=>beep(800,0.15,'triangle',0.1),150);setTimeout(()=>beep(1000,0.2,'triangle',0.1),300);
+}
+function spinWheel(){
+  $('spinWheelBtn').disabled=true;
+  const segIdx=pickWheelSegment();
+  const finalRot=360*5-(segIdx*45+22.5);
+  $('wheelRotate').style.transition='transform 4s cubic-bezier(0.17,0.67,0.12,0.99)';
+  $('wheelRotate').style.transform=`rotate(${finalRot}deg)`;
+  for(let i=0;i<30;i++)setTimeout(()=>beep(500+i*10,0.02,'square',0.03),i*130);
+  setTimeout(()=>applyWheelReward(segIdx),4200);
+}
+function applyWheelReward(segIdx){
+  const seg=WHEEL[segIdx];S.slots.stats.wheels++;unlockAch('wheel');
+  let msg='';
+  if(seg.type==='fs'){
+    if(S.slots.freeSpins===0){S.slots.freeSpins+=seg.amount;S.slots.stats.freeSpinsWon+=seg.amount;
+      msg=`🎁 +${seg.amount} БЕСПЛАТНЫХ ВРАЩЕНИЙ!`;if(seg.amount>=10)unlockAch('freeSpins');}
+    else{const bonus=S.slots.bet*5;S.balance+=bonus;
+      msg=`🚫 Фри-спины не копятся — +${bonus} ${COIN}`;}
+  }else if(seg.type==='mult'){const win=S.slots.bet*seg.amount;S.balance+=win;
+    msg=`💰 +${win} ${COIN} (${seg.amount}× ставка)!`;if(seg.amount>=50)unlockAch('bigWheel');}
+  else if(seg.type==='jackpot'){const win=Math.floor(S.slots.jackpot*0.5);S.balance+=win;S.slots.jackpot=BASE_JACKPOT;
+    msg=`💎 +${win} ${COIN} (половина джекпота!)`;confetti(180);winSound(3);unlockAch('jackpot');unlockAch('bigWheel');}
+  $('wheelResult').innerHTML=msg;$('spinWheelBtn').style.display='none';
+  confetti(60);winSound(2);save();updateUI();setTimeout(closeWheel,2200);
+}
+function closeWheel(){
+  $('wheelModal').classList.add('hidden');
+  if(S.slots.autoSpinPaused){S.slots.autoSpinPaused=false;
+    if(S.balance>=S.slots.bet||S.slots.freeSpins>0){S.slots.autoSpin=true;updateUI();setTimeout(()=>spinSlots(),500);}}
+}
+
+// ===== GAMBLE =====
+function showGamble(){
+  if(S.slots.gambleWin<=0)return;
+  $('gambleWin').innerHTML=money(S.slots.gambleWin);$('gambleResult').innerHTML='';
+  $('gambleRed').disabled=false;$('gambleBlack').disabled=false;$('gambleModal').classList.remove('hidden');
+}
+function gamblePick(color){
+  const isRed=Math.random()<0.5;
+  const suit=isRed?(Math.random()<0.5?'♥':'♦'):(Math.random()<0.5?'♠':'♣');
+  const value=VALS[rnd(VALS.length)];
+  const won=(color==='red'&&isRed)||(color==='black'&&!isRed);
+  $('gambleResult').innerHTML=`<div class="gamble-card" style="color:${isRed?'#ff6b6b':'#ccc'}">${value}${suit}</div>`;
+  if(won){S.slots.stats.gambles++;S.balance+=S.slots.gambleWin;S.slots.gambleWin*=2;unlockAch('gambleWin');
+    $('gambleWin').innerHTML=money(S.slots.gambleWin);
+    $('gambleResult').innerHTML+=`<div style="color:#7bffb0;margin-top:8px">🎉 УГАДАЛ! Теперь ${S.slots.gambleWin} ${COIN}</div>`;
+    winSound(1);confetti(30);save();updateUI();
+    if(S.slots.gambleWin>=10000){$('gambleRed').disabled=true;$('gambleBlack').disabled=true;
+      $('gambleResult').innerHTML+=`<div style="color:#ffd700;margin-top:6px">💎 Максимум! Забирай!</div>`;}
+  }else{S.balance-=S.slots.gambleWin;S.slots.gambleWin=0;
+    $('gambleResult').innerHTML+=`<div style="color:#ff6b6b;margin-top:8px">😞 Не угадал!</div>`;
+    loseSound();$('gambleRed').disabled=true;$('gambleBlack').disabled=true;save();updateUI();
+    setTimeout(()=>{$('gambleModal').classList.add('hidden');},1800);}
+}
+function collectGamble(){S.slots.gambleWin=0;$('gambleModal').classList.add('hidden');beep(1000,0.1,'sine',0.08);}
+
+// ===== ROULETTE =====
+function colorOf(n){return n===0?'green':(REDS.has(n)?'red':'black');}
+function buildRouletteBoard(){
+  const grid=$('numbersGrid');grid.innerHTML='';
+  for(let i=1;i<=36;i++){const b=document.createElement('button');
+    b.className='num '+colorOf(i);b.dataset.bet='n'+i;b.textContent=i;grid.appendChild(b);}
+  const out=$('outsideBets');out.innerHTML='';
+  const bets=[{k:'red',l:'🔴 КРАСН'},{k:'black',l:'⚫ ЧЁРН'},{k:'odd',l:'НЕЧЁТ'},{k:'even',l:'ЧЁТ'},
+    {k:'low',l:'1-18'},{k:'high',l:'19-36'},{k:'d1',l:'1-12'},{k:'d2',l:'13-24'},{k:'d3',l:'25-36'}];
+  bets.forEach(b=>{const el=document.createElement('button');
+    el.className='outside-bet';el.dataset.bet=b.k;el.textContent=b.l;out.appendChild(el);});
+  document.querySelectorAll('[data-bet]').forEach(el=>{
+    if(el.dataset.bet.startsWith('n')||el.classList.contains('outside-bet'))
+      el.addEventListener('click',()=>addRouletteBet(el.dataset.bet));});
+}
+function addRouletteBet(key){
+  if(S.roulette.spinning)return;const chip=S.roulette.chip;if(S.balance<chip)return;
+  S.balance-=chip;S.roulette.bets[key]=(S.roulette.bets[key]||0)+chip;
+  beep(500,0.05,'sine',0.05);updateUI();
+}
+function updateRouletteUI(){
+  $('rouletteTotal').textContent=Object.values(S.roulette.bets).reduce((a,b)=>a+b,0);
+  document.querySelectorAll('[data-bet]').forEach(el=>{
+    if(!el.closest('.roulette-board')&&!el.classList.contains('outside-bet'))return;
+    const key=el.dataset.bet;
+    if(S.roulette.bets[key]){el.classList.add('has-bet');el.dataset.betchip=S.roulette.bets[key];}
+    else{el.classList.remove('has-bet');el.removeAttribute('data-betchip');}});
+  document.querySelectorAll('[data-chip]').forEach(b=>b.classList.toggle('active',parseInt(b.dataset.chip)===S.roulette.chip));
+}
+function clearRouletteBets(){
+  if(S.roulette.spinning)return;let ref=0;
+  for(const v of Object.values(S.roulette.bets))ref+=v;
+  S.balance+=ref;S.roulette.bets={};updateUI();
+}
+async function spinRoulette(){
+  if(S.roulette.spinning)return;
+  const total=Object.values(S.roulette.bets).reduce((a,b)=>a+b,0);
+  if(total===0){$('rouletteInfo').textContent='⚠️ Сделайте ставку!';return;}
+  S.roulette.spinning=true;$('spinRouletteBtn').disabled=true;$('rouletteInfo').textContent='🎡 Крутим...';
+  for(let i=0;i<15;i++){$('rouletteInfo').textContent=`🎡 ${rnd(37)}`;beep(400+i*50,0.03,'square',0.03);await sleep(60+i*20);}
+  const result=rnd(37),color=colorOf(result);
+  const emoji=color==='red'?'🔴':color==='black'?'⚫':'🟢';
+  const css=color==='red'?'#ff4444':color==='black'?'#ccc':'#44ff44';
+  $('rouletteInfo').innerHTML=`Выпало: <b style="color:${css}">${result} ${emoji}</b>`;
+  const parity=result===0?null:(result%2===0?'even':'odd');
+  const half=result===0?null:(result<=18?'low':'high');
+  let dozen=null;if(result>=1&&result<=12)dozen='d1';else if(result>=13&&result<=24)dozen='d2';else if(result>=25&&result<=36)dozen='d3';
+  let totalWin=0;
+  for(const[k,a]of Object.entries(S.roulette.bets)){let m=0;
+    if(k==='n'+result)m=36;else if(k===color&&color!=='green')m=2;
+    else if(k===parity&&parity)m=2;else if(k===half&&half)m=2;else if(k===dozen&&dozen)m=3;
+    if(m>0)totalWin+=a*m;}
+  if(total>=100)unlockAch('bigBettor');
+  S.roulette.bets={};
+  if(totalWin>0){S.balance+=totalWin;S.roulette.wins++;winSound(totalWin>total?2:1);confetti(30);
+    unlockAch('firstWin');if(S.roulette.wins>=10)unlockAch('rouletteRuler');
+    setTimeout(()=>{$('rouletteInfo').innerHTML+=`<div style="color:#7bffb0;margin-top:4px">+${totalWin} ${COIN}</div>`;},100);
+  }else{loseSound();setTimeout(()=>{$('rouletteInfo').innerHTML+=`<div style="color:#ff6b6b;margin-top:4px">Проигрыш</div>`;},100);}
+  S.roulette.spinning=false;$('spinRouletteBtn').disabled=false;save();updateUI();
+}
+
+// ===== BLACKJACK =====
+function newDeck(){const d=[];for(const s of SUITS)for(const v of VALS)d.push({s,v});
+  for(let i=d.length-1;i>0;i--){const j=rnd(i+1);[d[i],d[j]]=[d[j],d[i]];}return d;}
+function handValue(h){let t=0,a=0;for(const c of h){if(c.v==='A'){t+=11;a++;}else if(['J','Q','K'].includes(c.v))t+=10;else t+=parseInt(c.v);}while(t>21&&a>0){t-=10;a--;}return t;}
+function cardHTML(c,hidden){if(hidden)return `<div class="card hidden">?</div>`;
+  const red=c.s==='♥'||c.s==='♦';return `<div class="card ${red?'red':''}">${c.v}${c.s}</div>`;}
+function renderBJ(){const bj=S.blackjack;
+  $('dealerCards').innerHTML=bj.dealer.map((c,i)=>cardHTML(c,bj.phase==='playing'&&i===1)).join('');
+  $('playerCards').innerHTML=bj.player.map(c=>cardHTML(c)).join('');
+  if(bj.phase==='playing'){$('dealerScore').textContent='(?)';$('playerScore').textContent=`(${handValue(bj.player)})`;}
+  else{$('dealerScore').textContent=bj.dealer.length?`(${handValue(bj.dealer)})`:'';$('playerScore').textContent=bj.player.length?`(${handValue(bj.player)})`:'';}}
+function showBJMsg(t,c){const m=$('bjMsg');m.textContent=t;m.className='msg '+(c||'');}
+function drawCard(){if(S.blackjack.deck.length===0)S.blackjack.deck=newDeck();return S.blackjack.deck.pop();}
+function dealBJ(){
+  const bj=S.blackjack;if(bj.phase==='playing'||bj.phase==='dealer')return;
+  if(S.balance<bj.bet){showBJMsg('❌ Не хватает фишек','error');return;}
+  S.balance-=bj.bet;if(bj.bet>=100)unlockAch('bigBettor');
+  bj.deck=newDeck();bj.player=[drawCard(),drawCard()];bj.dealer=[drawCard(),drawCard()];
+  bj.phase='playing';bj.doubled=false;showBJMsg('');
+  $('dealBtn').style.display='none';$('bjActions').classList.remove('hidden');$('doubleBtn').disabled=false;
+  renderBJ();updateUI();beep(600,0.05,'sine',0.05);setTimeout(()=>beep(700,0.05,'sine',0.05),100);
+  if(handValue(bj.player)===21)setTimeout(()=>finishBJ('bj'),400);
+}
+function bjHit(){const bj=S.blackjack;if(bj.phase!=='playing')return;
+  bj.player.push(drawCard());$('doubleBtn').disabled=true;renderBJ();beep(600,0.05,'sine',0.05);
+  if(handValue(bj.player)>21)setTimeout(()=>finishBJ('bust'),400);
+  else if(handValue(bj.player)===21)setTimeout(()=>finishBJ('stand'),400);updateUI();}
+function bjStand(){if(S.blackjack.phase!=='playing')return;finishBJ('stand');}
+function bjDouble(){const bj=S.blackjack;if(bj.phase!=='playing'||bj.doubled)return;
+  if(S.balance<bj.bet){showBJMsg('Нет фишек','error');return;}
+  S.balance-=bj.bet;bj.bet*=2;bj.doubled=true;
+  bj.player.push(drawCard());$('doubleBtn').disabled=true;renderBJ();
+  if(handValue(bj.player)>21)setTimeout(()=>finishBJ('bust'),400);
+  else setTimeout(()=>finishBJ('stand'),400);updateUI();}
+async function finishBJ(action){
+  const bj=S.blackjack;bj.phase='dealer';$('bjActions').classList.add('hidden');
+  const pv=handValue(bj.player);let payout=0,msg='',cls='';
+  if(action==='bust'){msg=`💥 Перебор (${pv})`;cls='lose';loseSound();}
+  else if(action==='bj'){if(handValue(bj.dealer)===21){payout=bj.bet;msg='🤝 Пуш';cls='info';}
+    else{payout=Math.floor(bj.bet*2.5);msg=`🃏 BLACKJACK! +${payout} ${COIN}`;cls='win';winSound(2);confetti(40);}}
+  else{renderBJ();await sleep(400);
+    while(handValue(bj.dealer)<17){bj.dealer.push(drawCard());renderBJ();beep(500,0.05,'sine',0.05);await sleep(400);}
+    const dv=handValue(bj.dealer);
+    if(dv>21){payout=bj.bet*2;msg=`🎉 Дилер перебрал! +${payout} ${COIN}`;cls='win';winSound(1);confetti(30);}
+    else if(pv>dv){payout=bj.bet*2;msg=`🎉 Победа! +${payout} ${COIN}`;cls='win';winSound(1);confetti(30);}
+    else if(pv===dv){payout=bj.bet;msg='🤝 Пуш';cls='info';}
+    else{msg=`😔 Дилер выиграл`;cls='lose';loseSound();}}
+  if(payout>0){S.balance+=payout;
+    if(payout>bj.bet||action==='bj'){S.blackjack.wins++;unlockAch('firstWin');
+      if(S.blackjack.wins>=5)unlockAch('blackjackMaster');}}
+  bj.phase='idle';bj.player=[];bj.dealer=[];renderBJ();showBJMsg(msg,cls);
+  $('dealBtn').style.display='block';save();updateUI();
+}
+
+// ===== POKER =====
+function setPokerBotCount(n,silent){
+  const P=S.poker;
+  if(!silent&&P.phase!=='idle'&&P.phase!=='complete')return;
+  while(P.players.length>1+n)P.players.pop();
+  while(P.players.length<1+n){P.players.push({name:`AI ${P.players.length}`,hole:[],bet:0,folded:false,isHuman:false,
+    hasActed:false,allIn:false,stack:10000,handResult:null});}
+  if(P.dealerIndex>=P.players.length)P.dealerIndex=0;
+  P.botCount=n;renderPoker();save();
+}
+function evaluate5(cards){
+  const vals=cards.map(c=>VMAP[c.v]).sort((a,b)=>b-a);
+  const suits=cards.map(c=>c.s);
+  const isFlush=suits.every(s=>s===suits[0]);
+  let isStraight=false,high=0;
+  if(vals[0]-vals[4]===4&&new Set(vals).size===5){isStraight=true;high=vals[0];}
+  if(!isStraight&&vals[0]===14&&vals[1]===5&&vals[2]===4&&vals[3]===3&&vals[4]===2){isStraight=true;high=5;}
+  const cnt={};vals.forEach(v=>cnt[v]=(cnt[v]||0)+1);
+  const grp=Object.entries(cnt).map(([v,c])=>({v:+v,c})).sort((a,b)=>b.c-a.c||b.v-a.v);
+  if(isFlush&&isStraight){if(high===14)return{rank:9,tb:[],name:'Роял-флеш'};return{rank:8,tb:[high],name:'Стрит-флеш'};}
+  if(grp[0].c===4)return{rank:7,tb:[grp[0].v,grp[1].v],name:'Каре'};
+  if(grp[0].c===3&&grp[1].c===2)return{rank:6,tb:[grp[0].v,grp[1].v],name:'Фулл-хаус'};
+  if(isFlush)return{rank:5,tb:vals,name:'Флеш'};
+  if(isStraight)return{rank:4,tb:[high],name:'Стрит'};
+  if(grp[0].c===3)return{rank:3,tb:[grp[0].v,grp[1].v,grp[2].v],name:'Тройка'};
+  if(grp[0].c===2&&grp[1].c===2)return{rank:2,tb:[grp[0].v,grp[1].v,grp[2].v],name:'Две пары'};
+  if(grp[0].c===2)return{rank:1,tb:[grp[0].v,grp[1].v,grp[2].v,grp[3].v],name:'Пара'};
+  return{rank:0,tb:vals,name:'Старшая карта'};
+}
+function evaluate7(cards){let best=null;const n=cards.length;
+  for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++)
+    for(let d=c+1;d<n;d++)for(let e=d+1;e<n;e++){
+      const h=evaluate5([cards[a],cards[b],cards[c],cards[d],cards[e]]);
+      if(!best||cmpHands(h,best)>0)best=h;}return best;}
+function cmpHands(a,b){if(a.rank!==b.rank)return a.rank-b.rank;
+  for(let i=0;i<Math.max(a.tb.length,b.tb.length);i++){
+    const av=a.tb[i]||0,bv=b.tb[i]||0;if(av!==bv)return av-bv;}return 0;}
+function showPokerMsg(t,c){const m=$('pokerMsg');m.textContent=t;m.className='msg '+(c||'');}
+function getStack(p){return p.isHuman?S.balance:p.stack;}
+function deductStack(p,a){if(p.isHuman)S.balance-=a;else p.stack-=a;}
+function addStack(p,a){if(p.isHuman)S.balance+=a;else p.stack+=a;}
+function renderPoker(){
+  const P=S.poker;
+  let ch='';for(let i=0;i<5;i++)ch+=P.community[i]?cardHTML(P.community[i]):'<div class="card empty"></div>';
+  $('communityCards').innerHTML=ch;
+  let aiHTML='';
+  for(let i=1;i<P.players.length;i++){
+    const p=P.players[i];const hide=!P.revealAI||p.folded||p.hole.length===0;
+    aiHTML+=`<div class="poker-seat"><div class="seat-name">${p.name}<span class="seat-bet">${p.bet>0?p.bet+COIN:(p.folded?'FOLD':'')}</span></div><div class="poker-cards">${p.hole.map(c=>cardHTML(c,hide)).join('')}</div></div>`;
+  }
+  $('aiSeats').innerHTML=aiHTML;
+  const p0=P.players[0];
+  $('cards0').innerHTML=p0.hole.map(c=>cardHTML(c,false)).join('');
+  $('bet0').innerHTML=p0.bet>0?p0.bet+COIN:(p0.folded?'FOLD':'');
+  $('pokerPot').innerHTML=`<b>${P.pot}</b>${COIN}`;
+  $('pokerLog').innerHTML=P.log.slice(-8).map(l=>{
+    const cls=l.includes('выигрывает')?'log-win':(l.includes('ВЫ')?'log-human':'');
+    return `<div class="${cls}">${l}</div>`;}).join('');
+  document.querySelectorAll('[data-poker-bots]').forEach(b=>{
+    b.classList.toggle('active',parseInt(b.dataset.pokerBots)===P.players.length-1);
+    b.disabled=P.phase!=='idle'&&P.phase!=='complete';});
+}
+function firstToAct(street){const P=S.poker,n=P.players.length;
+  const start=street==='preflop'?(P.dealerIndex+3)%n:(P.dealerIndex+1)%n;
+  for(let i=0;i<n;i++){const idx=(start+i)%n;if(!P.players[idx].folded)return idx;}return -1;}
+function getNextActor(fromIdx){const P=S.poker,n=P.players.length;
+  for(let i=1;i<=n;i++){const idx=(fromIdx+i)%n,p=P.players[idx];
+    if(p.folded||p.allIn)continue;if(p.bet<P.currentBet||!p.hasActed)return idx;}return -1;}
+function postBlind(idx,amount){const P=S.poker,p=P.players[idx];
+  const actual=Math.min(amount,getStack(p));
+  deductStack(p,actual);p.bet+=actual;P.pot+=actual;
+  P.currentBet=Math.max(P.currentBet,p.bet);P.log.push(`${p.name} блайнд ${actual}`);}
+function startPokerHand(){
+  const P=S.poker;if(P.phase!=='idle'&&P.phase!=='complete')return;
+  if(S.balance<P.bigBlind){showPokerMsg('❌ Мало фишек','error');return;}
+  P.phase='preflop';P.deck=newDeck();P.community=[];P.pot=0;P.currentBet=0;
+  P.minRaise=P.bigBlind;P.log=[];P.revealAI=false;P.waitingForHuman=false;
+  for(const p of P.players){p.hole=[];p.bet=0;p.folded=false;p.hasActed=false;p.allIn=false;p.handResult=null;
+    if(!p.isHuman&&p.stack<P.bigBlind*2)p.stack=10000;}
+  P.dealerIndex=(P.dealerIndex+1)%P.players.length;
+  for(let i=0;i<2;i++)for(const p of P.players)p.hole.push(P.deck.pop());
+  postBlind((P.dealerIndex+1)%P.players.length,P.smallBlind);
+  postBlind((P.dealerIndex+2)%P.players.length,P.bigBlind);
+  P.activePlayer=firstToAct('preflop');
+  renderPoker();updatePokerUI();$('dealPokerBtn').style.display='none';showPokerMsg('');
+  setTimeout(processPokerAction,600);
+}
+function processPokerAction(){
+  const P=S.poker;if(P.phase==='complete'||P.phase==='showdown')return;
+  const active=P.players.filter(p=>!p.folded);
+  if(active.length===1){endPokerHand(active[0],'Все спасовали');return;}
+  if(active.every(p=>p.allIn)){while(P.community.length<5)P.community.push(P.deck.pop());renderPoker();setTimeout(showdown,800);return;}
+  const actComplete=active.every(p=>p.hasActed&&p.bet===P.currentBet);
+  if(actComplete){advanceStreet();return;}
+  const next=getNextActor(P.activePlayer);if(next===-1){advanceStreet();return;}
+  P.activePlayer=next;const p=P.players[next];
+  if(p.folded||p.allIn){setTimeout(processPokerAction,100);return;}
+  if(p.isHuman){P.waitingForHuman=true;updatePokerUI();
+    const toCall=P.currentBet-p.bet;
+    if(toCall>S.balance){showPokerMsg(`Не хватает (нужно ${toCall})`,'error');$('callBtn').disabled=true;$('raiseBtn').disabled=true;$('foldBtn').disabled=false;}
+    else{$('callBtn').textContent=toCall===0?'CHECK':`CALL ${toCall}`;$('callBtn').disabled=false;
+      $('raiseBtn').textContent=`RAISE ${P.minRaise}`;
+      $('raiseBtn').disabled=S.balance<toCall+P.minRaise;$('foldBtn').disabled=false;}
+    renderPoker();
+  }else{setTimeout(()=>aiPokerAct(next),700);}
+}
+function aiPokerAct(idx){
+  const P=S.poker,p=P.players[idx];const toCall=P.currentBet-p.bet;
+  const strength=aiStrength(p);const potOdds=P.pot>0?toCall/(P.pot+toCall):0;
+  let action='fold',amount=0;
+  if(toCall===0){if(strength>0.55&&Math.random()<0.7){action='raise';amount=Math.min(20,p.stack);}else{action='check';}}
+  else{if(strength>0.7){if(Math.random()<0.45&&p.stack>P.currentBet+20){action='raise';amount=Math.min(20,p.stack);}else{action='call';}}
+    else if(strength>Math.max(0.3,potOdds+0.1)){action='call';}else{action='fold';}}
+  applyPokerAction(idx,action,amount);
+}
+function aiStrength(p){
+  if(S.poker.community.length===0){const[c1,c2]=p.hole;const v1=VMAP[c1.v],v2=VMAP[c2.v];
+    if(v1===v2)return 0.55+(v1-2)/40;if(v1>=12&&v2>=12)return 0.55;
+    if(v1>=13||v2>=13)return 0.38;if(c1.s===c2.s)return 0.32;return 0.18;}
+  const res=evaluate7([...p.hole,...S.poker.community]);
+  const map={0:0.1,1:0.3,2:0.5,3:0.65,4:0.75,5:0.8,6:0.9,7:0.95,8:0.98,9:1.0};
+  return map[res.rank]||0.1;
+}
+function applyPokerAction(idx,action,amount){
+  const P=S.poker,p=P.players[idx],stack=getStack(p);
+  if(action==='fold'){p.folded=true;P.log.push(`${p.name} пас`);}
+  else if(action==='check'){P.log.push(`${p.name} чек`);}
+  else if(action==='call'){const tc=Math.min(P.currentBet-p.bet,stack);deductStack(p,tc);p.bet+=tc;P.pot+=tc;if(tc===stack)p.allIn=true;P.log.push(`${p.name} колл ${tc}`);}
+  else if(action==='raise'){const raiseTo=P.currentBet+amount;const toAdd=Math.min(raiseTo-p.bet,stack);
+    deductStack(p,toAdd);p.bet+=toAdd;P.pot+=toAdd;P.currentBet=p.bet;P.minRaise=Math.max(P.minRaise,amount);
+    for(const o of P.players){if(o!==p&&!o.folded)o.hasActed=false;}
+    if(toAdd===stack)p.allIn=true;P.log.push(`${p.name} рейз ${p.bet}`);}
+  p.hasActed=true;renderPoker();updatePokerUI();
+  const active=P.players.filter(pl=>!pl.folded);
+  if(active.length===1){setTimeout(()=>endPokerHand(active[0],'Все спасовали'),400);return;}
+  setTimeout(processPokerAction,400);
+}
+function advanceStreet(){
+  const P=S.poker;const active=P.players.filter(p=>!p.folded);
+  if(active.length===1){endPokerHand(active[0],'Все спасовали');return;}
+  for(const p of P.players){p.bet=0;p.hasActed=false;}
+  P.currentBet=0;P.minRaise=P.bigBlind;
+  if(P.phase==='preflop'){P.phase='flop';P.community.push(P.deck.pop(),P.deck.pop(),P.deck.pop());}
+  else if(P.phase==='flop'){P.phase='turn';P.community.push(P.deck.pop());}
+  else if(P.phase==='turn'){P.phase='river';P.community.push(P.deck.pop());}
+  else if(P.phase==='river'){showdown();return;}
+  if(active.every(p=>p.allIn)){while(P.community.length<5)P.community.push(P.deck.pop());renderPoker();setTimeout(showdown,800);return;}
+  P.activePlayer=firstToAct(P.phase);P.waitingForHuman=false;
+  renderPoker();updatePokerUI();$('pokerActionBtns').classList.add('hidden');showPokerMsg('');
+  setTimeout(processPokerAction,600);
+}
+function showdown(){
+  const P=S.poker;P.phase='showdown';P.revealAI=true;P.waitingForHuman=false;
+  $('pokerActionBtns').classList.add('hidden');
+  const active=P.players.filter(p=>!p.folded);
+  let best=null,winners=[];
+  for(const p of active){const res=evaluate7([...p.hole,...P.community]);p.handResult=res;
+    if(!best||cmpHands(res,best)>0){best=res;winners=[p];}
+    else if(cmpHands(res,best)===0)winners.push(p);}
+  const share=Math.floor(P.pot/winners.length);const leftover=P.pot-share*winners.length;
+  for(let i=0;i<winners.length;i++)addStack(winners[i],share+(i===0?leftover:0));
+  const names=winners.map(w=>`${w.name} (${w.handResult.name})`).join(' и ');
+  const msg=`${names} выигрывают ${P.pot}${COIN}`;
+  P.log.push(msg);showPokerMsg(msg,'win');
+  if(winners.some(w=>w.isHuman)){winSound(2);confetti(60);S.poker.wins++;
+    if(S.poker.wins===1)unlockAch('pokerFirst');if(S.poker.wins>=10)unlockAch('pokerMaster');}
+  renderPoker();updatePokerUI();
+  setTimeout(()=>{P.phase='complete';$('dealPokerBtn').style.display='block';save();updateUI();},2500);
+}
+function endPokerHand(winner,reason){
+  const P=S.poker;P.phase='showdown';P.revealAI=true;P.waitingForHuman=false;
+  $('pokerActionBtns').classList.add('hidden');
+  addStack(winner,P.pot);
+  const msg=`${winner.name} выигрывает ${P.pot}${COIN} (${reason})`;
+  P.log.push(msg);showPokerMsg(msg,'win');
+  if(winner.isHuman){winSound(2);confetti(40);S.poker.wins++;
+    if(S.poker.wins===1)unlockAch('pokerFirst');if(S.poker.wins>=10)unlockAch('pokerMaster');}
+  renderPoker();updatePokerUI();
+  setTimeout(()=>{P.phase='complete';$('dealPokerBtn').style.display='block';save();updateUI();},1800);
+}
+function updatePokerUI(){
+  const P=S.poker;
+  const show=P.waitingForHuman&&P.phase!=='complete'&&P.phase!=='showdown'&&P.phase!=='idle';
+  $('pokerActionBtns').classList.toggle('hidden',!show);
+  $('dealPokerBtn').style.display=(P.phase==='idle'||P.phase==='complete')?'block':'none';
+  if(show){const p=P.players[0];const toCall=P.currentBet-p.bet;
+    if(toCall<=S.balance){$('callBtn').textContent=toCall===0?'CHECK':`CALL ${toCall}`;$('callBtn').disabled=false;}
+    else{$('callBtn').disabled=true;}
+    $('raiseBtn').textContent=`RAISE ${P.minRaise}`;
+    $('raiseBtn').disabled=S.balance<toCall+P.minRaise;$('foldBtn').disabled=false;}
+}
+
+// ===== DURAK =====
+function newDurakDeck(){
+  const d=[];for(const s of DURAK_SUITS)for(const r of DURAK_RANKS)d.push({s,v:r});
+  for(let i=d.length-1;i>0;i--){const j=rnd(i+1);[d[i],d[j]]=[d[j],d[i]];}return d;
+}
+function canBeat(defCard,attCard){
+  if(defCard.s===attCard.s)return DURAK_VALS[defCard.v]>DURAK_VALS[attCard.v];
+  if(defCard.s===S.durak.trump&&attCard.s!==S.durak.trump)return true;return false;}
+function botDefend(attackCard){
+  const botHand=S.durak.botHand;const beating=botHand.filter(c=>canBeat(c,attackCard));
+  if(beating.length===0)return null;
+  beating.sort((a,b)=>{const aT=a.s===S.durak.trump?1:0,bT=b.s===S.durak.trump?1:0;
+    if(aT!==bT)return aT-bT;return DURAK_VALS[a.v]-DURAK_VALS[b.v];});return beating[0];}
+function botAttack(){
+  const botHand=S.durak.botHand;if(botHand.length===0)return null;
+  const nonTrump=botHand.filter(c=>c.s!==S.durak.trump);
+  const pool=nonTrump.length>0?nonTrump:botHand;
+  pool.sort((a,b)=>DURAK_VALS[a.v]-DURAK_VALS[b.v]);return pool[0];}
+function showDurakMsg(t,c){const m=$('durakMsg');m.textContent=t;m.className='msg '+(c||'');}
+function renderDurak(){
+  const D=S.durak;
+  $('durakBotHand').innerHTML=D.botHand.map(()=>`<div class="card hidden">?</div>`).join('');
+  $('durakBotCount').textContent=D.botHand.length;
+  let tableHTML='';
+  for(const t of D.table){const attackCard=cardHTML(t.attack);
+    const defenseCard=t.defense?cardHTML(t.defense):'';
+    tableHTML+=`<div class="durak-table-pair">${attackCard}${defenseCard}</div>`;}
+  $('durakTable').innerHTML=tableHTML||'<div class="durak-empty">Стол пуст</div>';
+  const ph=$('durakPlayerHand');ph.innerHTML='';
+  D.playerHand.forEach(c=>{
+    const card=document.createElement('div');
+    card.className='card'+(c.s==='♥'||c.s==='♦'?' red':'')+(c.s===D.trump?' trump':'');
+    card.textContent=c.v+c.s;
+    if(D.phase==='playerAttack'||D.phase==='playerDefend'){
+      card.classList.add('clickable');card.addEventListener('click',()=>handleDurakCardClick(c));}
+    ph.appendChild(card);
+  });
+  $('durakPlayerCount').textContent=D.playerHand.length;
+  const trumpEl=$('durakTrump');const isRed=D.trump==='♥'||D.trump==='♦';
+  trumpEl.textContent=D.trump;trumpEl.style.color=isRed?'#ff6b6b':'#ccc';
+  $('durakDeckCount').textContent=D.deck.length;
+  $('durakScore').textContent=`${D.playerWins}:${D.botWins}`;
+  $('durakStartBtn').style.display=(D.phase==='idle'||D.phase==='gameEnd')?'block':'none';
+  $('durakActions').classList.toggle('hidden',D.phase!=='playerDefend');
+}
+function handleDurakCardClick(card){
+  const D=S.durak;
+  if(D.phase==='playerAttack'){
+    const idx=D.playerHand.findIndex(c=>c.s===card.s&&c.v===card.v);
+    if(idx===-1)return;
+    const played=D.playerHand.splice(idx,1)[0];
+    D.table.push({attack:played,defense:null});D.phase='botDefend';
+    showDurakMsg('Бот думает...','info');renderDurak();updateUI();
+    setTimeout(botDefendTurn,900);
+  }else if(D.phase==='playerDefend'){
+    const t=D.table[D.table.length-1];
+    if(!canBeat(card,t.attack)){showDurakMsg('❌ Эта карта не бьёт!','error');return;}
+    const idx=D.playerHand.findIndex(c=>c.s===card.s&&c.v===card.v);
+    const played=D.playerHand.splice(idx,1)[0];t.defense=played;
+    D.phase='roundEnd';showDurakMsg('✅ Вы отбились!','win');renderDurak();updateUI();
+    setTimeout(()=>{D.table=[];drawDurakCards();
+      if(checkDurakWin())return;
+      D.phase='playerAttack';showDurakMsg('Атакуйте!','info');renderDurak();updateUI();},1000);}
+}
+function botDefendTurn(){
+  const D=S.durak;const t=D.table[D.table.length-1];
+  const defense=botDefend(t.attack);
+  if(defense){
+    const idx=D.botHand.findIndex(c=>c.s===defense.s&&c.v===defense.v);
+    D.botHand.splice(idx,1);t.defense=defense;
+    showDurakMsg(`Бот побил ${defense.v}${defense.s}`,'info');renderDurak();updateUI();
+    setTimeout(()=>{D.table=[];drawDurakCards();
+      if(checkDurakWin())return;
+      D.phase='botAttack';showDurakMsg('Бот атакует...','info');renderDurak();updateUI();
+      setTimeout(botAttackTurn,900);},1000);
+  }else{showDurakMsg('Бот забирает!','info');renderDurak();updateUI();
+    setTimeout(()=>{for(const t of D.table){D.botHand.push(t.attack);if(t.defense)D.botHand.push(t.defense);}
+      D.table=[];drawDurakCards();if(checkDurakWin())return;
+      D.phase='playerAttack';showDurakMsg('Бот взял. Атакуйте!','info');renderDurak();updateUI();},1000);}
+}
+function botAttackTurn(){
+  const D=S.durak;const card=botAttack();
+  if(!card){D.phase='playerAttack';showDurakMsg('У бота нет карт!','info');renderDurak();return;}
+  const idx=D.botHand.findIndex(c=>c.s===card.s&&c.v===card.v);
+  D.botHand.splice(idx,1);D.table.push({attack:card,defense:null});
+  D.phase='playerDefend';
+  showDurakMsg(`Бот атакует ${card.v}${card.s}. Побейте или возьмите`,'info');
+  renderDurak();updateUI();
+}
+function drawDurakCards(){
+  const D=S.durak;
+  while(D.playerHand.length<6&&D.deck.length>0)D.playerHand.push(D.deck.shift());
+  while(D.botHand.length<6&&D.deck.length>0)D.botHand.push(D.deck.shift());
+}
+function checkDurakWin(){
+  const D=S.durak;if(D.deck.length>0)return false;
+  if(D.playerHand.length===0){D.phase='gameEnd';D.winner='player';D.playerWins++;
+    toast('🎉 Вы выиграли в дурака!','🃏');winSound(2);confetti(60);
+    unlockAch('durakWin');if(D.playerWins>=5)unlockAch('durakMaster');
+    save();renderDurak();updateUI();return true;}
+  if(D.botHand.length===0){D.phase='gameEnd';D.winner='bot';D.botWins++;
+    toast('😔 Вы проиграли в дурака','🃏');loseSound();save();renderDurak();updateUI();return true;}
+  return false;
+}
+function startDurak(){
+  const D=S.durak;if(D.phase!=='idle'&&D.phase!=='gameEnd')return;
+  D.deck=newDurakDeck();D.trumpCard=D.deck.pop();D.trump=D.trumpCard.s;
+  D.playerHand=D.deck.splice(0,6);D.botHand=D.deck.splice(0,6);
+  D.table=[];D.phase='playerAttack';D.winner=null;
+  const pLow=D.playerHand.filter(c=>c.s===D.trump).sort((a,b)=>DURAK_VALS[a.v]-DURAK_VALS[b.v])[0];
+  const bLow=D.botHand.filter(c=>c.s===D.trump).sort((a,b)=>DURAK_VALS[a.v]-DURAK_VALS[b.v])[0];
+  let firstAttacker='player';
+  if(!pLow&&bLow)firstAttacker='bot';else if(pLow&&!bLow)firstAttacker='player';
+  else if(pLow&&bLow)firstAttacker=DURAK_VALS[pLow.v]<DURAK_VALS[bLow.v]?'player':'bot';
+  renderDurak();updateUI();
+  if(firstAttacker==='bot'){D.phase='botAttack';showDurakMsg('Бот начинает!','info');setTimeout(botAttackTurn,900);}
+  else{showDurakMsg('Ваш ход! Кликните карту для атаки','info');}
+}
+function playerTakeDurak(){
+  const D=S.durak;if(D.phase!=='playerDefend')return;
+  for(const t of D.table){D.playerHand.push(t.attack);if(t.defense)D.playerHand.push(t.defense);}
+  D.table=[];drawDurakCards();if(checkDurakWin())return;
+  D.phase='botAttack';showDurakMsg('Вы взяли. Бот атакует снова','info');
+  renderDurak();updateUI();setTimeout(botAttackTurn,1000);
+}
+function playerPassDurak(){
+  const D=S.durak;if(D.phase!=='playerDefend')return;
+  const t=D.table[D.table.length-1];
+  if(t.defense===null){showDurakMsg('Сначала побейте карту!','error');return;}
+  D.table=[];drawDurakCards();if(checkDurakWin())return;
+  D.phase='playerAttack';showDurakMsg('Вы отбились! Атакуйте снова','win');
+  renderDurak();updateUI();
+}
+
+// ===== CRAPS =====
+function buildCrapsBoard(){
+  const c=$('crapsBets');c.innerHTML='';
+  CRAPS_BETS.forEach(b=>{
+    const el=document.createElement('button');
+    el.className='craps-bet';el.dataset.crapsBet=b.key;
+    el.innerHTML=`${b.label}<br><span style="font-size:10px;color:#ffd700">×${b.payout}</span>`;
+    el.addEventListener('click',()=>addCrapsBet(b.key));
+    c.appendChild(el);
+  });
+}
+function addCrapsBet(key){
+  if(S.craps.spinning)return;
+  const chip=S.craps.chip;if(S.balance<chip)return;
+  S.balance-=chip;S.craps.bets[key]=(S.craps.bets[key]||0)+chip;
+  beep(500,0.05,'sine',0.05);updateCrapsUI();updateUI();
+}
+function updateCrapsUI(){
+  $('crapsTotal').textContent=Object.values(S.craps.bets).reduce((a,b)=>a+b,0);
+  document.querySelectorAll('[data-craps-bet]').forEach(el=>{
+    const key=el.dataset.crapsBet;
+    if(S.craps.bets[key]){el.classList.add('has-bet');el.dataset.betchip=S.craps.bets[key];}
+    else{el.classList.remove('has-bet');el.removeAttribute('data-betchip');}});
+  document.querySelectorAll('[data-craps-chip]').forEach(b=>
+    b.classList.toggle('active',parseInt(b.dataset.crapsChip)===S.craps.chip));
+}
+function clearCrapsBets(){
+  if(S.craps.spinning)return;let ref=0;
+  for(const v of Object.values(S.craps.bets))ref+=v;
+  S.balance+=ref;S.craps.bets={};updateCrapsUI();updateUI();
+}
+async function rollCraps(){
+  if(S.craps.spinning)return;
+  const total=Object.values(S.craps.bets).reduce((a,b)=>a+b,0);
+  if(total===0){$('crapsMsg').textContent='⚠️ Сделайте ставку!';$('crapsMsg').className='msg error';return;}
+  S.craps.spinning=true;$('rollCrapsBtn').disabled=true;
+  $('crapsMsg').textContent='🎲 Крутим...';$('crapsMsg').className='msg info';
+  $('die1').classList.add('rolling');$('die2').classList.add('rolling');
+  const AS=animMult();
+  for(let i=0;i<10;i++){
+    $('die1').textContent=DICE[rnd(6)];$('die2').textContent=DICE[rnd(6)];
+    beep(400+i*40,0.03,'square',0.03);await ssleep(80);
+  }
+  const d1=rnd(6)+1,d2=rnd(6)+1,sum=d1+d2;
+  $('die1').textContent=DICE[d1-1];$('die2').textContent=DICE[d2-1];
+  $('die1').classList.remove('rolling');$('die2').classList.remove('rolling');
+  $('crapsSum').innerHTML=`Сумма: <b style="color:#ffd700">${sum}</b>`;
+  let totalWin=0;
+  for(const bet of CRAPS_BETS){
+    const amount=S.craps.bets[bet.key];
+    if(amount&&bet.cond(sum))totalWin+=amount*bet.payout;
+  }
+  if(total>=100)unlockAch('bigBettor');
+  S.craps.bets={};
+  if(totalWin>0){
+    S.balance+=totalWin;S.craps.wins++;winSound(totalWin>total?2:1);confetti(30);
+    unlockAch('crapsWin');
+    setTimeout(()=>{$('crapsMsg').innerHTML=`🎉 Выигрыш: <b style="color:#7bffb0">+${totalWin} ${COIN}</b>`;
+      $('crapsMsg').className='msg win';},300);
+  }else{loseSound();setTimeout(()=>{$('crapsMsg').textContent='😔 Мимо...';$('crapsMsg').className='msg lose';},300);}
+  S.craps.spinning=false;$('rollCrapsBtn').disabled=false;save();updateUI();updateCrapsUI();
+}
+
+// ===== MINIGAME =====
+function showMinigame(){$('chestResult').textContent='';
+  document.querySelectorAll('.chest').forEach(c=>{c.classList.remove('opened');c.textContent='🎁';});
+  $('minigameModal').classList.remove('hidden');
+  beep(800,0.1,'sine',0.08);setTimeout(()=>beep(1000,0.1,'sine',0.08),100);}
+function openChest(idx){const chests=document.querySelectorAll('.chest');
+  if(chests[idx].classList.contains('opened'))return;
+  const reward=50+rnd(451);chests[idx].classList.add('opened');chests[idx].textContent='💎';
+  S.balance+=reward;$('chestResult').innerHTML=`🎉 +${reward}${COIN}!`;
+  confetti(50);winSound(1);unlockAch('luckyChest');save();updateUI();
+  setTimeout(()=>$('minigameModal').classList.add('hidden'),2000);}
+
+// ===== THEMES =====
+const THEMES=['gold','neon','classic','newyear'];
+function setTheme(t){S.theme=t;document.body.className='theme-'+t;save();if(t==='newyear')buildSnow();}
+function cycleTheme(){const idx=THEMES.indexOf(S.theme);setTheme(THEMES[(idx+1)%THEMES.length]);
+  beep(900,0.08,'sine',0.06);toast(`Тема: ${THEME_NAMES[S.theme]}`,'🎨');}
+
+function updateStatsModal(){
+  const lvl=Math.floor(S.slots.xp/500)+1;
+  $('statsContent').innerHTML=`
+    <div>Слотов: <b>${S.slots.stats.spins}</b></div>
+    <div>Побед: <b>${S.slots.stats.wins}</b></div>
+    <div>Макс: <b>${S.slots.stats.biggestWin}</b></div>
+    <div>Джекпотов: <b>${S.slots.stats.jackpots}</b></div>
+    <div>Колёс: <b>${S.slots.stats.wheels}</b></div>
+    <div>Каскадов: <b>${S.slots.stats.cascades}</b></div>
+    <div>Рулетка: <b>${S.roulette.wins}</b></div>
+    <div>Блэкджек: <b>${S.blackjack.wins}</b></div>
+    <div>Покер: <b>${S.poker.wins}</b></div>
+    <div>Дурак: <b>${S.durak.playerWins}:${S.durak.botWins}</b></div>
+    <div>Крэпс: <b>${S.craps.wins}</b></div>
+    <div>Уровень: <b>${lvl}</b></div>`;
+  $('achContent').innerHTML=Object.entries(ACH).map(([id,a])=>`
+    <div class="ach-item ${S.achievements[id]?'unlocked':'locked'}">
+      <div class="ach-icon">${a.icon}</div>
+      <div class="ach-info"><div class="ach-name">${a.name}</div><div class="ach-desc">${a.desc}</div></div>
+    </div>`).join('');
+}
+
+function switchGame(game){
+  if(S.slots.autoSpin){S.slots.autoSpin=false;updateUI();}
+  S.currentGame=game;
+  document.querySelectorAll('.game').forEach(g=>g.classList.add('hidden'));
+  $('game-'+game).classList.remove('hidden');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.game===game));
+  updateUI();
+}
+
+// ===== EVENTS =====
+$('spinBtn').addEventListener('click',()=>{getAudio();spinSlots();});
+$('autoBtn').addEventListener('click',()=>{if(S.slots.spinning)return;
+  S.slots.autoSpin=!S.slots.autoSpin;updateUI();if(S.slots.autoSpin){getAudio();spinSlots();}});
+$('addBtn').addEventListener('click',()=>{S.balance+=1000;toast('+1000 фишек','💰');save();updateUI();});
+$('soundBtn').addEventListener('click',()=>{S.soundOn=!S.soundOn;if(S.soundOn)beep(800,0.08,'sine',0.06);save();updateUI();});
+$('musicBtn').addEventListener('click',toggleMusic);
+$('themeBtn').addEventListener('click',cycleTheme);
+$('achBtn').addEventListener('click',()=>{updateStatsModal();$('statsModal').classList.remove('hidden');});
+$('settingsBtn').addEventListener('click',()=>{updateSettingsModal();$('settingsModal').classList.remove('hidden');});
+$('resetBtn').addEventListener('click',resetProgress);
+$('installBtn').addEventListener('click',async()=>{
+  if(!deferredPrompt){toast('Установка недоступна. Открой по HTTPS или localhost','⚠️');return;}
+  deferredPrompt.prompt();
+  const{outcome}=await deferredPrompt.userChoice;
+  if(outcome==='accepted')toast('Приложение установлено! 🎉','✅');
+  deferredPrompt=null;$('installBtn').style.display='none';
+});
+document.querySelectorAll('[data-anim-speed]').forEach(b=>{
+  b.addEventListener('click',()=>{S.animSpeed=b.dataset.animSpeed;save();
+    document.querySelectorAll('[data-anim-speed]').forEach(x=>x.classList.toggle('active',x.dataset.animSpeed===S.animSpeed));
+    beep(700,0.05,'sine',0.05);});});
+document.querySelectorAll('[data-bet]').forEach(b=>{
+  if(!b.closest('.roulette-board')&&!b.classList.contains('outside-bet')){
+    b.addEventListener('click',()=>{
+      if(S.slots.spinning||S.slots.inFreeSpins||S.slots.freeSpins>0)return;
+      S.slots.bet=parseInt(b.dataset.bet);save();updateUI();});}});
+document.querySelectorAll('[data-bjbet]').forEach(b=>{
+  b.addEventListener('click',()=>{if(S.blackjack.phase!=='idle')return;
+    S.blackjack.bet=parseInt(b.dataset.bjbet);save();updateUI();});});
+document.querySelectorAll('[data-poker-bots]').forEach(b=>{
+  b.addEventListener('click',()=>{setPokerBotCount(parseInt(b.dataset.pokerBots));});});
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>switchGame(b.dataset.game)));
+$('spinRouletteBtn').addEventListener('click',spinRoulette);
+$('clearBetsBtn').addEventListener('click',clearRouletteBets);
+document.querySelectorAll('[data-chip]').forEach(b=>{
+  b.addEventListener('click',()=>{S.roulette.chip=parseInt(b.dataset.chip);updateRouletteUI();});});
+$('dealBtn').addEventListener('click',dealBJ);
+$('hitBtn').addEventListener('click',bjHit);
+$('standBtn').addEventListener('click',bjStand);
+$('doubleBtn').addEventListener('click',bjDouble);
+$('dealPokerBtn').addEventListener('click',()=>{getAudio();startPokerHand();});
+$('foldBtn').addEventListener('click',()=>{if(!S.poker.waitingForHuman)return;S.poker.waitingForHuman=false;
+  $('pokerActionBtns').classList.add('hidden');applyPokerAction(0,'fold',0);});
+$('callBtn').addEventListener('click',()=>{if(!S.poker.waitingForHuman)return;
+  const P=S.poker,p=P.players[0],toCall=P.currentBet-p.bet;
+  S.poker.waitingForHuman=false;$('pokerActionBtns').classList.add('hidden');
+  applyPokerAction(0,toCall===0?'check':'call',0);});
+$('raiseBtn').addEventListener('click',()=>{if(!S.poker.waitingForHuman)return;
+  const P=S.poker;S.poker.waitingForHuman=false;$('pokerActionBtns').classList.add('hidden');
+  applyPokerAction(0,'raise',P.minRaise);});
+$('durakStartBtn').addEventListener('click',()=>{getAudio();startDurak();});
+$('durakTakeBtn').addEventListener('click',playerTakeDurak);
+$('durakPassBtn').addEventListener('click',playerPassDurak);
+$('rollCrapsBtn').addEventListener('click',()=>{getAudio();rollCraps();});
+$('clearCrapsBtn').addEventListener('click',clearCrapsBets);
+document.querySelectorAll('[data-craps-chip]').forEach(b=>{
+  b.addEventListener('click',()=>{S.craps.chip=parseInt(b.dataset.crapsChip);updateCrapsUI();});});
+$('spinWheelBtn').addEventListener('click',spinWheel);
+$('gambleRed').addEventListener('click',()=>gamblePick('red'));
+$('gambleBlack').addEventListener('click',()=>gamblePick('black'));
+$('gambleCollect').addEventListener('click',collectGamble);
+document.querySelectorAll('.chest').forEach((c,i)=>c.addEventListener('click',()=>openChest(i)));
+$('closeMinigameBtn').addEventListener('click',()=>$('minigameModal').classList.add('hidden'));
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).classList.add('hidden')));
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space'&&!e.repeat){
+    e.preventDefault();if(document.activeElement)document.activeElement.blur();getAudio();
+    if(!$('wheelModal').classList.contains('hidden')||!$('gambleModal').classList.contains('hidden')||
+       !$('settingsModal').classList.contains('hidden'))return;
+    if(S.currentGame==='slots')spinSlots();
+    else if(S.currentGame==='roulette')spinRoulette();
+    else if(S.currentGame==='blackjack'&&S.blackjack.phase==='idle')dealBJ();
+    else if(S.currentGame==='poker'&&(S.poker.phase==='idle'||S.poker.phase==='complete'))startPokerHand();
+    else if(S.currentGame==='durak'&&(S.durak.phase==='idle'||S.durak.phase==='gameEnd'))startDurak();
+    else if(S.currentGame==='craps')rollCraps();}
+});
+document.addEventListener('click',()=>{if(S.musicOn&&!musicStarted){getAudio();startMusic();musicStarted=true;}},{once:true});
+
+// ===== INIT =====
+load();setTheme(S.theme);buildRouletteBoard();buildWheel();buildCrapsBoard();
+if(S.theme==='newyear')buildSnow();
+[0,1,2,3,4].forEach(i=>{
+  const c=[];for(let r=0;r<3;r++)c.push(rndSym());
+  $('strip'+i).innerHTML=c.map(s=>symHTML(s)).join('');
+});
+renderPoker();renderDurak();updateUI();updateCrapsUI();
+checkDailyBonus();
+</script>
+</body>
+</html>
