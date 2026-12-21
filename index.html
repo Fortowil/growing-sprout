@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Casino Deluxe">
-<title>🎰 Casino Deluxe v8</title>
+<title>🎰 Casino Deluxe v8.1</title>
 <style>
 :root{--bg1:#2a0845;--bg2:#0b0014;--accent:#ffd700;--accent2:#ff8c00;--panel:#1a1a2e;--panel2:#0f0f1a;--green:#7bffb0;--red:#ff6b6b;--muted:#888;--card-bg:#fff;--card-text:#1a1a2e;--card-red:#d42a2a;--sym-h:62px;--reel-w:54px}
 body.theme-neon{--bg1:#0a0025;--bg2:#000;--accent:#00fff7;--accent2:#ff00e5;--panel:#12002a;--panel2:#05000a}
@@ -442,11 +442,12 @@ h1{text-align:center;font-size:20px;margin-bottom:10px;background:linear-gradien
   <div class="modal-content">
     <h2>⚙️ НАСТРОЙКИ</h2>
     <div class="settings-info">
-      <div class="settings-row"><span>Версия игры</span><b class="version-badge" id="settingsVersion">v8.0</b></div>
+      <div class="settings-row"><span>Версия игры</span><b class="version-badge" id="settingsVersion">v8.1</b></div>
       <div class="settings-row"><span>Баланс</span><b id="settingsBalance">1000</b></div>
       <div class="settings-row"><span>Достижений</span><b id="settingsAch">0 / 21</b></div>
       <div class="settings-row"><span>Тема</span><b id="settingsTheme">Золото</b></div>
       <div class="settings-row"><span>Дневная серия</span><b id="settingsStreak">0</b></div>
+      <div class="settings-row"><span>Офлайн режим</span><b id="settingsOffline">—</b></div>
     </div>
     <div class="settings-section-title">СКОРОСТЬ АНИМАЦИЙ</div>
     <div class="anim-speed-row">
@@ -454,7 +455,8 @@ h1{text-align:center;font-size:20px;margin-bottom:10px;background:linear-gradien
       <button class="chip-btn active" data-anim-speed="normal">🚶 Обычно</button>
       <button class="chip-btn" data-anim-speed="fast">🐇 Быстро</button>
     </div>
-    <button class="action-btn danger" id="resetBtn">🗑️ СБРОСИТЬ ПРОГРЕСС</button>
+    <button class="close-btn" id="downloadSwBtn" style="margin-top:0">💾 Скачать sw.js (для PWA)</button>
+    <button class="action-btn danger" id="resetBtn" style="margin-top:10px">🗑️ СБРОСИТЬ ПРОГРЕСС</button>
     <button class="close-btn" data-close="settingsModal">ЗАКРЫТЬ</button>
   </div>
 </div>
@@ -473,7 +475,7 @@ h1{text-align:center;font-size:20px;margin-bottom:10px;background:linear-gradien
 </div>
 
 <script>
-const VERSION='8.0',STORAGE_KEY='casino-deluxe-v8';
+const VERSION='8.1',STORAGE_KEY='casino-deluxe-v8';
 const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const rnd=n=>Math.floor(Math.random()*n);
@@ -493,6 +495,47 @@ const iconDataUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ICON_SV
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const b=$('installBtn');if(b){b.style.display='block';b.style.animation='pulse 1.5s infinite';}setTimeout(()=>toast('📲 Игру можно установить!','📲'),500);});
 window.addEventListener('appinstalled',()=>{toast('Установлено! Ищи 🎰 на экране','🎉');deferredPrompt=null;const b=$('installBtn');if(b)b.style.display='none';});
+
+// ===== OFFLINE + SERVICE WORKER =====
+const SW_CODE=`const CACHE_NAME='casino-deluxe-v8';
+const ASSETS=['./','./index.html','./casino.html'];
+self.addEventListener('install',e=>{e.waitUntil(
+  caches.open(CACHE_NAME).then(c=>c.addAll(ASSETS).catch(()=>{})).then(()=>self.skipWaiting())
+);});
+self.addEventListener('activate',e=>{e.waitUntil(
+  caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE_NAME).map(x=>caches.delete(x)))).then(()=>self.clients.claim())
+);});
+self.addEventListener('fetch',e=>{e.respondWith(
+  caches.match(e.request).then(cached=>cached||fetch(e.request).then(r=>{
+    if(r.ok){const cl=r.clone();caches.open(CACHE_NAME).then(c=>c.put(e.request,cl));}
+    return r;
+  }).catch(()=>caches.match('./')))
+);});`;
+
+const isFileProtocol=location.protocol==='file:';
+const isHosted=location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
+
+if(isHosted&&'serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').then(reg=>{
+    console.log('SW registered:',reg.scope);
+  }).catch(err=>{console.log('SW не зарегистрирован (нужен sw.js рядом с HTML):',err.message);});
+}
+
+function updateOfflineStatus(){
+  const el=$('settingsOffline');
+  if(!el)return;
+  if(isFileProtocol){
+    el.innerHTML='<span style="color:#7bffb0">✅ Файл (офлайн)</span>';
+  }else if(!navigator.onLine){
+    el.innerHTML='<span style="color:#7bffb0">✅ Офлайн (без сети)</span>';
+  }else if(navigator.serviceWorker&&navigator.serviceWorker.controller){
+    el.innerHTML='<span style="color:#7bffb0">✅ Кэш + онлайн</span>';
+  }else{
+    el.innerHTML='<span style="color:#ffd700">⚠️ Онлайн (без кэша)</span>';
+  }
+}
+window.addEventListener('online',updateOfflineStatus);
+window.addEventListener('offline',updateOfflineStatus);
 
 // ===== SYMBOLS =====
 const SYMBOL_WEIGHTS=[[BLOCKER,18],['🍒',20],['🍋',20],['🔔',15],['⭐',10],['7️⃣',5],[WILD,5],[SCATTER,5],[MULTIPLIER,3],[COLLECTOR,3]];
@@ -577,7 +620,6 @@ function toggleMusic(){S.musicOn=!S.musicOn;if(S.musicOn){getAudio();startMusic(
 function animMult(){return S.animSpeed==='slow'?1.5:S.animSpeed==='fast'?0.6:1;}
 function ssleep(ms){return sleep(ms*animMult());}
 
-// ===== SNOW =====
 function buildSnow(){
   const layer=$('snow');if(!layer)return;layer.innerHTML='';
   for(let i=0;i<50;i++){
@@ -660,6 +702,7 @@ function updateSettingsModal(){
   $('settingsStreak').textContent=`${S.dailyStreak} дн.`;
   document.querySelectorAll('[data-anim-speed]').forEach(b=>
     b.classList.toggle('active',b.dataset.animSpeed===S.animSpeed));
+  updateOfflineStatus();
 }
 
 function toast(t,icon='🏆'){const el=document.createElement('div');el.className='toast';
@@ -752,16 +795,11 @@ function evaluateSlots(grid,bet){
       const mult=PAY[matchSym]?.[count];
       if(mult){const payout=mult==='JP'?S.slots.jackpot:bet*mult;
         totalWin+=payout;wins.push({line:li,lineIdx:line,count,sym:matchSym,payout,jp:mult==='JP'});}}}
-  // Применяем множитель ⚡
   let mult=1;
   if(mCount>0){mult=Math.pow(2,Math.min(mCount,4));if(totalWin>0)unlockAch('multiplier');}
   let afterMult=totalWin*mult;
-  // Сборщик 💰
   let collectorBonus=0;
-  if(cCount>0&&afterMult>0){
-    collectorBonus=Math.floor(afterMult*0.5*cCount);
-    unlockAch('collector');
-  }
+  if(cCount>0&&afterMult>0){collectorBonus=Math.floor(afterMult*0.5*cCount);unlockAch('collector');}
   totalWin=afterMult+collectorBonus;
   return {totalWin,wins,baseWin:totalWin-collectorBonus,mCount,cCount,mult,collectorBonus};
 }
@@ -785,16 +823,11 @@ async function spinSlots(){
   const AS=animMult();
   const grid=[];
   for(let r=0;r<5;r++){const col=[];for(let row=0;row<3;row++)col.push(rndSym());grid.push(col);}
-  // Применяем sticky wilds
-  if(S.slots.inFreeSpins){
-    for(const sw of S.slots.stickyWilds){grid[sw.reel][sw.row]=WILD;}
-  }
+  if(S.slots.inFreeSpins){for(const sw of S.slots.stickyWilds){grid[sw.reel][sw.row]=WILD;}}
   const durations=[800,1000,1200,1400,1600].map(d=>d*AS);
   await Promise.all(grid.map((col,i)=>spinReel5(i,col,durations[i])));
   const initialFlat=grid.flat();
   const initialSc=initialFlat.filter(s=>s===SCATTER).length;
-  const initialMult=initialFlat.filter(s=>s===MULTIPLIER).length;
-  const initialColl=initialFlat.filter(s=>s===COLLECTOR).length;
 
   let totalWin=0,cascadeLevel=0,hadJackpot=false,firstEval=null;
   const MAX_CASCADE=5;
@@ -833,7 +866,6 @@ async function spinSlots(){
     await ssleep(450);cascadeLevel++;
     if(cascadeLevel>1)S.slots.stats.cascades++;
   }
-  // Free spin multiplier
   if(S.slots.inFreeSpins&&totalWin>0)totalWin=Math.floor(totalWin*S.slots.freeSpinMult);
   S.slots.stats.spins++;
   if(totalWin>0){
@@ -852,13 +884,11 @@ async function spinSlots(){
     else{confetti(25);winSound(1);showSlotsMsg(msg,'win');}
   }else{S.slots.winStreak=0;loseSound();showSlotsMsg('😔 Мимо...','lose');}
 
-  // Sticky/Expanding wilds в free spins
   if(S.slots.inFreeSpins){
     let newSticky=false,expandedWild=false;
     for(let r=0;r<5;r++)for(let row=0;row<3;row++){
       if(grid[r][row]===WILD){
         if(!S.slots.stickyWilds.some(w=>w.reel===r&&w.row===row)){
-          // 40% шанс расширения
           if(Math.random()<0.4&&S.slots.stickyWilds.filter(w=>w.reel===r).length<3){
             for(let rr=0;rr<3;rr++){
               if(!S.slots.stickyWilds.some(w=>w.reel===r&&w.row===rr)){
@@ -866,9 +896,7 @@ async function spinSlots(){
               }
             }
             expandedWild=true;newSticky=true;
-          }else{
-            S.slots.stickyWilds.push({reel:r,row});newSticky=true;
-          }
+          }else{S.slots.stickyWilds.push({reel:r,row});newSticky=true;}
         }
       }
     }
@@ -879,7 +907,6 @@ async function spinSlots(){
       if(el)el.classList.add(sw.expanded?'sticky-expanded':'sticky');}
   }
 
-  // Scatter wheel
   if(initialSc>=3&&!S.slots.inFreeSpins){
     unlockAch('scatter');showSlotsMsg(`🎁 ${initialSc} SCATTER — КОЛЕСО!`,'win');
     confetti(80);setTimeout(()=>showBonusWheel(),1200*AS);
@@ -1457,7 +1484,6 @@ async function rollCraps(){
   S.craps.spinning=true;$('rollCrapsBtn').disabled=true;
   $('crapsMsg').textContent='🎲 Крутим...';$('crapsMsg').className='msg info';
   $('die1').classList.add('rolling');$('die2').classList.add('rolling');
-  const AS=animMult();
   for(let i=0;i<10;i++){
     $('die1').textContent=DICE[rnd(6)];$('die2').textContent=DICE[rnd(6)];
     beep(400+i*40,0.03,'square',0.03);await ssleep(80);
@@ -1548,6 +1574,15 @@ $('installBtn').addEventListener('click',async()=>{
   const{outcome}=await deferredPrompt.userChoice;
   if(outcome==='accepted')toast('Приложение установлено! 🎉','✅');
   deferredPrompt=null;$('installBtn').style.display='none';
+});
+$('downloadSwBtn').addEventListener('click',()=>{
+  const blob=new Blob([SW_CODE],{type:'application/javascript'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='sw.js';
+  document.body.appendChild(a);a.click();a.remove();
+  URL.revokeObjectURL(url);
+  toast('sw.js скачан! Положи рядом с HTML и залей на хостинг','💾');
 });
 document.querySelectorAll('[data-anim-speed]').forEach(b=>{
   b.addEventListener('click',()=>{S.animSpeed=b.dataset.animSpeed;save();
