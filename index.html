@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Casino Deluxe">
-<title>🎰 Casino Deluxe v8.1</title>
+<title>🎰 Casino Deluxe v8.2</title>
 <style>
 :root{--bg1:#2a0845;--bg2:#0b0014;--accent:#ffd700;--accent2:#ff8c00;--panel:#1a1a2e;--panel2:#0f0f1a;--green:#7bffb0;--red:#ff6b6b;--muted:#888;--card-bg:#fff;--card-text:#1a1a2e;--card-red:#d42a2a;--sym-h:62px;--reel-w:54px}
 body.theme-neon{--bg1:#0a0025;--bg2:#000;--accent:#00fff7;--accent2:#ff00e5;--panel:#12002a;--panel2:#05000a}
@@ -442,7 +442,7 @@ h1{text-align:center;font-size:20px;margin-bottom:10px;background:linear-gradien
   <div class="modal-content">
     <h2>⚙️ НАСТРОЙКИ</h2>
     <div class="settings-info">
-      <div class="settings-row"><span>Версия игры</span><b class="version-badge" id="settingsVersion">v8.1</b></div>
+      <div class="settings-row"><span>Версия игры</span><b class="version-badge" id="settingsVersion">v8.2</b></div>
       <div class="settings-row"><span>Баланс</span><b id="settingsBalance">1000</b></div>
       <div class="settings-row"><span>Достижений</span><b id="settingsAch">0 / 21</b></div>
       <div class="settings-row"><span>Тема</span><b id="settingsTheme">Золото</b></div>
@@ -475,7 +475,7 @@ h1{text-align:center;font-size:20px;margin-bottom:10px;background:linear-gradien
 </div>
 
 <script>
-const VERSION='8.1',STORAGE_KEY='casino-deluxe-v8';
+const VERSION='8.2',STORAGE_KEY='casino-deluxe-v8';
 const $=id=>document.getElementById(id);
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const rnd=n=>Math.floor(Math.random()*n);
@@ -486,66 +486,88 @@ const REDS=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
 const BASE_JACKPOT=10000,WILD='💎',SCATTER='🎁',BLOCKER='💣',MULTIPLIER='⚡',COLLECTOR='💰';
 const DICE=['⚀','⚁','⚂','⚃','⚄','⚅'];
 
-// ===== ICON + PWA =====
-const ICON_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><radialGradient id="bg" cx="50%" cy="40%" r="80%"><stop offset="0%" stop-color="#5a1a9a"/><stop offset="60%" stop-color="#2a0845"/><stop offset="100%" stop-color="#0b0014"/></radialGradient><linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff8dc"/><stop offset="40%" stop-color="#ffd700"/><stop offset="100%" stop-color="#b8860b"/></linearGradient><linearGradient id="red" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ff5555"/><stop offset="100%" stop-color="#8b0000"/></linearGradient><filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect width="512" height="512" fill="url(#bg)"/><rect x="20" y="20" width="472" height="472" rx="100" fill="none" stroke="url(#gold)" stroke-width="10"/><polygon points="256,80 268,110 305,110 275,132 288,162 256,144 224,162 237,132 207,110 244,110" fill="url(#gold)" filter="url(#glow)"/><rect x="86" y="196" width="102" height="180" rx="14" fill="#fff" stroke="#8b6914" stroke-width="4"/><rect x="205" y="196" width="102" height="180" rx="14" fill="#fff" stroke="#8b6914" stroke-width="4"/><rect x="324" y="196" width="102" height="180" rx="14" fill="#fff" stroke="#8b6914" stroke-width="4"/><g filter="url(#glow)"><text x="137" y="342" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="120" text-anchor="middle" fill="url(#red)">7</text><text x="256" y="342" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="120" text-anchor="middle" fill="url(#red)">7</text><text x="375" y="342" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="120" text-anchor="middle" fill="url(#red)">7</text></g><g fill="url(#gold)" filter="url(#glow)"><circle cx="130" cy="130" r="8"/><circle cx="382" cy="130" r="6"/><circle cx="150" cy="420" r="10"/><circle cx="362" cy="420" r="8"/></g></svg>`;
+const ICON_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><radialGradient id="bg" cx="50%" cy="40%" r="80%"><stop offset="0%" stop-color="#5a1a9a"/><stop offset="60%" stop-color="#2a0845"/><stop offset="100%" stop-color="#0b0014"/></radialGradient><linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff8dc"/><stop offset="40%" stop-color="#ffd700"/><stop offset="100%" stop-color="#b8860b"/></linearGradient><linearGradient id="red" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ff5555"/><stop offset="100%" stop-color="#8b0000"/></linearGradient></defs><rect width="512" height="512" fill="url(#bg)"/><rect x="20" y="20" width="472" height="472" rx="100" fill="none" stroke="url(#gold)" stroke-width="10"/><rect x="86" y="196" width="102" height="180" rx="14" fill="#fff" stroke="#8b6914" stroke-width="4"/><rect x="205" y="196" width="102" height="180" rx="14" fill="#fff" stroke="#8b6914" stroke-width="4"/><rect x="324" y="196" width="102" height="180" rx="14" fill="#fff" stroke="#8b6914" stroke-width="4"/><text x="137" y="342" font-family="Arial Black" font-weight="900" font-size="120" text-anchor="middle" fill="url(#red)">7</text><text x="256" y="342" font-family="Arial Black" font-weight="900" font-size="120" text-anchor="middle" fill="url(#red)">7</text><text x="375" y="342" font-family="Arial Black" font-weight="900" font-size="120" text-anchor="middle" fill="url(#red)">7</text></svg>`;
 const iconDataUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ICON_SVG);
 {const favLink=document.createElement('link');favLink.rel='icon';favLink.type='image/svg+xml';favLink.href=iconDataUrl;document.head.appendChild(favLink);}
 {const appleLink=document.createElement('link');appleLink.rel='apple-touch-icon';appleLink.href=iconDataUrl;document.head.appendChild(appleLink);}
-{const manifest={name:'Casino Deluxe',short_name:'Casino',description:'Виртуальное казино',start_url:'.',scope:'.',display:'standalone',background_color:'#0b0014',theme_color:'#ffd700',lang:'ru',icons:[{src:iconDataUrl,sizes:'any',type:'image/svg+xml',purpose:'any maskable'},{src:iconDataUrl,sizes:'192x192',type:'image/svg+xml',purpose:'any'},{src:iconDataUrl,sizes:'512x512',type:'image/svg+xml',purpose:'any'}]};const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(manifest));document.head.appendChild(l);}
+{const manifest={name:'Casino Deluxe',short_name:'Casino',start_url:'.',scope:'.',display:'standalone',background_color:'#0b0014',theme_color:'#ffd700',lang:'ru',icons:[{src:iconDataUrl,sizes:'any',type:'image/svg+xml',purpose:'any maskable'}]};const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(manifest));document.head.appendChild(l);}
 let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const b=$('installBtn');if(b){b.style.display='block';b.style.animation='pulse 1.5s infinite';}setTimeout(()=>toast('📲 Игру можно установить!','📲'),500);});
-window.addEventListener('appinstalled',()=>{toast('Установлено! Ищи 🎰 на экране','🎉');deferredPrompt=null;const b=$('installBtn');if(b)b.style.display='none';});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const b=$('installBtn');if(b){b.style.display='block';b.style.animation='pulse 1.5s infinite';}});
+window.addEventListener('appinstalled',()=>{toast('Установлено!','🎉');deferredPrompt=null;const b=$('installBtn');if(b)b.style.display='none';});
 
-// ===== OFFLINE + SERVICE WORKER =====
-const SW_CODE=`const CACHE_NAME='casino-deluxe-v8';
-const ASSETS=['./','./index.html','./casino.html'];
-self.addEventListener('install',e=>{e.waitUntil(
-  caches.open(CACHE_NAME).then(c=>c.addAll(ASSETS).catch(()=>{})).then(()=>self.skipWaiting())
-);});
-self.addEventListener('activate',e=>{e.waitUntil(
-  caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE_NAME).map(x=>caches.delete(x)))).then(()=>self.clients.claim())
-);});
-self.addEventListener('fetch',e=>{e.respondWith(
-  caches.match(e.request).then(cached=>cached||fetch(e.request).then(r=>{
-    if(r.ok){const cl=r.clone();caches.open(CACHE_NAME).then(c=>c.put(e.request,cl));}
-    return r;
-  }).catch(()=>caches.match('./')))
-);});`;
+// ===== SERVICE WORKER — ИСПРАВЛЕНО =====
+const SW_CODE=`const CACHE_NAME='casino-deluxe-v8.2';
+const ASSETS=['./','./index.html'];
+self.addEventListener('install',e=>{
+  e.waitUntil(
+    caches.open(CACHE_NAME).then(cache=>Promise.all(ASSETS.map(url=>
+      fetch(url,{cache:'reload'}).then(r=>r&&r.ok?cache.put(url,r.clone()):null).catch(()=>{})
+    ))).then(()=>self.skipWaiting())
+  );
+});
+self.addEventListener('activate',e=>{
+  e.waitUntil(
+    caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim())
+  );
+});
+self.addEventListener('fetch',e=>{
+  const req=e.request;
+  if(req.method!=='GET')return;
+  const url=new URL(req.url);
+  const isHTML=req.mode==='navigate'||url.pathname==='/'||url.pathname.endsWith('/')||url.pathname.endsWith('.html');
+  if(isHTML){
+    e.respondWith(
+      fetch(req).then(r=>{if(r&&r.ok){const cl=r.clone();caches.open(CACHE_NAME).then(c=>c.put(req,cl)).catch(()=>{});}return r;})
+      .catch(async()=>{
+        let c=await caches.match(req);if(c)return c;
+        c=await caches.match('./');if(c)return c;
+        c=await caches.match('./index.html');if(c)return c;
+        const cache=await caches.open(CACHE_NAME);
+        const keys=await cache.keys();
+        for(const k of keys){const r=await cache.match(k);if(r)return r;}
+        return new Response('<h1>Нет соединения</h1><p>Открой игру один раз с интернетом — она закешируется.</p>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8'}});
+      })
+    );
+    return;
+  }
+  e.respondWith(caches.match(req).then(cached=>{
+    if(cached)return cached;
+    return fetch(req).then(r=>{if(r&&r.ok){const cl=r.clone();caches.open(CACHE_NAME).then(c=>c.put(req,cl)).catch(()=>{});}return r;}).catch(()=>caches.match('./'));
+  }));
+});
+`;
 
 const isFileProtocol=location.protocol==='file:';
 const isHosted=location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
 
 if(isHosted&&'serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js').then(reg=>{
+  navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(reg=>{
     console.log('SW registered:',reg.scope);
-  }).catch(err=>{console.log('SW не зарегистрирован (нужен sw.js рядом с HTML):',err.message);});
+    reg.update().catch(()=>{});
+  }).catch(err=>{console.log('SW не зарегистрирован:',err.message);});
+  let refreshing=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(refreshing)return;
+    refreshing=true;
+    location.reload();
+  });
 }
 
 function updateOfflineStatus(){
-  const el=$('settingsOffline');
-  if(!el)return;
-  if(isFileProtocol){
-    el.innerHTML='<span style="color:#7bffb0">✅ Файл (офлайн)</span>';
-  }else if(!navigator.onLine){
-    el.innerHTML='<span style="color:#7bffb0">✅ Офлайн (без сети)</span>';
-  }else if(navigator.serviceWorker&&navigator.serviceWorker.controller){
-    el.innerHTML='<span style="color:#7bffb0">✅ Кэш + онлайн</span>';
-  }else{
-    el.innerHTML='<span style="color:#ffd700">⚠️ Онлайн (без кэша)</span>';
-  }
+  const el=$('settingsOffline');if(!el)return;
+  if(isFileProtocol){el.innerHTML='<span style="color:#7bffb0">✅ Файл (офлайн)</span>';}
+  else if(!navigator.onLine){el.innerHTML='<span style="color:#7bffb0">✅ Офлайн (без сети)</span>';}
+  else if(navigator.serviceWorker&&navigator.serviceWorker.controller){el.innerHTML='<span style="color:#7bffb0">✅ Кэш + онлайн</span>';}
+  else{el.innerHTML='<span style="color:#ffd700">⚠️ Онлайн (без кэша)</span>';}
 }
 window.addEventListener('online',updateOfflineStatus);
 window.addEventListener('offline',updateOfflineStatus);
 
-// ===== SYMBOLS =====
 const SYMBOL_WEIGHTS=[[BLOCKER,18],['🍒',20],['🍋',20],['🔔',15],['⭐',10],['7️⃣',5],[WILD,5],[SCATTER,5],[MULTIPLIER,3],[COLLECTOR,3]];
 const SYM_TOTAL=SYMBOL_WEIGHTS.reduce((s,[,w])=>s+w,0);
 function rndSym(){let r=Math.random()*SYM_TOTAL;for(const[s,w]of SYMBOL_WEIGHTS){r-=w;if(r<=0)return s;}return '🍒';}
 const PAY={'7️⃣':{3:20,4:150,5:'JP'},'⭐':{3:15,4:60,5:250},'🍒':{3:8,4:30,5:120},'🔔':{3:5,4:20,5:80},'🍋':{3:4,4:15,5:50},[WILD]:{3:30,4:300,5:3000}};
-const LINES=[
-  [1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],
-  [0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[0,1,0,1,0]
-];
+const LINES=[[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],[0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[0,1,0,1,0]];
 const WHEEL=[
   {label:'5×',type:'mult',amount:5,weight:25,color:'#f38181'},{label:'10 FS',type:'fs',amount:10,weight:20,color:'#4ecdc4'},
   {label:'10×',type:'mult',amount:10,weight:15,color:'#ffd700'},{label:'5 FS',type:'fs',amount:5,weight:18,color:'#aa96da'},
@@ -606,12 +628,11 @@ const ACH={
   collector:{icon:'💰',name:'Сборщик',desc:'Поймай 💰'},
 };
 
-let audioCtx=null,musicInterval=null,musicStarted=false;
+let audioCtx=null,musicInterval=null;
 function getAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
 function beep(f,d=0.1,t='sine',v=0.08){if(!S.soundOn)return;try{const c=getAudio(),o=c.createOscillator(),g=c.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d);}catch(e){}}
 function winSound(l){const n={0:[523,659],1:[523,659,784],2:[523,659,784,1047],3:[523,659,784,1047,1319,1568,2093]}[l]||[523];n.forEach((f,i)=>setTimeout(()=>beep(f,0.18,'triangle',0.12),i*90));}
 function loseSound(){beep(200,0.12,'sawtooth',0.05);setTimeout(()=>beep(150,0.2,'sawtooth',0.05),90);}
-
 const MUSIC_NOTES=[523,659,784,659,880,784,659,523,587,740,880,740];
 function startMusic(){if(musicInterval||!S.musicOn)return;try{const ctx=getAudio();let idx=0;const play=()=>{if(!S.musicOn)return;try{const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=MUSIC_NOTES[idx%MUSIC_NOTES.length];g.gain.setValueAtTime(0.03,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.45);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.45);idx++;}catch(e){}};musicInterval=setInterval(play,500);}catch(e){}}
 function stopMusic(){if(musicInterval){clearInterval(musicInterval);musicInterval=null;}}
@@ -690,7 +711,6 @@ function resetProgress(){
   buildRouletteBoard();buildCrapsBoard();renderPoker();renderDurak();updateUI();save();
   $('settingsModal').classList.add('hidden');
   toast('Прогресс полностью сброшен!','🗑️');
-  beep(600,0.1,'sine',0.08);setTimeout(()=>beep(400,0.15,'sine',0.08),100);
 }
 
 function updateSettingsModal(){
@@ -700,8 +720,7 @@ function updateSettingsModal(){
   $('settingsAch').textContent=`${unlocked} / ${Object.keys(ACH).length}`;
   $('settingsTheme').textContent=THEME_NAMES[S.theme]||S.theme;
   $('settingsStreak').textContent=`${S.dailyStreak} дн.`;
-  document.querySelectorAll('[data-anim-speed]').forEach(b=>
-    b.classList.toggle('active',b.dataset.animSpeed===S.animSpeed));
+  document.querySelectorAll('[data-anim-speed]').forEach(b=>b.classList.toggle('active',b.dataset.animSpeed===S.animSpeed));
   updateOfflineStatus();
 }
 
@@ -965,8 +984,7 @@ function applyWheelReward(segIdx){
   if(seg.type==='fs'){
     if(S.slots.freeSpins===0){S.slots.freeSpins+=seg.amount;S.slots.stats.freeSpinsWon+=seg.amount;
       msg=`🎁 +${seg.amount} БЕСПЛАТНЫХ ВРАЩЕНИЙ!`;if(seg.amount>=10)unlockAch('freeSpins');}
-    else{const bonus=S.slots.bet*5;S.balance+=bonus;
-      msg=`🚫 Фри-спины не копятся — +${bonus} ${COIN}`;}
+    else{const bonus=S.slots.bet*5;S.balance+=bonus;msg=`🚫 Фри-спины не копятся — +${bonus} ${COIN}`;}
   }else if(seg.type==='mult'){const win=S.slots.bet*seg.amount;S.balance+=win;
     msg=`💰 +${win} ${COIN} (${seg.amount}× ставка)!`;if(seg.amount>=50)unlockAch('bigWheel');}
   else if(seg.type==='jackpot'){const win=Math.floor(S.slots.jackpot*0.5);S.balance+=win;S.slots.jackpot=BASE_JACKPOT;
@@ -1305,355 +1323,380 @@ function updatePokerUI(){
   const show=P.waitingForHuman&&P.phase!=='complete'&&P.phase!=='showdown'&&P.phase!=='idle';
   $('pokerActionBtns').classList.toggle('hidden',!show);
   $('dealPokerBtn').style.display=(P.phase==='idle'||P.phase==='complete')?'block':'none';
-  if(show){const p=P.players[0];const toCall=P.currentBet-p.bet;
-    if(toCall<=S.balance){$('callBtn').textContent=toCall===0?'CHECK':`CALL ${toCall}`;$('callBtn').disabled=false;}
-    else{$('callBtn').disabled=true;}
-    $('raiseBtn').textContent=`RAISE ${P.minRaise}`;
-    $('raiseBtn').disabled=S.balance<toCall+P.minRaise;$('foldBtn').disabled=false;}
 }
 
 // ===== DURAK =====
-function newDurakDeck(){
-  const d=[];for(const s of DURAK_SUITS)for(const r of DURAK_RANKS)d.push({s,v:r});
-  for(let i=d.length-1;i>0;i--){const j=rnd(i+1);[d[i],d[j]]=[d[j],d[i]];}return d;
+function buildDurakDeck(){
+  const d=[];
+  for(const s of DURAK_SUITS)for(const r of DURAK_RANKS)d.push({s,r,v:DURAK_VALS[r]});
+  for(let i=d.length-1;i>0;i--){const j=rnd(i+1);[d[i],d[j]]=[d[j],d[i]];}
+  return d;
 }
-function canBeat(defCard,attCard){
-  if(defCard.s===attCard.s)return DURAK_VALS[defCard.v]>DURAK_VALS[attCard.v];
-  if(defCard.s===S.durak.trump&&attCard.s!==S.durak.trump)return true;return false;}
-function botDefend(attackCard){
-  const botHand=S.durak.botHand;const beating=botHand.filter(c=>canBeat(c,attackCard));
-  if(beating.length===0)return null;
-  beating.sort((a,b)=>{const aT=a.s===S.durak.trump?1:0,bT=b.s===S.durak.trump?1:0;
-    if(aT!==bT)return aT-bT;return DURAK_VALS[a.v]-DURAK_VALS[b.v];});return beating[0];}
-function botAttack(){
-  const botHand=S.durak.botHand;if(botHand.length===0)return null;
-  const nonTrump=botHand.filter(c=>c.s!==S.durak.trump);
-  const pool=nonTrump.length>0?nonTrump:botHand;
-  pool.sort((a,b)=>DURAK_VALS[a.v]-DURAK_VALS[b.v]);return pool[0];}
-function showDurakMsg(t,c){const m=$('durakMsg');m.textContent=t;m.className='msg '+(c||'');}
-function renderDurak(){
-  const D=S.durak;
-  $('durakBotHand').innerHTML=D.botHand.map(()=>`<div class="card hidden">?</div>`).join('');
-  $('durakBotCount').textContent=D.botHand.length;
-  let tableHTML='';
-  for(const t of D.table){const attackCard=cardHTML(t.attack);
-    const defenseCard=t.defense?cardHTML(t.defense):'';
-    tableHTML+=`<div class="durak-table-pair">${attackCard}${defenseCard}</div>`;}
-  $('durakTable').innerHTML=tableHTML||'<div class="durak-empty">Стол пуст</div>';
-  const ph=$('durakPlayerHand');ph.innerHTML='';
-  D.playerHand.forEach(c=>{
-    const card=document.createElement('div');
-    card.className='card'+(c.s==='♥'||c.s==='♦'?' red':'')+(c.s===D.trump?' trump':'');
-    card.textContent=c.v+c.s;
-    if(D.phase==='playerAttack'||D.phase==='playerDefend'){
-      card.classList.add('clickable');card.addEventListener('click',()=>handleDurakCardClick(c));}
-    ph.appendChild(card);
-  });
-  $('durakPlayerCount').textContent=D.playerHand.length;
-  const trumpEl=$('durakTrump');const isRed=D.trump==='♥'||D.trump==='♦';
-  trumpEl.textContent=D.trump;trumpEl.style.color=isRed?'#ff6b6b':'#ccc';
-  $('durakDeckCount').textContent=D.deck.length;
-  $('durakScore').textContent=`${D.playerWins}:${D.botWins}`;
-  $('durakStartBtn').style.display=(D.phase==='idle'||D.phase==='gameEnd')?'block':'none';
-  $('durakActions').classList.toggle('hidden',D.phase!=='playerDefend');
+function durakCardHTML(c,idx,clickable){
+  const red=c.s==='♥'||c.s==='♦';
+  const cls=`${red?'red':''} ${clickable?'clickable':''} ${c.s===S.durak.trump?'trump':''}`;
+  return `<div class="card ${cls}"${idx!==undefined?` data-durak="${idx}"`:''}>${c.r}${c.s}</div>`;
 }
-function handleDurakCardClick(card){
-  const D=S.durak;
-  if(D.phase==='playerAttack'){
-    const idx=D.playerHand.findIndex(c=>c.s===card.s&&c.v===card.v);
-    if(idx===-1)return;
-    const played=D.playerHand.splice(idx,1)[0];
-    D.table.push({attack:played,defense:null});D.phase='botDefend';
-    showDurakMsg('Бот думает...','info');renderDurak();updateUI();
-    setTimeout(botDefendTurn,900);
-  }else if(D.phase==='playerDefend'){
-    const t=D.table[D.table.length-1];
-    if(!canBeat(card,t.attack)){showDurakMsg('❌ Эта карта не бьёт!','error');return;}
-    const idx=D.playerHand.findIndex(c=>c.s===card.s&&c.v===card.v);
-    const played=D.playerHand.splice(idx,1)[0];t.defense=played;
-    D.phase='roundEnd';showDurakMsg('✅ Вы отбились!','win');renderDurak();updateUI();
-    setTimeout(()=>{D.table=[];drawDurakCards();
-      if(checkDurakWin())return;
-      D.phase='playerAttack';showDurakMsg('Атакуйте!','info');renderDurak();updateUI();},1000);}
-}
-function botDefendTurn(){
-  const D=S.durak;const t=D.table[D.table.length-1];
-  const defense=botDefend(t.attack);
-  if(defense){
-    const idx=D.botHand.findIndex(c=>c.s===defense.s&&c.v===defense.v);
-    D.botHand.splice(idx,1);t.defense=defense;
-    showDurakMsg(`Бот побил ${defense.v}${defense.s}`,'info');renderDurak();updateUI();
-    setTimeout(()=>{D.table=[];drawDurakCards();
-      if(checkDurakWin())return;
-      D.phase='botAttack';showDurakMsg('Бот атакует...','info');renderDurak();updateUI();
-      setTimeout(botAttackTurn,900);},1000);
-  }else{showDurakMsg('Бот забирает!','info');renderDurak();updateUI();
-    setTimeout(()=>{for(const t of D.table){D.botHand.push(t.attack);if(t.defense)D.botHand.push(t.defense);}
-      D.table=[];drawDurakCards();if(checkDurakWin())return;
-      D.phase='playerAttack';showDurakMsg('Бот взял. Атакуйте!','info');renderDurak();updateUI();},1000);}
-}
-function botAttackTurn(){
-  const D=S.durak;const card=botAttack();
-  if(!card){D.phase='playerAttack';showDurakMsg('У бота нет карт!','info');renderDurak();return;}
-  const idx=D.botHand.findIndex(c=>c.s===card.s&&c.v===card.v);
-  D.botHand.splice(idx,1);D.table.push({attack:card,defense:null});
-  D.phase='playerDefend';
-  showDurakMsg(`Бот атакует ${card.v}${card.s}. Побейте или возьмите`,'info');
-  renderDurak();updateUI();
-}
-function drawDurakCards(){
-  const D=S.durak;
-  while(D.playerHand.length<6&&D.deck.length>0)D.playerHand.push(D.deck.shift());
-  while(D.botHand.length<6&&D.deck.length>0)D.botHand.push(D.deck.shift());
-}
-function checkDurakWin(){
-  const D=S.durak;if(D.deck.length>0)return false;
-  if(D.playerHand.length===0){D.phase='gameEnd';D.winner='player';D.playerWins++;
-    toast('🎉 Вы выиграли в дурака!','🃏');winSound(2);confetti(60);
-    unlockAch('durakWin');if(D.playerWins>=5)unlockAch('durakMaster');
-    save();renderDurak();updateUI();return true;}
-  if(D.botHand.length===0){D.phase='gameEnd';D.winner='bot';D.botWins++;
-    toast('😔 Вы проиграли в дурака','🃏');loseSound();save();renderDurak();updateUI();return true;}
+function canBeat(attack,defend,trump){
+  if(defend.s===attack.s)return defend.v>attack.v;
+  if(defend.s===trump)return true;
   return false;
 }
+function durakDraw(){
+  const D=S.durak;
+  while(D.playerHand.length<6&&D.deck.length>0)D.playerHand.push(D.deck.pop());
+  while(D.botHand.length<6&&D.deck.length>0)D.botHand.push(D.deck.pop());
+}
 function startDurak(){
-  const D=S.durak;if(D.phase!=='idle'&&D.phase!=='gameEnd')return;
-  D.deck=newDurakDeck();D.trumpCard=D.deck.pop();D.trump=D.trumpCard.s;
-  D.playerHand=D.deck.splice(0,6);D.botHand=D.deck.splice(0,6);
-  D.table=[];D.phase='playerAttack';D.winner=null;
-  const pLow=D.playerHand.filter(c=>c.s===D.trump).sort((a,b)=>DURAK_VALS[a.v]-DURAK_VALS[b.v])[0];
-  const bLow=D.botHand.filter(c=>c.s===D.trump).sort((a,b)=>DURAK_VALS[a.v]-DURAK_VALS[b.v])[0];
-  let firstAttacker='player';
-  if(!pLow&&bLow)firstAttacker='bot';else if(pLow&&!bLow)firstAttacker='player';
-  else if(pLow&&bLow)firstAttacker=DURAK_VALS[pLow.v]<DURAK_VALS[bLow.v]?'player':'bot';
-  renderDurak();updateUI();
-  if(firstAttacker==='bot'){D.phase='botAttack';showDurakMsg('Бот начинает!','info');setTimeout(botAttackTurn,900);}
-  else{showDurakMsg('Ваш ход! Кликните карту для атаки','info');}
+  const D=S.durak;
+  D.deck=buildDurakDeck();
+  D.trump=D.deck[0].s;
+  D.trumpCard=D.deck.shift();
+  D.playerHand=D.deck.splice(0,6);
+  D.botHand=D.deck.splice(0,6);
+  D.table=[];
+  D.phase='play';
+  D.winner=null;
+  $('durakStartBtn').style.display='none';
+  $('durakMsg').textContent='';$('durakMsg').className='msg';
+  renderDurak();
 }
-function playerTakeDurak(){
-  const D=S.durak;if(D.phase!=='playerDefend')return;
-  for(const t of D.table){D.playerHand.push(t.attack);if(t.defense)D.playerHand.push(t.defense);}
-  D.table=[];drawDurakCards();if(checkDurakWin())return;
-  D.phase='botAttack';showDurakMsg('Вы взяли. Бот атакует снова','info');
-  renderDurak();updateUI();setTimeout(botAttackTurn,1000);
+function renderDurak(){
+  const D=S.durak;
+  $('durakTrump').textContent=D.trump||'—';
+  $('durakDeckCount').textContent=D.deck.length;
+  $('durakScore').textContent=`${D.playerWins}:${D.botWins}`;
+  $('durakBotCount').textContent=D.botHand.length;
+  $('durakPlayerCount').textContent=D.playerHand.length;
+  $('durakBotHand').innerHTML=D.botHand.map(c=>`<div class="card ${c.s==='♥'||c.s==='♦'?'red':''} hidden">?</div>`).join('');
+  $('durakPlayerHand').innerHTML=D.playerHand.map((c,i)=>durakCardHTML(c,i,true)).join('');
+  if(D.table.length===0){
+    $('durakTable').innerHTML='<div class="durak-empty">Стол пуст — выбери карту в руке для атаки</div>';
+  }else{
+    $('durakTable').innerHTML=D.table.map(pair=>{
+      return `<div class="durak-table-pair">${durakCardHTML(pair.attack)}${pair.defend?durakCardHTML(pair.defend):'<div class="card empty"></div>'}</div>`;
+    }).join('');
+  }
+  $('durakPlayerHand').querySelectorAll('.card[data-durak]').forEach(el=>{
+    el.onclick=()=>durakAttack(parseInt(el.dataset.durak));
+  });
 }
-function playerPassDurak(){
-  const D=S.durak;if(D.phase!=='playerDefend')return;
-  const t=D.table[D.table.length-1];
-  if(t.defense===null){showDurakMsg('Сначала побейте карту!','error');return;}
-  D.table=[];drawDurakCards();if(checkDurakWin())return;
-  D.phase='playerAttack';showDurakMsg('Вы отбились! Атакуйте снова','win');
-  renderDurak();updateUI();
+function durakAttack(idx){
+  const D=S.durak;
+  if(D.phase!=='play')return;
+  const attack=D.playerHand[idx];
+  if(!attack)return;
+  let defIdx=-1;
+  for(let i=0;i<D.botHand.length;i++){
+    if(canBeat(attack,D.botHand[i],D.trump)){defIdx=i;break;}
+  }
+  D.playerHand.splice(idx,1);
+  if(defIdx===-1){
+    D.botHand.push(attack);
+    $('durakMsg').textContent='🤖 Бот берёт карту';$('durakMsg').className='msg lose';
+    durakDraw();
+    renderDurak();
+    checkDurakWin();
+    return;
+  }
+  const defend=D.botHand.splice(defIdx,1)[0];
+  D.table.push({attack,defend});
+  $('durakMsg').textContent=`🤖 Бот отбился: ${defend.r}${defend.s}`;$('durakMsg').className='msg info';
+  durakDraw();
+  renderDurak();
+  checkDurakWin();
+}
+function checkDurakWin(){
+  const D=S.durak;
+  if(D.playerHand.length===0&&D.deck.length===0){endDurak('player');return;}
+  if(D.botHand.length===0&&D.deck.length===0){endDurak('bot');return;}
+  if(D.playerHand.length===0||D.botHand.length===0){
+    // кто-то остался без карт и колода пуста
+    durakDraw();
+  }
+}
+function endDurak(winner){
+  const D=S.durak;
+  D.phase='over';D.winner=winner;
+  if(winner==='player'){
+    S.durak.playerWins++;unlockAch('durakWin');
+    if(S.durak.playerWins>=5)unlockAch('durakMaster');
+    $('durakMsg').textContent='🎉 ВЫ ВЫИГРАЛИ!';$('durakMsg').className='msg win';
+    winSound(2);confetti(60);
+  }else{
+    S.durak.botWins++;
+    $('durakMsg').textContent='😔 БОТ ВЫИГРАЛ';$('durakMsg').className='msg lose';
+    loseSound();
+  }
+  renderDurak();
+  $('durakStartBtn').style.display='block';
+  $('durakStartBtn').textContent='ИГРАТЬ СНОВА 🃏';
+  save();updateUI();
 }
 
 // ===== CRAPS =====
 function buildCrapsBoard(){
-  const c=$('crapsBets');c.innerHTML='';
-  CRAPS_BETS.forEach(b=>{
-    const el=document.createElement('button');
-    el.className='craps-bet';el.dataset.crapsBet=b.key;
-    el.innerHTML=`${b.label}<br><span style="font-size:10px;color:#ffd700">×${b.payout}</span>`;
-    el.addEventListener('click',()=>addCrapsBet(b.key));
-    c.appendChild(el);
+  $('crapsBets').innerHTML=CRAPS_BETS.map(b=>
+    `<button class="craps-bet" data-craps-bet="${b.key}">${b.label}<br><span style="font-size:9px;color:#888">${b.payout}×</span></button>`
+  ).join('');
+  document.querySelectorAll('[data-craps-bet]').forEach(b=>{
+    b.onclick=()=>addCrapsBet(b.dataset.crapsBet);
   });
 }
 function addCrapsBet(key){
   if(S.craps.spinning)return;
-  const chip=S.craps.chip;if(S.balance<chip)return;
-  S.balance-=chip;S.craps.bets[key]=(S.craps.bets[key]||0)+chip;
-  beep(500,0.05,'sine',0.05);updateCrapsUI();updateUI();
+  const chip=S.craps.chip;
+  if(S.balance<chip)return;
+  S.balance-=chip;
+  S.craps.bets[key]=(S.craps.bets[key]||0)+chip;
+  beep(500,0.05,'sine',0.05);
+  updateUI();
 }
 function updateCrapsUI(){
   $('crapsTotal').textContent=Object.values(S.craps.bets).reduce((a,b)=>a+b,0);
   document.querySelectorAll('[data-craps-bet]').forEach(el=>{
-    const key=el.dataset.crapsBet;
-    if(S.craps.bets[key]){el.classList.add('has-bet');el.dataset.betchip=S.craps.bets[key];}
-    else{el.classList.remove('has-bet');el.removeAttribute('data-betchip');}});
-  document.querySelectorAll('[data-craps-chip]').forEach(b=>
-    b.classList.toggle('active',parseInt(b.dataset.crapsChip)===S.craps.chip));
+    const k=el.dataset.crapsBet;
+    if(S.craps.bets[k]){el.classList.add('has-bet');el.dataset.betchip=S.craps.bets[k];}
+    else{el.classList.remove('has-bet');el.removeAttribute('data-betchip');}
+  });
+  document.querySelectorAll('[data-craps-chip]').forEach(b=>b.classList.toggle('active',parseInt(b.dataset.crapsChip)===S.craps.chip));
 }
 function clearCrapsBets(){
-  if(S.craps.spinning)return;let ref=0;
+  if(S.craps.spinning)return;
+  let ref=0;
   for(const v of Object.values(S.craps.bets))ref+=v;
-  S.balance+=ref;S.craps.bets={};updateCrapsUI();updateUI();
+  S.balance+=ref;S.craps.bets={};updateUI();
 }
 async function rollCraps(){
   if(S.craps.spinning)return;
   const total=Object.values(S.craps.bets).reduce((a,b)=>a+b,0);
   if(total===0){$('crapsMsg').textContent='⚠️ Сделайте ставку!';$('crapsMsg').className='msg error';return;}
-  S.craps.spinning=true;$('rollCrapsBtn').disabled=true;
-  $('crapsMsg').textContent='🎲 Крутим...';$('crapsMsg').className='msg info';
-  $('die1').classList.add('rolling');$('die2').classList.add('rolling');
+  S.craps.spinning=true;
+  $('rollCrapsBtn').disabled=true;
+  $('die1').classList.add('rolling');
+  $('die2').classList.add('rolling');
   for(let i=0;i<10;i++){
-    $('die1').textContent=DICE[rnd(6)];$('die2').textContent=DICE[rnd(6)];
-    beep(400+i*40,0.03,'square',0.03);await ssleep(80);
+    $('die1').textContent=DICE[rnd(6)];
+    $('die2').textContent=DICE[rnd(6)];
+    beep(400+i*50,0.03,'square',0.03);
+    await sleep(80);
   }
-  const d1=rnd(6)+1,d2=rnd(6)+1,sum=d1+d2;
-  $('die1').textContent=DICE[d1-1];$('die2').textContent=DICE[d2-1];
-  $('die1').classList.remove('rolling');$('die2').classList.remove('rolling');
-  $('crapsSum').innerHTML=`Сумма: <b style="color:#ffd700">${sum}</b>`;
+  const d1=rnd(6)+1,d2=rnd(6)+1;
+  $('die1').textContent=DICE[d1-1];
+  $('die2').textContent=DICE[d2-1];
+  $('die1').classList.remove('rolling');
+  $('die2').classList.remove('rolling');
+  const sum=d1+d2;
+  $('crapsSum').textContent=`Сумма: ${sum}`;
   let totalWin=0;
-  for(const bet of CRAPS_BETS){
-    const amount=S.craps.bets[bet.key];
-    if(amount&&bet.cond(sum))totalWin+=amount*bet.payout;
+  for(const[k,a]of Object.entries(S.craps.bets)){
+    const bet=CRAPS_BETS.find(b=>b.key===k);
+    if(bet&&bet.cond(sum))totalWin+=a*bet.payout;
   }
   if(total>=100)unlockAch('bigBettor');
   S.craps.bets={};
   if(totalWin>0){
-    S.balance+=totalWin;S.craps.wins++;winSound(totalWin>total?2:1);confetti(30);
-    unlockAch('crapsWin');
-    setTimeout(()=>{$('crapsMsg').innerHTML=`🎉 Выигрыш: <b style="color:#7bffb0">+${totalWin} ${COIN}</b>`;
-      $('crapsMsg').className='msg win';},300);
-  }else{loseSound();setTimeout(()=>{$('crapsMsg').textContent='😔 Мимо...';$('crapsMsg').className='msg lose';},300);}
-  S.craps.spinning=false;$('rollCrapsBtn').disabled=false;save();updateUI();updateCrapsUI();
+    S.balance+=totalWin;S.craps.wins++;
+    winSound(1);confetti(30);
+    $('crapsMsg').textContent=`🎉 +${totalWin} ${COIN}`;$('crapsMsg').className='msg win';
+    if(S.craps.wins===1)unlockAch('crapsWin');
+  }else{
+    loseSound();
+    $('crapsMsg').textContent='😔 Мимо';$('crapsMsg').className='msg lose';
+  }
+  S.craps.spinning=false;$('rollCrapsBtn').disabled=false;save();updateUI();
 }
 
-// ===== MINIGAME =====
-function showMinigame(){$('chestResult').textContent='';
-  document.querySelectorAll('.chest').forEach(c=>{c.classList.remove('opened');c.textContent='🎁';});
-  $('minigameModal').classList.remove('hidden');
-  beep(800,0.1,'sine',0.08);setTimeout(()=>beep(1000,0.1,'sine',0.08),100);}
-function openChest(idx){const chests=document.querySelectorAll('.chest');
-  if(chests[idx].classList.contains('opened'))return;
-  const reward=50+rnd(451);chests[idx].classList.add('opened');chests[idx].textContent='💎';
-  S.balance+=reward;$('chestResult').innerHTML=`🎉 +${reward}${COIN}!`;
-  confetti(50);winSound(1);unlockAch('luckyChest');save();updateUI();
-  setTimeout(()=>$('minigameModal').classList.add('hidden'),2000);}
-
 // ===== THEMES =====
-const THEMES=['gold','neon','classic','newyear'];
-function setTheme(t){S.theme=t;document.body.className='theme-'+t;save();if(t==='newyear')buildSnow();}
-function cycleTheme(){const idx=THEMES.indexOf(S.theme);setTheme(THEMES[(idx+1)%THEMES.length]);
-  beep(900,0.08,'sine',0.06);toast(`Тема: ${THEME_NAMES[S.theme]}`,'🎨');}
+function cycleTheme(){
+  const order=['gold','neon','classic','newyear'];
+  const i=order.indexOf(S.theme);
+  S.theme=order[(i+1)%order.length];
+  document.body.className='theme-'+S.theme;
+  if(S.theme==='newyear')buildSnow();
+  save();
+  toast('Тема: '+(THEME_NAMES[S.theme]||S.theme),'🎨');
+}
 
-function updateStatsModal(){
-  const lvl=Math.floor(S.slots.xp/500)+1;
-  $('statsContent').innerHTML=`
-    <div>Слотов: <b>${S.slots.stats.spins}</b></div>
-    <div>Побед: <b>${S.slots.stats.wins}</b></div>
-    <div>Макс: <b>${S.slots.stats.biggestWin}</b></div>
+// ===== MINIGAME (СУНДУКИ) =====
+function showMinigame(){
+  $('minigameModal').classList.remove('hidden');
+  $('chestResult').textContent='';
+  document.querySelectorAll('.chest').forEach(c=>{c.classList.remove('opened');c.disabled=false;c.textContent='🎁';});
+}
+
+// ===== ACHIEVEMENTS + STATS =====
+function showAchievements(){
+  const a=$('achContent');
+  a.innerHTML=Object.entries(ACH).map(([id,d])=>{
+    const u=S.achievements[id];
+    return `<div class="ach-item ${u?'unlocked':'locked'}"><div class="ach-icon">${d.icon}</div><div class="ach-info"><div class="ach-name">${d.name}</div><div class="ach-desc">${d.desc}</div></div></div>`;
+  }).join('');
+  const sc=$('statsContent');
+  sc.innerHTML=`
+    <div>Спинов: <b>${S.slots.stats.spins}</b></div>
+    <div>Побед в слотах: <b>${S.slots.stats.wins}</b></div>
+    <div>Макс выигрыш: <b>${S.slots.stats.biggestWin}</b></div>
+    <div>Всего выиграно: <b>${S.slots.stats.totalWon}</b></div>
     <div>Джекпотов: <b>${S.slots.stats.jackpots}</b></div>
+    <div>Фри-спинов: <b>${S.slots.stats.freeSpinsWon}</b></div>
     <div>Колёс: <b>${S.slots.stats.wheels}</b></div>
     <div>Каскадов: <b>${S.slots.stats.cascades}</b></div>
     <div>Рулетка: <b>${S.roulette.wins}</b></div>
     <div>Блэкджек: <b>${S.blackjack.wins}</b></div>
     <div>Покер: <b>${S.poker.wins}</b></div>
-    <div>Дурак: <b>${S.durak.playerWins}:${S.durak.botWins}</b></div>
+    <div>Дурак: <b>${S.durak.playerWins}</b></div>
     <div>Крэпс: <b>${S.craps.wins}</b></div>
-    <div>Уровень: <b>${lvl}</b></div>`;
-  $('achContent').innerHTML=Object.entries(ACH).map(([id,a])=>`
-    <div class="ach-item ${S.achievements[id]?'unlocked':'locked'}">
-      <div class="ach-icon">${a.icon}</div>
-      <div class="ach-info"><div class="ach-name">${a.name}</div><div class="ach-desc">${a.desc}</div></div>
-    </div>`).join('');
+  `;
+  $('statsModal').classList.remove('hidden');
 }
 
-function switchGame(game){
-  if(S.slots.autoSpin){S.slots.autoSpin=false;updateUI();}
-  S.currentGame=game;
-  document.querySelectorAll('.game').forEach(g=>g.classList.add('hidden'));
-  $('game-'+game).classList.remove('hidden');
-  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.game===game));
-  updateUI();
-}
-
-// ===== EVENTS =====
-$('spinBtn').addEventListener('click',()=>{getAudio();spinSlots();});
-$('autoBtn').addEventListener('click',()=>{if(S.slots.spinning)return;
-  S.slots.autoSpin=!S.slots.autoSpin;updateUI();if(S.slots.autoSpin){getAudio();spinSlots();}});
-$('addBtn').addEventListener('click',()=>{S.balance+=1000;toast('+1000 фишек','💰');save();updateUI();});
-$('soundBtn').addEventListener('click',()=>{S.soundOn=!S.soundOn;if(S.soundOn)beep(800,0.08,'sine',0.06);save();updateUI();});
-$('musicBtn').addEventListener('click',toggleMusic);
-$('themeBtn').addEventListener('click',cycleTheme);
-$('achBtn').addEventListener('click',()=>{updateStatsModal();$('statsModal').classList.remove('hidden');});
-$('settingsBtn').addEventListener('click',()=>{updateSettingsModal();$('settingsModal').classList.remove('hidden');});
-$('resetBtn').addEventListener('click',resetProgress);
-$('installBtn').addEventListener('click',async()=>{
-  if(!deferredPrompt){toast('Установка недоступна. Открой по HTTPS или localhost','⚠️');return;}
-  deferredPrompt.prompt();
-  const{outcome}=await deferredPrompt.userChoice;
-  if(outcome==='accepted')toast('Приложение установлено! 🎉','✅');
-  deferredPrompt=null;$('installBtn').style.display='none';
-});
-$('downloadSwBtn').addEventListener('click',()=>{
+// ===== DOWNLOAD SW =====
+function downloadSw(){
   const blob=new Blob([SW_CODE],{type:'application/javascript'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
   a.href=url;a.download='sw.js';
   document.body.appendChild(a);a.click();a.remove();
-  URL.revokeObjectURL(url);
-  toast('sw.js скачан! Положи рядом с HTML и залей на хостинг','💾');
-});
-document.querySelectorAll('[data-anim-speed]').forEach(b=>{
-  b.addEventListener('click',()=>{S.animSpeed=b.dataset.animSpeed;save();
-    document.querySelectorAll('[data-anim-speed]').forEach(x=>x.classList.toggle('active',x.dataset.animSpeed===S.animSpeed));
-    beep(700,0.05,'sine',0.05);});});
-document.querySelectorAll('[data-bet]').forEach(b=>{
-  if(!b.closest('.roulette-board')&&!b.classList.contains('outside-bet')){
-    b.addEventListener('click',()=>{
-      if(S.slots.spinning||S.slots.inFreeSpins||S.slots.freeSpins>0)return;
-      S.slots.bet=parseInt(b.dataset.bet);save();updateUI();});}});
-document.querySelectorAll('[data-bjbet]').forEach(b=>{
-  b.addEventListener('click',()=>{if(S.blackjack.phase!=='idle')return;
-    S.blackjack.bet=parseInt(b.dataset.bjbet);save();updateUI();});});
-document.querySelectorAll('[data-poker-bots]').forEach(b=>{
-  b.addEventListener('click',()=>{setPokerBotCount(parseInt(b.dataset.pokerBots));});});
-document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>switchGame(b.dataset.game)));
-$('spinRouletteBtn').addEventListener('click',spinRoulette);
-$('clearBetsBtn').addEventListener('click',clearRouletteBets);
-document.querySelectorAll('[data-chip]').forEach(b=>{
-  b.addEventListener('click',()=>{S.roulette.chip=parseInt(b.dataset.chip);updateRouletteUI();});});
-$('dealBtn').addEventListener('click',dealBJ);
-$('hitBtn').addEventListener('click',bjHit);
-$('standBtn').addEventListener('click',bjStand);
-$('doubleBtn').addEventListener('click',bjDouble);
-$('dealPokerBtn').addEventListener('click',()=>{getAudio();startPokerHand();});
-$('foldBtn').addEventListener('click',()=>{if(!S.poker.waitingForHuman)return;S.poker.waitingForHuman=false;
-  $('pokerActionBtns').classList.add('hidden');applyPokerAction(0,'fold',0);});
-$('callBtn').addEventListener('click',()=>{if(!S.poker.waitingForHuman)return;
-  const P=S.poker,p=P.players[0],toCall=P.currentBet-p.bet;
-  S.poker.waitingForHuman=false;$('pokerActionBtns').classList.add('hidden');
-  applyPokerAction(0,toCall===0?'check':'call',0);});
-$('raiseBtn').addEventListener('click',()=>{if(!S.poker.waitingForHuman)return;
-  const P=S.poker;S.poker.waitingForHuman=false;$('pokerActionBtns').classList.add('hidden');
-  applyPokerAction(0,'raise',P.minRaise);});
-$('durakStartBtn').addEventListener('click',()=>{getAudio();startDurak();});
-$('durakTakeBtn').addEventListener('click',playerTakeDurak);
-$('durakPassBtn').addEventListener('click',playerPassDurak);
-$('rollCrapsBtn').addEventListener('click',()=>{getAudio();rollCraps();});
-$('clearCrapsBtn').addEventListener('click',clearCrapsBets);
-document.querySelectorAll('[data-craps-chip]').forEach(b=>{
-  b.addEventListener('click',()=>{S.craps.chip=parseInt(b.dataset.crapsChip);updateCrapsUI();});});
-$('spinWheelBtn').addEventListener('click',spinWheel);
-$('gambleRed').addEventListener('click',()=>gamblePick('red'));
-$('gambleBlack').addEventListener('click',()=>gamblePick('black'));
-$('gambleCollect').addEventListener('click',collectGamble);
-document.querySelectorAll('.chest').forEach((c,i)=>c.addEventListener('click',()=>openChest(i)));
-$('closeMinigameBtn').addEventListener('click',()=>$('minigameModal').classList.add('hidden'));
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>$(b.dataset.close).classList.add('hidden')));
-document.addEventListener('keydown',e=>{
-  if(e.code==='Space'&&!e.repeat){
-    e.preventDefault();if(document.activeElement)document.activeElement.blur();getAudio();
-    if(!$('wheelModal').classList.contains('hidden')||!$('gambleModal').classList.contains('hidden')||
-       !$('settingsModal').classList.contains('hidden'))return;
-    if(S.currentGame==='slots')spinSlots();
-    else if(S.currentGame==='roulette')spinRoulette();
-    else if(S.currentGame==='blackjack'&&S.blackjack.phase==='idle')dealBJ();
-    else if(S.currentGame==='poker'&&(S.poker.phase==='idle'||S.poker.phase==='complete'))startPokerHand();
-    else if(S.currentGame==='durak'&&(S.durak.phase==='idle'||S.durak.phase==='gameEnd'))startDurak();
-    else if(S.currentGame==='craps')rollCraps();}
-});
-document.addEventListener('click',()=>{if(S.musicOn&&!musicStarted){getAudio();startMusic();musicStarted=true;}},{once:true});
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  toast('sw.js скачан! Положи рядом с HTML','💾');
+}
 
 // ===== INIT =====
-load();setTheme(S.theme);buildRouletteBoard();buildWheel();buildCrapsBoard();
-if(S.theme==='newyear')buildSnow();
-[0,1,2,3,4].forEach(i=>{
-  const c=[];for(let r=0;r<3;r++)c.push(rndSym());
-  $('strip'+i).innerHTML=c.map(s=>symHTML(s)).join('');
-});
-renderPoker();renderDurak();updateUI();updateCrapsUI();
-checkDailyBonus();
+function init(){
+  load();
+  document.body.className='theme-'+S.theme;
+  if(S.theme==='newyear')buildSnow();
+  [0,1,2,3,4].forEach(i=>{
+    const c=[];
+    for(let r=0;r<3;r++)c.push(rndSym());
+    $('strip'+i).innerHTML=c.map(s=>symHTML(s)).join('');
+  });
+  buildRouletteBoard();
+  buildCrapsBoard();
+  renderPoker();
+  renderDurak();
+  updateUI();
+  updateOfflineStatus();
+
+  // header
+  $('addBtn').onclick=()=>{S.balance+=1000;save();updateUI();toast('+1000 фишек','💰');beep(1000,0.1,'sine',0.08);};
+  $('themeBtn').onclick=cycleTheme;
+  $('achBtn').onclick=showAchievements;
+  $('soundBtn').onclick=()=>{S.soundOn=!S.soundOn;save();updateUI();};
+  $('musicBtn').onclick=toggleMusic;
+  $('settingsBtn').onclick=()=>{updateSettingsModal();$('settingsModal').classList.remove('hidden');};
+  $('installBtn').onclick=async()=>{
+    if(!deferredPrompt)return;
+    deferredPrompt.prompt();
+    const r=await deferredPrompt.userChoice;
+    if(r.outcome==='accepted')toast('Установлено!','🎉');
+    deferredPrompt=null;
+    $('installBtn').style.display='none';
+  };
+
+  // nav
+  document.querySelectorAll('.nav-btn').forEach(b=>{
+    b.onclick=()=>{
+      S.currentGame=b.dataset.game;
+      document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.game===S.currentGame));
+      document.querySelectorAll('.game').forEach(g=>g.classList.toggle('hidden',g.id!=='game-'+S.currentGame));
+      updateUI();
+    };
+  });
+
+  // slots
+  document.querySelectorAll('[data-bet]').forEach(b=>{
+    if(b.closest('.roulette-board')||b.classList.contains('outside-bet'))return;
+    b.onclick=()=>{if(S.slots.inFreeSpins)return;S.slots.bet=parseInt(b.dataset.bet);save();updateUI();};
+  });
+  $('spinBtn').onclick=spinSlots;
+  $('autoBtn').onclick=()=>{
+    S.slots.autoSpin=!S.slots.autoSpin;
+    if(S.slots.autoSpin&&!S.slots.spinning)spinSlots();
+    updateUI();
+  };
+
+  // roulette
+  document.querySelectorAll('[data-chip]').forEach(b=>{
+    b.onclick=()=>{S.roulette.chip=parseInt(b.dataset.chip);updateUI();};
+  });
+  $('spinRouletteBtn').onclick=spinRoulette;
+  $('clearBetsBtn').onclick=clearRouletteBets;
+
+  // blackjack
+  document.querySelectorAll('[data-bjbet]').forEach(b=>{
+    b.onclick=()=>{if(S.blackjack.phase==='playing')return;S.blackjack.bet=parseInt(b.dataset.bjbet);save();updateUI();};
+  });
+  $('dealBtn').onclick=dealBJ;
+  $('hitBtn').onclick=bjHit;
+  $('standBtn').onclick=bjStand;
+  $('doubleBtn').onclick=bjDouble;
+
+  // poker
+  document.querySelectorAll('[data-poker-bots]').forEach(b=>{
+    b.onclick=()=>setPokerBotCount(parseInt(b.dataset.pokerBots));
+  });
+  $('dealPokerBtn').onclick=startPokerHand;
+  $('foldBtn').onclick=()=>{if(S.poker.waitingForHuman){S.poker.waitingForHuman=false;applyPokerAction(0,'fold',0);}};
+  $('callBtn').onclick=()=>{
+    if(!S.poker.waitingForHuman)return;
+    const toCall=S.poker.currentBet-S.poker.players[0].bet;
+    S.poker.waitingForHuman=false;
+    applyPokerAction(0,toCall===0?'check':'call',0);
+  };
+  $('raiseBtn').onclick=()=>{
+    if(!S.poker.waitingForHuman)return;
+    S.poker.waitingForHuman=false;
+    applyPokerAction(0,'raise',S.poker.minRaise);
+  };
+
+  // durak
+  $('durakStartBtn').onclick=startDurak;
+
+  // craps
+  document.querySelectorAll('[data-craps-chip]').forEach(b=>{
+    b.onclick=()=>{S.craps.chip=parseInt(b.dataset.crapsChip);updateUI();};
+  });
+  $('rollCrapsBtn').onclick=rollCraps;
+  $('clearCrapsBtn').onclick=clearCrapsBets;
+
+  // wheel
+  $('spinWheelBtn').onclick=spinWheel;
+
+  // gamble
+  $('gambleRed').onclick=()=>gamblePick('red');
+  $('gambleBlack').onclick=()=>gamblePick('black');
+  $('gambleCollect').onclick=collectGamble;
+
+  // minigame
+  $('closeMinigameBtn').onclick=()=>{$('minigameModal').classList.add('hidden');S.slots.autoSpinPaused=false;};
+  document.querySelectorAll('.chest').forEach(c=>{
+    c.onclick=()=>{
+      if(c.classList.contains('opened'))return;
+      document.querySelectorAll('.chest').forEach(x=>{x.classList.add('opened');x.disabled=true;});
+      const reward=[50,100,200,500,1000][rnd(5)];
+      S.balance+=reward;
+      $('chestResult').textContent=`🎉 +${reward} фишек!`;
+      unlockAch('luckyChest');winSound(1);save();updateUI();
+    };
+  });
+
+  // settings
+  $('resetBtn').onclick=resetProgress;
+  $('downloadSwBtn').onclick=downloadSw;
+  document.querySelectorAll('[data-anim-speed]').forEach(b=>{
+    b.onclick=()=>{S.animSpeed=b.dataset.animSpeed;save();updateSettingsModal();};
+  });
+  document.querySelectorAll('[data-close]').forEach(b=>{
+    b.onclick=()=>$(b.dataset.close).classList.add('hidden');
+  });
+
+  checkDailyBonus();
+}
+
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+else init();
 </script>
 </body>
 </html>
