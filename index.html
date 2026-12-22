@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-title" content="Lucky 7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rubik:wght@400;500;600;700&display=swap"
+      rel="stylesheet" media="print" onload="this.media='all'" onerror="this.remove()">
 <style>
   *{box-sizing:border-box}
   :root{
@@ -42,13 +43,9 @@
     background:radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0,0,0,.65) 100%);
     pointer-events:none; z-index:0;
   }
-  .wrap{
-    position:relative; z-index:1;
-    width:100%; max-width:700px;
-    display:flex; flex-direction:column; gap:12px;
-  }
+  button{touch-action:manipulation}
+  .wrap{ position:relative; z-index:1; width:100%; max-width:700px; display:flex; flex-direction:column; gap:12px; }
 
-  /* ============ ВЕРХНЯЯ ПАНЕЛЬ ============ */
   .topbar{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
   .logo{
     font-family:'Orbitron', 'Arial Black', sans-serif;
@@ -59,7 +56,6 @@
   }
   .logo b{ color:#fff; text-shadow:0 0 24px rgba(255,255,255,.6); }
   .topbar-right{ display:flex; align-items:center; gap:8px; }
-
   .jackpot-box{
     display:flex; align-items:baseline; gap:8px;
     padding:7px 14px; border-radius:13px;
@@ -73,7 +69,6 @@
     font-weight:800; font-size:17px; color:#ff9dff;
     text-shadow:0 0 18px rgba(255,120,255,.75);
   }
-
   .settings-btn{
     width:42px; height:42px; border-radius:12px;
     border:1px solid rgba(255,255,255,.15);
@@ -85,7 +80,6 @@
   .settings-btn:hover{ background:rgba(255,200,80,.12); border-color:rgba(255,200,80,.4); box-shadow:0 0 16px rgba(255,200,80,.3); transform:rotate(45deg); }
   .settings-btn:active{ transform:scale(.92); }
 
-  /* ============ СТРОКА БАЛАНСА ============ */
   .balance-row{ display:flex; gap:8px; align-items:stretch; }
   .balance-box{
     flex:1; display:flex; align-items:center; gap:14px;
@@ -114,7 +108,6 @@
   .add-btn:hover{ filter:brightness(1.15); box-shadow:0 0 32px rgba(52,194,133,.75), inset 0 1px 0 rgba(255,255,255,.25); }
   .add-btn:active{ transform:translateY(2px); }
 
-  /* ============ АВТОМАТ ============ */
   .machine{
     position:relative; padding:16px 12px 14px; border-radius:22px;
     background:
@@ -172,7 +165,6 @@
     to{   transform:scale(1.22); filter:drop-shadow(0 0 26px rgba(255,215,80,1)) brightness(1.6); }
   }
 
-  /* ============ ЛИНИЯ ВЫИГРЫША ============ */
   .win-line-svg{
     position:absolute; inset:0; width:100%; height:100%;
     pointer-events:none; z-index:5; opacity:0;
@@ -191,7 +183,6 @@
   .fs-badge b{ font-size:15px; }
   .fs-badge[hidden]{ display:none; }
 
-  /* ============ БАННЕР ============ */
   .win-banner{
     min-height:46px; display:flex; align-items:center; justify-content:center;
     font-family:'Orbitron', 'Arial Black', sans-serif;
@@ -218,31 +209,17 @@
   @keyframes megaPulse{ from{filter:brightness(1)} to{filter:brightness(1.6) drop-shadow(0 0 26px #ff4dff)} }
   @keyframes rainbowHue{ from{filter:hue-rotate(0deg)} to{filter:hue-rotate(360deg)} }
 
-  /* ============ WIN OVERLAY (MEDIUM+) ============ */
   .win-overlay{
-    position:fixed; inset:0; z-index:1001;
-    pointer-events:none;
+    position:fixed; inset:0; z-index:1001; pointer-events:none;
     display:flex; align-items:center; justify-content:center;
-    opacity:0;
-    transition:opacity .3s ease;
+    opacity:0; transition:opacity .3s ease;
   }
   .win-overlay.show{ opacity:1; }
-
-  .win-overlay-flash{
-    position:absolute; inset:0; opacity:0;
-  }
-  .win-overlay.show .win-overlay-flash{
-    animation:winFlash 1s ease-out;
-  }
-  .win-overlay-flash.medium{
-    background:radial-gradient(circle at center, rgba(255,200,80,.35), transparent 60%);
-  }
-  .win-overlay-flash.big{
-    background:radial-gradient(circle at center, rgba(255,200,80,.55), transparent 55%);
-  }
-  .win-overlay-flash.mega{
-    background:radial-gradient(circle at center, rgba(255,100,255,.55), rgba(255,200,80,.35) 40%, transparent 65%);
-  }
+  .win-overlay-flash{ position:absolute; inset:0; opacity:0; }
+  .win-overlay.show .win-overlay-flash{ animation:winFlash 1s ease-out; }
+  .win-overlay-flash.medium{ background:radial-gradient(circle at center, rgba(255,200,80,.35), transparent 60%); }
+  .win-overlay-flash.big{ background:radial-gradient(circle at center, rgba(255,200,80,.55), transparent 55%); }
+  .win-overlay-flash.mega{ background:radial-gradient(circle at center, rgba(255,100,255,.55), rgba(255,200,80,.35) 40%, transparent 65%); }
   .win-overlay-flash.jackpot{
     background:radial-gradient(circle at center, rgba(255,100,255,.65), rgba(255,200,80,.45) 35%, transparent 65%);
     animation:winFlash 1s ease-out, rainbowHue 2s linear infinite;
@@ -252,28 +229,18 @@
     30%  { opacity:1; transform:scale(1.05); }
     100% { opacity:0; transform:scale(1.5); }
   }
-
   .win-overlay-text{
     position:relative; text-align:center; z-index:1;
     font-family:'Orbitron', 'Arial Black', sans-serif;
-    font-weight:900;
-    transform:scale(.75);
+    font-weight:900; transform:scale(.75);
     transition:transform .45s cubic-bezier(.2, 1.6, .4, 1);
   }
   .win-overlay.show .win-overlay-text{ transform:scale(1); }
-
   .win-overlay-label{
-    font-size:clamp(32px, 9vw, 72px);
-    letter-spacing:5px;
-    color:#fff;
-    text-shadow:
-      0 0 20px var(--gold),
-      0 0 40px var(--gold),
-      0 0 80px #ff9f1c;
+    font-size:clamp(32px, 9vw, 72px); letter-spacing:5px; color:#fff;
+    text-shadow:0 0 20px var(--gold), 0 0 40px var(--gold), 0 0 80px #ff9f1c;
   }
-  .win-overlay-label.medium{
-    text-shadow:0 0 20px var(--gold), 0 0 40px #ff9f1c;
-  }
+  .win-overlay-label.medium{ text-shadow:0 0 20px var(--gold), 0 0 40px #ff9f1c; }
   .win-overlay-label.big{
     color:var(--gold);
     text-shadow:0 0 20px #ff9f1c, 0 0 40px #ff9f1c, 0 0 80px #ff6b00;
@@ -281,37 +248,180 @@
   }
   .win-overlay-label.mega{
     color:#fff;
-    text-shadow:
-      0 0 20px #ff4dff,
-      0 0 40px #ff4dff,
-      0 0 80px #c77dff,
-      0 0 120px #c77dff;
+    text-shadow:0 0 20px #ff4dff, 0 0 40px #ff4dff, 0 0 80px #c77dff, 0 0 120px #c77dff;
     animation:winLabelPulse .4s ease-in-out infinite alternate;
   }
   .win-overlay-label.jackpot{
     color:#fff;
-    text-shadow:
-      0 0 20px #ff4dff,
-      0 0 40px #ff4dff,
-      0 0 80px #c77dff,
-      0 0 120px #ff9f1c,
-      0 0 160px #ff9f1c;
+    text-shadow:0 0 20px #ff4dff, 0 0 40px #ff4dff, 0 0 80px #c77dff, 0 0 120px #ff9f1c, 0 0 160px #ff9f1c;
     animation:winLabelPulse .3s ease-in-out infinite alternate, rainbowHue 2s linear infinite;
   }
-  @keyframes winLabelPulse{
-    from{ transform:scale(1); }
-    to{   transform:scale(1.08); }
-  }
-
+  @keyframes winLabelPulse{ from{ transform:scale(1); } to{ transform:scale(1.08); } }
   .win-overlay-amount{
-    font-size:clamp(20px, 5vw, 40px);
-    color:var(--gold);
+    font-size:clamp(20px, 5vw, 40px); color:var(--gold);
     text-shadow:0 0 20px rgba(255,190,60,.9), 0 0 40px rgba(255,150,20,.6);
-    margin-top:12px;
-    font-variant-numeric:tabular-nums;
+    margin-top:12px; font-variant-numeric:tabular-nums;
   }
 
-  /* ============ УПРАВЛЕНИЕ ============ */
+  /* ============ BONUS GAME ============ */
+  .bonus-modal{
+    position:fixed; inset:0; z-index:1010;
+    background:rgba(0,0,0,.88);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+    display:flex; align-items:center; justify-content:center;
+    padding:14px; animation:fadeIn .3s ease;
+  }
+  .bonus-modal[hidden]{ display:none; }
+  @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+
+  .bonus-panel{
+    width:100%; max-width:500px;
+    padding:24px 20px 22px; border-radius:24px;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255,200,80,.18), transparent 60%),
+      linear-gradient(180deg, #2a1f45, #12092a);
+    border:2px solid rgba(255,200,80,.55);
+    box-shadow:
+      0 20px 60px rgba(0,0,0,.9),
+      0 0 80px rgba(255,180,50,.25),
+      inset 0 1px 0 rgba(255,255,255,.15);
+    animation:bonusSlide .4s cubic-bezier(.2,1.4,.4,1);
+    display:flex; flex-direction:column; gap:18px; align-items:center;
+  }
+  @keyframes bonusSlide{
+    from{ opacity:0; transform:scale(.85) translateY(20px); }
+    to{ opacity:1; transform:scale(1) translateY(0); }
+  }
+
+  .bonus-header{ text-align:center; }
+  .bonus-title{
+    font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-size:clamp(18px, 4.5vw, 26px);
+    font-weight:900; letter-spacing:3px;
+    color:var(--gold);
+    text-shadow:0 0 20px rgba(255,200,80,.7), 0 0 40px rgba(255,150,20,.4);
+    animation:bonusTitlePulse 1s ease-in-out infinite alternate;
+  }
+  @keyframes bonusTitlePulse{
+    from{ filter:brightness(1); }
+    to{ filter:brightness(1.3) drop-shadow(0 0 12px var(--gold)); }
+  }
+  .bonus-subtitle{
+    font-size:12px; letter-spacing:1.5px; color:#c9a3e3;
+    margin-top:4px; text-transform:uppercase;
+  }
+
+  .bonus-boxes{
+    display:flex; gap:clamp(8px, 2.5vw, 18px);
+    justify-content:center; align-items:center; width:100%;
+  }
+  .bonus-box{
+    position:relative;
+    width:clamp(85px, 22vw, 130px);
+    height:clamp(85px, 22vw, 130px);
+    border:2px solid rgba(255,200,80,.4);
+    border-radius:16px;
+    background:linear-gradient(180deg, rgba(255,200,80,.12), rgba(255,200,80,.02));
+    cursor:pointer; transition:all .2s ease;
+    padding:8%; font-family:inherit;
+    animation:boxIn .5s cubic-bezier(.2,1.4,.4,1) backwards;
+    animation-delay:calc(var(--i, 0) * .12s + .2s);
+    touch-action:manipulation;
+  }
+  @keyframes boxIn{
+    from{ opacity:0; transform:scale(.3) rotate(-20deg); }
+    to{ opacity:1; transform:scale(1) rotate(0); }
+  }
+  .bonus-box:hover:not(:disabled):not(.opened){
+    transform:translateY(-6px) scale(1.06);
+    border-color:var(--gold);
+    box-shadow:0 0 30px rgba(255,200,80,.7), 0 10px 24px rgba(0,0,0,.5);
+  }
+  .bonus-box:active:not(:disabled):not(.opened){ transform:translateY(-3px) scale(1.03); }
+  .bonus-box:disabled{ cursor:default; }
+  .bonus-box.dud{ opacity:.4; filter:grayscale(.7); }
+
+  .bonus-chest{ width:100%; height:100%; transition:transform .3s ease; }
+  .bonus-chest svg{
+    width:100%; height:100%; display:block;
+    filter:drop-shadow(0 4px 10px rgba(0,0,0,.6));
+  }
+  .bonus-box:hover:not(:disabled):not(.opened) .bonus-chest{
+    transform:scale(1.05) rotate(-2deg);
+  }
+  .bonus-box.opened .bonus-chest{
+    animation:chestPop .6s cubic-bezier(.2,1.6,.4,1);
+  }
+  @keyframes chestPop{
+    0%{ transform:scale(1) rotate(0); }
+    35%{ transform:scale(1.2) rotate(-10deg); }
+    70%{ transform:scale(1.1) rotate(5deg); }
+    100%{ transform:scale(1) rotate(0); }
+  }
+
+  .bonus-prize{
+    position:absolute; top:30%; left:50%;
+    transform:translate(-50%, -50%) scale(0);
+    transition:transform .5s cubic-bezier(.2,1.6,.4,1);
+    pointer-events:none; z-index:2;
+  }
+  .bonus-prize.show{ transform:translate(-50%, -50%) scale(1); }
+  .bonus-prize svg{
+    width:clamp(42px, 11vw, 60px);
+    height:clamp(42px, 11vw, 60px);
+    display:block;
+    filter:drop-shadow(0 0 12px rgba(255,200,80,.9)) drop-shadow(0 0 24px rgba(255,150,20,.5));
+  }
+  .bonus-prize.dud svg{ opacity:.5; filter:grayscale(.8); }
+
+  .bonus-result{
+    min-height:32px;
+    font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-weight:900; font-size:clamp(16px, 4vw, 22px);
+    letter-spacing:2px; color:var(--gold);
+    text-shadow:0 0 16px rgba(255,200,80,.7);
+    opacity:0; transform:scale(.7);
+    transition:opacity .3s ease, transform .4s cubic-bezier(.2,1.6,.4,1);
+    text-align:center; white-space:nowrap;
+  }
+  .bonus-result.show{ opacity:1; transform:scale(1); }
+  .bonus-result.big{
+    font-size:clamp(20px, 5vw, 28px); color:#fff;
+    text-shadow:0 0 20px var(--gold), 0 0 40px #ff9f1c;
+  }
+  .bonus-result.jackpot{
+    font-size:clamp(22px, 5.5vw, 32px); color:#fff;
+    text-shadow:0 0 24px #ff4dff, 0 0 50px #c77dff, 0 0 80px #ff9f1c;
+    animation:megaPulse .4s ease-in-out infinite alternate, rainbowHue 2s linear infinite;
+  }
+
+  .bonus-collect{
+    padding:13px 42px; border-radius:999px; border:none;
+    font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-weight:900; font-size:14px; letter-spacing:2.5px;
+    color:#2a1a00;
+    background:linear-gradient(180deg, #ffe89a 0%, #ffc93c 45%, #e09b1a 56%, #ffd76b 100%);
+    box-shadow:
+      inset 0 0 0 2px rgba(255,255,255,.35),
+      inset 0 -4px 10px rgba(160,90,0,.35),
+      0 6px 0 #9a6a00,
+      0 10px 24px rgba(255,180,40,.45),
+      0 0 50px rgba(255,190,60,.35);
+    cursor:pointer; transition:transform .08s ease, box-shadow .2s ease, filter .2s;
+    touch-action:manipulation;
+    animation:collectIn .4s cubic-bezier(.2,1.6,.4,1);
+  }
+  @keyframes collectIn{
+    from{ opacity:0; transform:scale(.5); }
+    to{ opacity:1; transform:scale(1); }
+  }
+  .bonus-collect:hover{ filter:brightness(1.1); }
+  .bonus-collect:active{
+    transform:translateY(4px);
+    box-shadow:inset 0 0 0 2px rgba(255,255,255,.35), 0 2px 0 #9a6a00, 0 4px 12px rgba(255,180,40,.35);
+  }
+  .bonus-collect[hidden]{ display:none; }
+
   .controls{ display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; }
   .bet-control{
     display:flex; align-items:center; gap:6px; padding:5px 7px; border-radius:14px;
@@ -363,7 +473,6 @@
   .chip-btn:hover{ background:rgba(255,200,80,.1); border-color:rgba(255,200,80,.35); color:var(--gold); }
   .chip-btn.active{ background:rgba(255,200,80,.18); border-color:var(--gold); color:var(--gold); box-shadow:0 0 14px rgba(255,200,80,.3); }
 
-  /* ============ МОДАЛКА НАСТРОЕК ============ */
   .modal{
     position:fixed; inset:0; z-index:1005;
     background:rgba(0,0,0,.75);
@@ -372,7 +481,6 @@
     padding:14px; animation:fadeIn .2s ease;
   }
   .modal[hidden]{ display:none; }
-  @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
   .modal-panel{
     width:100%; max-width:560px; max-height:90vh;
     display:flex; flex-direction:column;
@@ -431,7 +539,6 @@
   .reset-btn:hover{ background:rgba(255,80,80,.2); border-color:#ff6b6b; color:#fff; }
   .reset-btn:active{ transform:scale(.98); }
 
-  /* ============ СТАТИСТИКА ============ */
   .stats{
     display:grid; grid-template-columns:repeat(auto-fit, minmax(78px, 1fr));
     gap:6px; padding:10px 12px; border-radius:14px;
@@ -442,7 +549,6 @@
   .stat .val{ font-family:'Orbitron', 'Arial Black', sans-serif; font-size:13px; font-weight:700; color:#c9c2ef; }
   .stat .val.gold{ color:var(--gold); text-shadow:0 0 12px rgba(255,190,60,.4); }
 
-  /* ============ ТАБЛИЦА ВЫПЛАТ ============ */
   .paytable{
     padding:12px 14px; border-radius:16px;
     background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08);
@@ -465,10 +571,8 @@
   .paytable .hint{ margin:8px 0 0; font-size:10.5px; color:#8b83b8; text-align:center; line-height:1.5; }
   .paytable .hint b{ color:#c9c2ef; }
 
-  /* ============ КОНФЕТТИ ============ */
   #fx{ position:fixed; inset:0; pointer-events:none; z-index:999; }
 
-  /* ============ АДАПТИВ ============ */
   @media (max-width:480px){
     body{ padding:8px; }
     .wrap{ gap:9px; }
@@ -501,6 +605,10 @@
     .fs-badge b{ font-size:13px; }
     .modal-panel{ max-height:94vh; }
     .modal-body{ padding:14px 14px 18px; gap:16px; }
+    .bonus-panel{ padding:18px 14px 16px; gap:14px; }
+    .bonus-box{ width:clamp(80px, 26vw, 110px); height:clamp(80px, 26vw, 110px); }
+    .bonus-boxes{ gap:6px; }
+    .bonus-collect{ padding:11px 32px; font-size:12px; }
   }
 </style>
 </head>
@@ -509,59 +617,37 @@
 <svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
   <defs>
     <radialGradient id="g-cherry" cx="35%" cy="30%">
-      <stop offset="0" stop-color="#ff8a8a"/>
-      <stop offset="0.5" stop-color="#e63946"/>
-      <stop offset="1" stop-color="#8b1e2d"/>
+      <stop offset="0" stop-color="#ff8a8a"/><stop offset="0.5" stop-color="#e63946"/><stop offset="1" stop-color="#8b1e2d"/>
     </radialGradient>
     <radialGradient id="g-lemon" cx="40%" cy="35%">
-      <stop offset="0" stop-color="#fff59d"/>
-      <stop offset="0.5" stop-color="#fdd835"/>
-      <stop offset="1" stop-color="#f9a825"/>
+      <stop offset="0" stop-color="#fff59d"/><stop offset="0.5" stop-color="#fdd835"/><stop offset="1" stop-color="#f9a825"/>
     </radialGradient>
     <linearGradient id="g-watermelon" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ff5a6e"/>
-      <stop offset="0.7" stop-color="#e63946"/>
-      <stop offset="1" stop-color="#c1121f"/>
+      <stop offset="0" stop-color="#ff5a6e"/><stop offset="0.7" stop-color="#e63946"/><stop offset="1" stop-color="#c1121f"/>
     </linearGradient>
     <radialGradient id="g-grape" cx="35%" cy="30%">
-      <stop offset="0" stop-color="#d8b4fe"/>
-      <stop offset="0.5" stop-color="#9333ea"/>
-      <stop offset="1" stop-color="#4c1d95"/>
+      <stop offset="0" stop-color="#d8b4fe"/><stop offset="0.5" stop-color="#9333ea"/><stop offset="1" stop-color="#4c1d95"/>
     </radialGradient>
     <linearGradient id="g-star" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff59d"/>
-      <stop offset="0.5" stop-color="#ffc107"/>
-      <stop offset="1" stop-color="#e65100"/>
+      <stop offset="0" stop-color="#fff59d"/><stop offset="0.5" stop-color="#ffc107"/><stop offset="1" stop-color="#e65100"/>
     </linearGradient>
     <linearGradient id="g-bell" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffe082"/>
-      <stop offset="0.5" stop-color="#ffb300"/>
-      <stop offset="1" stop-color="#b26a00"/>
+      <stop offset="0" stop-color="#ffe082"/><stop offset="0.5" stop-color="#ffb300"/><stop offset="1" stop-color="#b26a00"/>
     </linearGradient>
     <linearGradient id="g-diamond" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#e0f7fa"/>
-      <stop offset="0.4" stop-color="#4dd0e1"/>
-      <stop offset="1" stop-color="#006064"/>
+      <stop offset="0" stop-color="#e0f7fa"/><stop offset="0.4" stop-color="#4dd0e1"/><stop offset="1" stop-color="#006064"/>
     </linearGradient>
     <linearGradient id="g-diamond-light" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#80deea"/>
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#80deea"/>
     </linearGradient>
     <linearGradient id="g-seven" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff59d"/>
-      <stop offset="0.4" stop-color="#ffd35c"/>
-      <stop offset="0.55" stop-color="#e09b1a"/>
-      <stop offset="1" stop-color="#ffd76b"/>
+      <stop offset="0" stop-color="#fff59d"/><stop offset="0.4" stop-color="#ffd35c"/><stop offset="0.55" stop-color="#e09b1a"/><stop offset="1" stop-color="#ffd76b"/>
     </linearGradient>
     <linearGradient id="g-wild" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ff9dff"/>
-      <stop offset="0.5" stop-color="#c77dff"/>
-      <stop offset="1" stop-color="#6a1b9a"/>
+      <stop offset="0" stop-color="#ff9dff"/><stop offset="0.5" stop-color="#c77dff"/><stop offset="1" stop-color="#6a1b9a"/>
     </linearGradient>
     <linearGradient id="g-scatter" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#5ac8fa"/>
-      <stop offset="0.5" stop-color="#4dd0e1"/>
-      <stop offset="1" stop-color="#0d47a1"/>
+      <stop offset="0" stop-color="#5ac8fa"/><stop offset="0.5" stop-color="#4dd0e1"/><stop offset="1" stop-color="#0d47a1"/>
     </linearGradient>
   </defs>
 </svg>
@@ -616,7 +702,6 @@
   </div>
 </div>
 
-<!-- WIN OVERLAY -->
 <div class="win-overlay" id="winOverlay" aria-live="polite">
   <div class="win-overlay-flash" id="winOverlayFlash"></div>
   <div class="win-overlay-text">
@@ -625,7 +710,19 @@
   </div>
 </div>
 
-<!-- МОДАЛКА НАСТРОЕК -->
+<!-- BONUS GAME -->
+<div class="bonus-modal" id="bonusModal" hidden>
+  <div class="bonus-panel">
+    <div class="bonus-header">
+      <div class="bonus-title">⭐ BONUS GAME ⭐</div>
+      <div class="bonus-subtitle" id="bonusSubtitle">Выберите сундук</div>
+    </div>
+    <div class="bonus-boxes" id="bonusBoxes"></div>
+    <div class="bonus-result" id="bonusResult"></div>
+    <button class="bonus-collect" id="bonusCollect" hidden>ЗАБРАТЬ ПРИЗ</button>
+  </div>
+</div>
+
 <div class="modal" id="settingsModal" hidden>
   <div class="modal-panel">
     <div class="modal-header">
@@ -654,7 +751,7 @@
         <h3>Таблица выплат · 10 линий</h3>
         <div class="paytable">
           <table class="pt-table" id="ptTable"></table>
-          <p class="hint">Любые <b>3+</b> одинаковых с начала линии — выплата × ставка на линию<br>🌟 Wild заменяет любой символ · 💫 3+ Scatter → бесплатные вращения ×1.5</p>
+          <p class="hint">Любые <b>3+</b> одинаковых с начала линии — выплата × ставка на линию<br>🌟 Wild заменяет любой символ · 💫 3+ Scatter → <b>BONUS GAME</b> (сундуки с монетами / фриспинами / джекпотом)</p>
         </div>
       </div>
       <div class="settings-section">
@@ -671,9 +768,6 @@
 (function(){
   'use strict';
 
-  /* ============================================================
-     СИМВОЛЫ (SVG-иконки)
-     ============================================================ */
   const SYMBOLS = [
     { id:'cherry', w:25, pay:50, svgInner:
       '<path d="M50 20 Q32 32 24 56" stroke="#2e7d32" stroke-width="5" fill="none" stroke-linecap="round"/>' +
@@ -722,15 +816,48 @@
     { id:'seven', w:3, pay:700, svgInner:
       '<path d="M22 20 L80 20 L80 32 L44 86 L28 86 L62 32 L22 32 Z" fill="url(#g-seven)" stroke="#4a2f00" stroke-width="4" stroke-linejoin="round"/>' },
   ];
-  const WILD_SYM    = { id:'wild',    w:3, svgInner:
+  const WILD_SYM = { id:'wild', w:3, svgInner:
       '<rect x="6" y="14" width="88" height="72" rx="14" fill="url(#g-wild)" stroke="#fff" stroke-width="3" stroke-opacity="0.85"/>' +
       '<path d="M50 22 L55 36 L70 36 L58 46 L63 62 L50 52 L37 62 L42 46 L30 36 L45 36 Z" fill="#ffe082" stroke="#4a0080" stroke-width="2" stroke-linejoin="round"/>' +
       '<text x="50" y="78" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="14" font-weight="900" fill="#fff" stroke="#4a0080" stroke-width="2" paint-order="stroke">WILD</text>' };
   const SCATTER_SYM = { id:'scatter', w:5, svgInner:
       '<rect x="4" y="14" width="92" height="72" rx="14" fill="url(#g-scatter)" stroke="#fff" stroke-width="3" stroke-opacity="0.85"/>' +
-      '<text x="50" y="57" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="15" font-weight="900" fill="#fff" stroke="#0d47a1" stroke-width="2" paint-order="stroke">SCATTER</text>' +
+      '<text x="50" y="57" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="15" font-weight="900" fill="#fff" stroke="#0d47a1" stroke-width="2" paint-order="stroke">BONUS</text>' +
       '<circle cx="22" cy="26" r="2.5" fill="#fff" opacity="0.9"/>' +
       '<circle cx="78" cy="74" r="2" fill="#fff" opacity="0.9"/>' };
+
+  const COIN_SVG = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+    '<defs><radialGradient id="coin-g" cx="35%" cy="30%"><stop offset="0" stop-color="#fff59d"/><stop offset="0.5" stop-color="#ffd35c"/><stop offset="1" stop-color="#b26a00"/></radialGradient></defs>' +
+    '<circle cx="50" cy="50" r="42" fill="url(#coin-g)" stroke="#7a4a00" stroke-width="4"/>' +
+    '<circle cx="50" cy="50" r="30" fill="none" stroke="#fff59d" stroke-width="2" opacity="0.6"/>' +
+    '<text x="50" y="62" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="38" font-weight="900" fill="#7a4a00">7</text></svg>';
+
+  const CHEST_CLOSED_SVG = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+    '<defs>' +
+    '<linearGradient id="ch-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a06b2c"/><stop offset="0.5" stop-color="#6b4420"/><stop offset="1" stop-color="#3d2510"/></linearGradient>' +
+    '<linearGradient id="ch-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff59d"/><stop offset="0.4" stop-color="#ffd35c"/><stop offset="0.55" stop-color="#e09b1a"/><stop offset="1" stop-color="#ffd76b"/></linearGradient>' +
+    '</defs>' +
+    '<rect x="12" y="50" width="76" height="42" rx="6" fill="url(#ch-wood)" stroke="#3a2410" stroke-width="3"/>' +
+    '<path d="M12 50 Q12 22 50 22 Q88 22 88 50 Z" fill="url(#ch-wood)" stroke="#3a2410" stroke-width="3"/>' +
+    '<rect x="12" y="46" width="76" height="7" fill="url(#ch-gold)"/>' +
+    '<rect x="44" y="22" width="12" height="70" fill="url(#ch-gold)"/>' +
+    '<rect x="42" y="50" width="16" height="18" rx="3" fill="url(#ch-gold)" stroke="#7a4a00" stroke-width="2"/>' +
+    '<circle cx="50" cy="58" r="3" fill="#3a2410"/>' +
+    '<circle cx="20" cy="52" r="2" fill="url(#ch-gold)"/>' +
+    '<circle cx="80" cy="52" r="2" fill="url(#ch-gold)"/>' +
+    '</svg>';
+
+  const CHEST_OPEN_SVG = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' +
+    '<defs>' +
+    '<linearGradient id="cho-wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a06b2c"/><stop offset="1" stop-color="#3d2510"/></linearGradient>' +
+    '<linearGradient id="cho-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff59d"/><stop offset="1" stop-color="#ffd76b"/></linearGradient>' +
+    '<radialGradient id="cho-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff59d" stop-opacity="0.95"/><stop offset="0.4" stop-color="#ffd35c" stop-opacity="0.5"/><stop offset="1" stop-color="#ffb300" stop-opacity="0"/></radialGradient>' +
+    '</defs>' +
+    '<circle cx="50" cy="45" r="48" fill="url(#cho-glow)"/>' +
+    '<rect x="15" y="58" width="70" height="34" rx="6" fill="url(#cho-wood)" stroke="#3a2410" stroke-width="3"/>' +
+    '<rect x="15" y="56" width="70" height="6" fill="url(#cho-gold)"/>' +
+    '<rect x="45" y="58" width="10" height="34" fill="url(#cho-gold)"/>' +
+    '</svg>';
 
   const svgCache = new Map();
   function symSvg(sym, size){
@@ -743,7 +870,6 @@
     }
     return html;
   }
-
   function setCellSym(cell, sym){
     if (cell._sym === sym) return;
     cell._sym = sym;
@@ -752,7 +878,6 @@
 
   const ALL_SYMS = SYMBOLS.concat([WILD_SYM, SCATTER_SYM]);
   const TOTAL_W  = ALL_SYMS.reduce((s,x) => s + x.w, 0);
-
   function pickWeighted(){
     let r = Math.random() * TOTAL_W;
     for (let i = 0; i < ALL_SYMS.length; i++){
@@ -775,36 +900,18 @@
   const START_IDX   = 10;
   const REEL_COUNT  = 5;
   const ROWS        = 3;
-  const SAVE_KEY    = 'lucky7_save_v5';
+  const SAVE_KEY    = 'lucky7_save_v6';
   const FS_MULT     = 1.5;
 
-  /* ============================================================
-     СОСТОЯНИЕ
-     ============================================================ */
   let state = {
-    balance: 1000,
-    betIndex: 0,
-    spins: 0,
-    totalBet: 0,
-    totalWin: 0,
-    maxWin: 0,
-    jackpot: 1000,
-    soundOn: true,
-    turbo: false,
+    balance: 1000, betIndex: 0, spins: 0, totalBet: 0, totalWin: 0,
+    maxWin: 0, jackpot: 1000, soundOn: true, turbo: false,
   };
 
-  let spinning      = false;
-  let freeSpinsLeft = 0;
-  let autoplayLeft  = 0;
-  let CELL          = 90;
-  let shownBalance  = state.balance;
-  let loseTimer     = null;
-  let balanceRafId  = null;
-  let winLineTimeout = null;
+  let spinning = false, freeSpinsLeft = 0, autoplayLeft = 0;
+  let CELL = 90, shownBalance = state.balance;
+  let loseTimer = null, balanceRafId = null, winLineTimeout = null;
 
-  /* ============================================================
-     DOM
-     ============================================================ */
   const reelsEl   = document.getElementById('reels');
   const betEl     = document.getElementById('bet');
   const balEl     = document.getElementById('balance');
@@ -827,12 +934,15 @@
   const stRtp     = document.getElementById('stRtp');
   const stMax     = document.getElementById('stMax');
   const winLineSvg = document.getElementById('winLineSvg');
-
   const winOverlay       = document.getElementById('winOverlay');
   const winOverlayFlash  = document.getElementById('winOverlayFlash');
   const winOverlayLabel  = document.getElementById('winOverlayLabel');
   const winOverlayAmount = document.getElementById('winOverlayAmount');
-
+  const bonusModal    = document.getElementById('bonusModal');
+  const bonusBoxesEl  = document.getElementById('bonusBoxes');
+  const bonusResultEl = document.getElementById('bonusResult');
+  const bonusCollectBtn = document.getElementById('bonusCollect');
+  const bonusSubtitleEl = document.getElementById('bonusSubtitle');
   const settingsBtn   = document.getElementById('settingsBtn');
   const settingsModal = document.getElementById('settingsModal');
   const settingsClose = document.getElementById('settingsClose');
@@ -843,21 +953,15 @@
   const reels = [];
   const wait  = ms => new Promise(r => setTimeout(r, ms));
 
-  /* ============================================================
-     PWA / ИКОНКА
-     (Service Worker убран — blob URL не работает в браузерах.
-      Для настоящей установки как PWA нужен HTTPS-хостинг с отдельным sw.js.)
-     ============================================================ */
+  /* === PWA (без SW — blob URL не работает; для установки нужен HTTPS-хостинг) === */
   (function setupPwa(){
     const iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
       '<defs><radialGradient id="b"><stop offset="0" stop-color="#3a2a6a"/><stop offset="1" stop-color="#05050b"/></radialGradient>' +
       '<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff5c4"/><stop offset=".4" stop-color="#ffd35c"/><stop offset=".55" stop-color="#e09b1a"/><stop offset="1" stop-color="#ffd76b"/></linearGradient></defs>' +
       '<rect width="512" height="512" rx="112" fill="url(#b)"/>' +
       '<rect x="36" y="36" width="440" height="440" rx="84" fill="none" stroke="url(#g)" stroke-width="10" opacity=".55"/>' +
-      '<text x="256" y="360" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="340" font-weight="900" fill="url(#g)" stroke="#4a2f00" stroke-width="12" paint-order="stroke">7</text>' +
-      '</svg>';
+      '<text x="256" y="360" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="340" font-weight="900" fill="url(#g)" stroke="#4a2f00" stroke-width="12" paint-order="stroke">7</text></svg>';
     const iconUri = 'data:image/svg+xml,' + encodeURIComponent(iconSvg);
-
     function addLink(rel, href, extra){
       const l = document.createElement('link');
       l.rel = rel; l.href = href;
@@ -866,36 +970,25 @@
     }
     addLink('icon', iconUri, { type:'image/svg+xml' });
     addLink('apple-touch-icon', iconUri);
-
     try {
       const manifest = {
-        name: 'Lucky 7 — Слоты',
-        short_name: 'Lucky 7',
-        description: 'Красочный игровой автомат с 5 барабанами, 10 линиями, Wild и фриспинами',
-        start_url: '.',
-        scope: '.',
-        display: 'standalone',
-        orientation: 'portrait',
-        background_color: '#05050b',
-        theme_color: '#ffd35c',
+        name: 'Lucky 7 — Слоты', short_name: 'Lucky 7',
+        description: 'Слот с 5 барабанами, 10 линиями, Wild, бонус-игрой и фриспинами',
+        start_url: '.', scope: '.', display: 'standalone', orientation: 'portrait',
+        background_color: '#05050b', theme_color: '#ffd35c',
         icons: [
           { src: iconUri, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
           { src: iconUri, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
         ]
       };
-      const mUrl = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
-      addLink('manifest', mUrl);
+      addLink('manifest', 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest)));
     } catch(e) {}
   })();
 
-  /* ============================================================
-     ЗВУК
-     ============================================================ */
+  /* === ЗВУК === */
   let audioCtx = null;
   function initAudio(){
-    if (!audioCtx){
-      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){}
-    }
+    if (!audioCtx){ try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
     if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
   }
   function playTone(freq, dur, type, vol){
@@ -919,72 +1012,48 @@
   function soundMega(){ [523, 659, 784, 1047, 1319, 1568, 2093].forEach((f, i) => setTimeout(() => playTone(f, 0.22, 'square', 0.15), i * 80)); }
   function soundJackpot(){ [523, 659, 784, 1047, 1319, 1568, 2093, 2637, 2093, 2637, 3136].forEach((f, i) => setTimeout(() => playTone(f, 0.25, 'square', 0.16), i * 100)); }
   function soundScatter(){ [880, 1100, 1320].forEach((f, i) => setTimeout(() => playTone(f, 0.2, 'sine', 0.14), i * 100)); }
+  function soundChest(){ [400, 500, 700, 900].forEach((f, i) => setTimeout(() => playTone(f, 0.12, 'triangle', 0.1), i * 60)); }
+  function vibrate(p){ if (navigator.vibrate) try { navigator.vibrate(p); } catch(e){} }
 
-  function vibrate(pattern){
-    if (navigator.vibrate) try { navigator.vibrate(pattern); } catch(e){}
-  }
-
-  /* ============================================================
-     БАЛАНС / СТАТИСТИКА
-     ============================================================ */
-  function save(){
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch(e){}
-  }
+  /* === БАЛАНС / СТАТИСТИКА === */
+  function save(){ try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch(e){} }
   function load(){
     try {
       const raw = localStorage.getItem(SAVE_KEY);
       if (raw){
         const parsed = JSON.parse(raw);
-        Object.keys(state).forEach(k => {
-          if (parsed[k] !== undefined) state[k] = parsed[k];
-        });
+        Object.keys(state).forEach(k => { if (parsed[k] !== undefined) state[k] = parsed[k]; });
       }
     } catch(e){}
   }
-
   function setBalance(target){
     if (balanceRafId) cancelAnimationFrame(balanceRafId);
-    const start = shownBalance;
-    const t0 = performance.now();
-    const dur = 320;
+    const start = shownBalance, t0 = performance.now(), dur = 320;
     function frame(t){
-      const p = Math.min(1, (t - t0) / dur);
-      const e = 1 - Math.pow(1 - p, 3);
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
       shownBalance = start + (target - start) * e;
       balEl.textContent = Math.round(shownBalance);
-      if (p < 1){
-        balanceRafId = requestAnimationFrame(frame);
-      } else {
-        shownBalance = target;
-        balEl.textContent = Math.round(target);
-        balanceRafId = null;
-      }
+      if (p < 1) balanceRafId = requestAnimationFrame(frame);
+      else { shownBalance = target; balEl.textContent = Math.round(target); balanceRafId = null; }
     }
     balanceRafId = requestAnimationFrame(frame);
   }
-
   function updateStats(){
     stSpins.textContent = state.spins;
     stBet.textContent   = state.totalBet;
     stWin.textContent   = state.totalWin;
     stMax.textContent   = state.maxWin;
-    stRtp.textContent   = state.totalBet > 0
-      ? Math.round(state.totalWin / state.totalBet * 100) + '%'
-      : '—';
+    stRtp.textContent   = state.totalBet > 0 ? Math.round(state.totalWin / state.totalBet * 100) + '%' : '—';
   }
-
   function updateJackpot(){ jpEl.textContent = Math.round(state.jackpot); }
-
   function updateBet(){
     betEl.textContent = BET_STEPS[state.betIndex];
     betEl.animate([{ transform:'scale(1.35)' }, { transform:'scale(1)' }], { duration:180, easing:'ease-out' });
   }
-
   function updateFreeSpinsUI(){
     if (freeSpinsLeft > 0){ fsBadge.hidden = false; fsCount.textContent = freeSpinsLeft; }
     else fsBadge.hidden = true;
   }
-
   function updateControls(){
     const bet = BET_STEPS[state.betIndex];
     const canSpin = !spinning && (state.balance >= bet || freeSpinsLeft > 0);
@@ -993,34 +1062,26 @@
     betPlus.disabled  = spinning || state.betIndex === BET_STEPS.length - 1;
     maxBtn.disabled   = spinning;
   }
-
   function shake(el){
     el.animate([
       { transform:'translateX(0)' }, { transform:'translateX(-6px)' },
-      { transform:'translateX(6px)' }, { transform:'translateX(-3px)' },
-      { transform:'translateX(0)' }
+      { transform:'translateX(6px)' }, { transform:'translateX(-3px)' }, { transform:'translateX(0)' }
     ], { duration:320, easing:'ease-in-out' });
   }
 
-  /* ============================================================
-     ЛИНИЯ ВЫИГРЫША
-     ============================================================ */
+  /* === ЛИНИЯ ВЫИГРЫША === */
   const WINLINE_COLORS = ['#ffd35c', '#5ac8fa', '#ff9dff', '#7ae582', '#ff9f1c'];
-
   function clearWinLines(){
     if (winLineTimeout){ clearTimeout(winLineTimeout); winLineTimeout = null; }
     winLineSvg.classList.remove('show');
     winLineSvg.innerHTML = '';
   }
-
   function showWinLines(winningLines){
     clearWinLines();
     if (!winningLines || !winningLines.length) return;
-
     const svgRect = winLineSvg.getBoundingClientRect();
     winLineSvg.setAttribute('viewBox', `0 0 ${svgRect.width} ${svgRect.height}`);
     winLineSvg.setAttribute('preserveAspectRatio', 'none');
-
     winningLines.forEach((wl, idx) => {
       const color = WINLINE_COLORS[idx % WINLINE_COLORS.length];
       const points = wl.cells.map(c => {
@@ -1028,7 +1089,6 @@
         const r = cell.getBoundingClientRect();
         return { x: r.left + r.width / 2 - svgRect.left, y: r.top + r.height / 2 - svgRect.top };
       });
-
       const polyline = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
       polyline.setAttribute('points', points.map(p => `${p.x},${p.y}`).join(' '));
       polyline.setAttribute('fill', 'none');
@@ -1038,12 +1098,10 @@
       polyline.setAttribute('stroke-linejoin', 'round');
       polyline.style.filter = `drop-shadow(0 0 8px ${color}) drop-shadow(0 0 16px ${color})`;
       winLineSvg.appendChild(polyline);
-
       const len = polyline.getTotalLength();
       polyline.style.strokeDasharray = len + ' ' + len;
       polyline.style.strokeDashoffset = len;
       polyline.style.opacity = '0';
-
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
           polyline.style.transition = 'stroke-dashoffset 0.45s cubic-bezier(.2,.9,.3,1), opacity 0.2s ease';
@@ -1052,7 +1110,6 @@
         });
       });
     });
-
     winLineSvg.classList.add('show');
     winLineTimeout = setTimeout(() => {
       winLineSvg.classList.remove('show');
@@ -1060,13 +1117,10 @@
     }, 1800);
   }
 
-  /* ============================================================
-     КОНФЕТТИ + МОНЕТЫ
-     ============================================================ */
-  const fx  = document.getElementById('fx');
+  /* === КОНФЕТТИ === */
+  const fx = document.getElementById('fx');
   const ctx = fx.getContext('2d');
   let parts = [], rafId = null;
-
   function sizeFx(){
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     fx.width  = Math.floor(innerWidth * dpr);
@@ -1080,45 +1134,30 @@
 
   function burst(x, y, count, colors){
     for (let i = 0; i < count; i++){
-      const a = Math.random() * Math.PI * 2;
-      const sp = 3 + Math.random() * 10;
+      const a = Math.random() * Math.PI * 2, sp = 3 + Math.random() * 10;
       parts.push({
-        x, y,
-        vx: Math.cos(a) * sp,
-        vy: Math.sin(a) * sp - 3.5,
-        g: 0.24 + Math.random() * 0.16,
-        size: 4 + Math.random() * 7,
+        x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 3.5,
+        g: 0.24 + Math.random() * 0.16, size: 4 + Math.random() * 7,
         color: colors[(Math.random() * colors.length) | 0],
-        rot: Math.random() * Math.PI,
-        vr: (Math.random() - 0.5) * 0.35,
-        life: 1,
-        decay: 0.007 + Math.random() * 0.011
+        rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.35,
+        life: 1, decay: 0.007 + Math.random() * 0.011
       });
     }
     if (!rafId) rafId = requestAnimationFrame(loopFx);
   }
-
-  /* Монеты — падают сверху, крутятся, с цифрой 7 */
   function coinShower(count){
     for (let i = 0; i < count; i++){
       parts.push({
-        x: Math.random() * innerWidth,
-        y: -30 - Math.random() * 250,
-        vx: (Math.random() - 0.5) * 3,
-        vy: 3 + Math.random() * 4,
-        g: 0.12,
-        size: 16 + Math.random() * 12,
+        x: Math.random() * innerWidth, y: -30 - Math.random() * 250,
+        vx: (Math.random() - 0.5) * 3, vy: 3 + Math.random() * 4,
+        g: 0.12, size: 16 + Math.random() * 12,
         color: ['#ffd35c', '#ffb300', '#ff9f1c', '#ffc93c'][(Math.random() * 4) | 0],
-        isCoin: true,
-        rot: Math.random() * Math.PI * 2,
-        vr: (Math.random() - 0.5) * 0.3,
-        life: 1,
-        decay: 0.003
+        isCoin: true, rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.3, life: 1, decay: 0.003
       });
     }
     if (!rafId) rafId = requestAnimationFrame(loopFx);
   }
-
   function loopFx(){
     ctx.clearRect(0, 0, innerWidth, innerHeight);
     for (let i = parts.length - 1; i >= 0; i--){
@@ -1132,22 +1171,14 @@
       ctx.rotate(p.rot);
       if (p.isCoin){
         const r = p.size / 2;
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(122, 74, 0, 0.75)';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(0, 0, r * 0.65, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color; ctx.fill();
+        ctx.strokeStyle = 'rgba(122, 74, 0, 0.75)'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.beginPath(); ctx.arc(0, 0, r * 0.65, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)'; ctx.lineWidth = 1.5; ctx.stroke();
         ctx.fillStyle = 'rgba(74, 47, 0, 0.9)';
         ctx.font = 'bold ' + (p.size * 0.55) + 'px Arial Black, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText('7', 0, 0);
       } else {
         ctx.fillStyle = p.color;
@@ -1158,86 +1189,163 @@
     if (parts.length) rafId = requestAnimationFrame(loopFx);
     else { rafId = null; ctx.clearRect(0, 0, innerWidth, innerHeight); }
   }
-
-  /* Тряска автомата */
   function screenShake(tier){
-    const cfg = { big: {i:8, d:400}, mega: {i:14, d:500}, jackpot: {i:22, d:700} }[tier];
+    const cfg = { big:{i:8,d:400}, mega:{i:14,d:500}, jackpot:{i:22,d:700} }[tier];
     if (!cfg) return;
     const i = cfg.i;
     machine.animate([
-      { transform: 'translate(0, 0)' },
-      { transform: `translate(${i}px, ${-i}px)` },
-      { transform: `translate(${-i}px, ${i}px)` },
-      { transform: `translate(${i * 0.7}px, ${i * 0.5}px)` },
-      { transform: `translate(${-i * 0.5}px, ${-i * 0.5}px)` },
-      { transform: 'translate(0, 0)' }
-    ], { duration: cfg.d, easing: 'ease-out' });
+      { transform:'translate(0, 0)' },
+      { transform:`translate(${i}px, ${-i}px)` },
+      { transform:`translate(${-i}px, ${i}px)` },
+      { transform:`translate(${i*0.7}px, ${i*0.5}px)` },
+      { transform:`translate(${-i*0.5}px, ${-i*0.5}px)` },
+      { transform:'translate(0, 0)' }
+    ], { duration: cfg.d, easing:'ease-out' });
   }
-
-  /* Конфетти + монеты + несколько волн */
   function celebrate(tier, win, bet){
     const r = machine.getBoundingClientRect();
-    const cx = r.left + r.width / 2;
-    const cy = r.top + r.height / 2;
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     const colors = ['#ffd35c','#ff9f1c','#ff4d6d','#7ae582','#5ac8fa','#c77dff','#ffffff'];
-
     const cfg = {
-      mini:    { bursts: [30],              coins: 0 },
-      medium:  { bursts: [50, 40],          coins: 0 },
-      big:     { bursts: [80, 50],          coins: 30 },
-      mega:    { bursts: [120, 80, 60],     coins: 60 },
-      jackpot: { bursts: [160, 120, 100, 80], coins: 100 }
-    }[tier] || { bursts: [30], coins: 0 };
-
-    cfg.bursts.forEach((count, i) => {
-      setTimeout(() => burst(cx, cy, count, colors), i * 200);
-    });
+      mini:    { bursts:[30], coins:0 },
+      medium:  { bursts:[50,40], coins:0 },
+      big:     { bursts:[80,50], coins:30 },
+      mega:    { bursts:[120,80,60], coins:60 },
+      jackpot: { bursts:[160,120,100,80], coins:100 }
+    }[tier] || { bursts:[30], coins:0 };
+    cfg.bursts.forEach((count, i) => setTimeout(() => burst(cx, cy, count, colors), i * 200));
     if (cfg.coins > 0) coinShower(cfg.coins);
   }
 
-  /* ============================================================
-     WIN OVERLAY (MEDIUM+)
-     ============================================================ */
+  /* === WIN OVERLAY === */
   function animateAmount(el, target, duration = 800){
     const t0 = performance.now();
     function frame(t){
-      const p = Math.min(1, (t - t0) / duration);
-      const e = 1 - Math.pow(1 - p, 3);
+      const p = Math.min(1, (t - t0) / duration), e = 1 - Math.pow(1 - p, 3);
       el.textContent = '+' + Math.round(target * e);
       if (p < 1) requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);
   }
-
   function showWinOverlay(tier, amount){
     const config = {
-      medium:  { label: 'MEDIUM WIN', cls: 'medium',  dur: 1800 },
-      big:     { label: 'BIG WIN',    cls: 'big',     dur: 2200 },
-      mega:    { label: 'MEGA WIN',   cls: 'mega',    dur: 2800 },
-      jackpot: { label: 'JACKPOT!',   cls: 'jackpot', dur: 3500 }
+      medium:  { label:'MEDIUM WIN', cls:'medium',  dur:1800 },
+      big:     { label:'BIG WIN',    cls:'big',     dur:2200 },
+      mega:    { label:'MEGA WIN',   cls:'mega',    dur:2800 },
+      jackpot: { label:'JACKPOT!',   cls:'jackpot', dur:3500 }
     };
     const cfg = config[tier];
     if (!cfg) return;
-
     winOverlayLabel.textContent = cfg.label;
     winOverlayLabel.className = 'win-overlay-label ' + cfg.cls;
     winOverlayFlash.className = 'win-overlay-flash ' + cfg.cls;
-
     winOverlay.classList.remove('show');
     void winOverlay.offsetWidth;
     winOverlay.classList.add('show');
-
     animateAmount(winOverlayAmount, amount);
-
     clearTimeout(winOverlay._hideTimer);
-    winOverlay._hideTimer = setTimeout(() => {
-      winOverlay.classList.remove('show');
-    }, cfg.dur);
+    winOverlay._hideTimer = setTimeout(() => { winOverlay.classList.remove('show'); }, cfg.dur);
   }
 
-  /* ============================================================
-     ПОСТРОЕНИЕ ИНТЕРФЕЙСА
-     ============================================================ */
+  /* === BONUS GAME === */
+  function rollBonusPrize(){
+    const bet = BET_STEPS[state.betIndex];
+    const r = Math.random() * 100;
+    if (r < 35) return { type:'coins', value: Math.round(bet * (5 + Math.random() * 10)) };
+    if (r < 60) return { type:'coins', value: Math.round(bet * (20 + Math.random() * 20)) };
+    if (r < 75) return { type:'coins', value: Math.round(bet * (50 + Math.random() * 50)) };
+    if (r < 90) return { type:'freeSpins', value: 10 };
+    if (r < 98) return { type:'freeSpins', value: 15 };
+    return { type:'jackpot', value: state.jackpot };
+  }
+  function prizeText(p){
+    if (p.type === 'coins') return '+' + p.value;
+    if (p.type === 'freeSpins') return p.value + ' FREE SPINS';
+    if (p.type === 'jackpot') return 'JACKPOT ' + p.value;
+    return '';
+  }
+  function prizeIcon(p){
+    if (p.type === 'coins') return COIN_SVG;
+    if (p.type === 'freeSpins') return symSvg(SCATTER_SYM, 60);
+    if (p.type === 'jackpot') return symSvg(SYMBOLS.find(s => s.id === 'seven'), 60);
+    return '';
+  }
+  function prizeTier(p){
+    if (p.type === 'jackpot') return 'jackpot';
+    if (p.type === 'freeSpins') return 'big';
+    const mult = p.value / BET_STEPS[state.betIndex];
+    if (mult >= 50) return 'jackpot';
+    if (mult >= 20) return 'big';
+    return 'medium';
+  }
+  function runBonusGame(){
+    return new Promise(resolve => {
+      const prizes = [rollBonusPrize(), rollBonusPrize(), rollBonusPrize()];
+      let pickedIdx = null;
+
+      bonusBoxesEl.innerHTML = '';
+      const boxes = [];
+      prizes.forEach((prize, i) => {
+        const box = document.createElement('button');
+        box.className = 'bonus-box';
+        box.style.setProperty('--i', i);
+        box.innerHTML = '<div class="bonus-chest">' + CHEST_CLOSED_SVG + '</div><div class="bonus-prize"></div>';
+        bonusBoxesEl.appendChild(box);
+        boxes.push(box);
+      });
+
+      bonusResultEl.textContent = '';
+      bonusResultEl.className = 'bonus-result';
+      bonusCollectBtn.hidden = true;
+      bonusSubtitleEl.textContent = 'Выберите сундук';
+      bonusModal.hidden = false;
+
+      function onPick(idx){
+        if (pickedIdx !== null) return;
+        pickedIdx = idx;
+        const prize = prizes[idx];
+
+        boxes[idx].classList.add('opened', 'picked');
+        boxes[idx].querySelector('.bonus-chest').innerHTML = CHEST_OPEN_SVG;
+        boxes[idx].querySelector('.bonus-prize').innerHTML = prizeIcon(prize);
+        boxes[idx].querySelector('.bonus-prize').classList.add('show');
+        soundChest();
+        vibrate(15);
+
+        boxes.forEach((b, i) => {
+          if (i === idx) return;
+          setTimeout(() => {
+            b.classList.add('dud');
+            b.querySelector('.bonus-chest').innerHTML = CHEST_OPEN_SVG;
+            b.querySelector('.bonus-prize').innerHTML = prizeIcon(prizes[i]);
+            b.querySelector('.bonus-prize').classList.add('show', 'dud');
+            b.disabled = true;
+          }, 700);
+        });
+
+        setTimeout(() => {
+          const tier = prizeTier(prize);
+          bonusResultEl.textContent = prizeText(prize);
+          bonusResultEl.className = 'bonus-result show ' + tier;
+          bonusCollectBtn.hidden = false;
+          if (tier === 'jackpot'){ soundJackpot(); vibrate([20, 50, 20, 50, 20]); }
+          else if (tier === 'big'){ soundBig(); vibrate(20); }
+          else { soundWin(); vibrate(15); }
+        }, 1000);
+
+        boxes.forEach(b => b.disabled = true);
+      }
+
+      boxes.forEach((box, i) => box.addEventListener('click', () => onPick(i)));
+
+      bonusCollectBtn.onclick = () => {
+        bonusModal.hidden = true;
+        resolve(prizes[pickedIdx]);
+      };
+    });
+  }
+
+  /* === ПОСТРОЕНИЕ ИНТЕРФЕЙСА === */
   function buildReels(){
     for (let i = 0; i < REEL_COUNT; i++){
       const reel = document.createElement('div');
@@ -1260,7 +1368,6 @@
       reels.push({ el: reel, strip, cells, idx: START_IDX });
     }
   }
-
   function buildBulbs(){
     for (let i = 0; i < 16; i++){
       const b = document.createElement('span');
@@ -1268,7 +1375,6 @@
       bulbsEl.appendChild(b);
     }
   }
-
   function buildPaytable(){
     const table = document.getElementById('ptTable');
     let html = '<tr><th></th><th>5</th><th>4</th><th>3</th></tr>';
@@ -1280,15 +1386,10 @@
         '<td class="pay muted">' + Math.round(s.pay * 0.1) + '</td>' +
         '</tr>';
     });
-    html += '<tr class="wild-row">' +
-      '<td class="sym">' + symSvg(WILD_SYM, 28) + '</td>' +
-      '<td class="pay" colspan="3">Wild — заменяет любой символ</td></tr>';
-    html += '<tr class="wild-row">' +
-      '<td class="sym">' + symSvg(SCATTER_SYM, 28) + '</td>' +
-      '<td class="pay" colspan="3">3+ → бесплатные вращения ×1.5</td></tr>';
+    html += '<tr class="wild-row"><td class="sym">' + symSvg(WILD_SYM, 28) + '</td><td class="pay" colspan="3">Wild — заменяет любой символ</td></tr>';
+    html += '<tr class="wild-row"><td class="sym">' + symSvg(SCATTER_SYM, 28) + '</td><td class="pay" colspan="3">3+ → BONUS GAME (сундуки)</td></tr>';
     table.innerHTML = html;
   }
-
   function updateCellSizes(){
     const first = reelsEl.querySelector('.reel');
     if (first) CELL = first.getBoundingClientRect().width;
@@ -1298,79 +1399,57 @@
     });
   }
 
-  /* ============================================================
-     ОЦЕНКА ВЫИГРЫША
-     ============================================================ */
+  /* === ОЦЕНКА === */
   function evaluate(results, perLineBet, isFreeSpin){
     let totalWin = 0;
     const winningCells = [];
     const winningLines = [];
-    let scatterCount = 0;
-    let jackpotWon = false;
+    const scatterCells = [];
+    let scatterCount = 0, jackpotWon = false;
 
     for (let x = 0; x < REEL_COUNT; x++){
       for (let y = 0; y < ROWS; y++){
-        if (results[x][y].id === 'scatter') scatterCount++;
+        if (results[x][y].id === 'scatter'){
+          scatterCount++;
+          scatterCells.push({ x, y });
+        }
       }
     }
 
     for (const line of PAYLINES){
       const syms = [];
       for (let x = 0; x < REEL_COUNT; x++) syms.push(results[x][line[x]]);
-
-      let matchSym = syms[0];
-      let matchLen = 1;
-
+      let matchSym = syms[0], matchLen = 1;
       for (let i = 1; i < REEL_COUNT; i++){
         const s = syms[i];
         if (s.id === 'scatter') break;
         if (s.id === 'wild' || matchSym.id === 'wild'){
           matchLen++;
           if (matchSym.id === 'wild' && s.id !== 'wild') matchSym = s;
-        } else if (s.id === matchSym.id){
-          matchLen++;
-        } else {
-          break;
-        }
+        } else if (s.id === matchSym.id){ matchLen++; }
+        else break;
       }
-
       if (matchLen >= 3){
         let paySym = matchSym;
-        if (matchSym.id === 'wild'){
-          paySym = SYMBOLS.find(s => s.id === 'seven');
-          jackpotWon = true;
-        }
+        if (matchSym.id === 'wild'){ paySym = SYMBOLS.find(s => s.id === 'seven'); jackpotWon = true; }
         const mult = matchLen === 5 ? 1 : (matchLen === 4 ? 0.4 : 0.1);
         let win = paySym.pay * mult * perLineBet;
         if (matchLen === 5 && paySym.id === 'seven') jackpotWon = true;
         totalWin += win;
-
         const lineCells = [];
         for (let i = 0; i < matchLen; i++){
           const c = { x: i, y: line[i] };
-          winningCells.push(c);
-          lineCells.push(c);
+          winningCells.push(c); lineCells.push(c);
         }
         winningLines.push({ cells: lineCells, win });
       }
     }
-
     if (isFreeSpin) totalWin *= FS_MULT;
     if (jackpotWon) totalWin += state.jackpot;
-
-    return { totalWin, winningCells, winningLines, scatterCount, jackpotWon };
+    return { totalWin, winningCells, winningLines, scatterCells, scatterCount, jackpotWon };
   }
 
-  function getFreeSpins(scatterCount){
-    if (scatterCount >= 5) return 20;
-    if (scatterCount === 4) return 15;
-    if (scatterCount === 3) return 10;
-    return 0;
-  }
-
-  /* ============================================================
-     ОДИН СПИН
-     ============================================================ */
+  /* === ОДИН СПИН === */
   async function oneSpin(isFreeSpin){
     const bet = BET_STEPS[state.betIndex];
     const perLineBet = bet / PAYLINES.length;
@@ -1395,21 +1474,17 @@
     const durations = state.turbo
       ? [500, 650, 800, 950, 1100]
       : [1100, 1350, 1600, 1850, 2100];
-
     const travel = 30 + Math.floor(Math.random() * 11);
 
     reels.forEach((d, i) => {
       d.cells.forEach(c => { c.classList.remove('win'); });
-
       const target = d.idx + travel;
       setCellSym(d.cells[target - 1], results[i][0]);
       setCellSym(d.cells[target],     results[i][1]);
       setCellSym(d.cells[target + 1], results[i][2]);
-
       d.strip.style.transition = 'transform ' + durations[i] + 'ms cubic-bezier(.22,1,.36,1)';
       d.strip.style.transform  = 'translateY(' + (1 - target) * CELL + 'px)';
       d.idx = target;
-
       setTimeout(() => soundReelStop(), durations[i]);
     });
 
@@ -1420,11 +1495,9 @@
       d.strip.style.transition = 'none';
       d.strip.style.transform  = 'translateY(' + (1 - START_IDX) * CELL + 'px)';
       d.idx = START_IDX;
-
       setCellSym(d.cells[START_IDX - 1], results[i][0]);
       setCellSym(d.cells[START_IDX],     results[i][1]);
       setCellSym(d.cells[START_IDX + 1], results[i][2]);
-
       void d.strip.offsetHeight;
     });
 
@@ -1433,6 +1506,10 @@
     ev.winningCells.forEach(w => {
       const idx = START_IDX - 1 + w.y;
       const cell = reels[w.x].cells[idx];
+      if (cell) cell.classList.add('win');
+    });
+    ev.scatterCells.forEach(s => {
+      const cell = reels[s.x].cells[START_IDX - 1 + s.y];
       if (cell) cell.classList.add('win');
     });
 
@@ -1447,7 +1524,6 @@
       updateJackpot();
       save();
 
-      /* === Определяем тир === */
       const mult = ev.totalWin / bet;
       let tier;
       if (mult >= 100) tier = 'jackpot';
@@ -1456,7 +1532,6 @@
       else if (mult >= 3) tier = 'medium';
       else tier = 'mini';
 
-      /* === Баннер === */
       banner.textContent = 'ВЫИГРЫШ  +' + Math.round(ev.totalWin);
       banner.classList.remove('dim', 'big', 'mega', 'jackpot');
       if (tier === 'jackpot') banner.classList.add('jackpot');
@@ -1464,20 +1539,12 @@
       else if (tier === 'big') banner.classList.add('big');
       banner.classList.add('show');
 
-      /* === Overlay для medium+ === */
-      if (tier !== 'mini'){
-        showWinOverlay(tier, ev.totalWin);
-      }
+      if (tier !== 'mini') showWinOverlay(tier, ev.totalWin);
+      if (tier === 'big' || tier === 'mega' || tier === 'jackpot') screenShake(tier);
 
-      /* === Тряска для big+ === */
-      if (tier === 'big' || tier === 'mega' || tier === 'jackpot'){
-        screenShake(tier);
-      }
-
-      /* === Звук по тиру === */
-      if (tier === 'jackpot'){ soundJackpot(); vibrate([15, 50, 15, 50, 30, 50, 15]); }
-      else if (tier === 'mega'){ soundMega(); vibrate([15, 50, 15, 50, 30]); }
-      else if (tier === 'big'){ soundBig(); vibrate([15, 30, 15]); }
+      if (tier === 'jackpot'){ soundJackpot(); vibrate([15,50,15,50,30,50,15]); }
+      else if (tier === 'mega'){ soundMega(); vibrate([15,50,15,50,30]); }
+      else if (tier === 'big'){ soundBig(); vibrate([15,30,15]); }
       else { soundWin(); vibrate(20); }
 
       showWinLines(ev.winningLines);
@@ -1487,18 +1554,13 @@
       banner.classList.remove('big', 'mega', 'jackpot');
       banner.classList.add('show', 'dim');
       if (loseTimer) clearTimeout(loseTimer);
-      loseTimer = setTimeout(() => {
-        banner.classList.remove('show', 'dim');
-        loseTimer = null;
-      }, 850);
+      loseTimer = setTimeout(() => { banner.classList.remove('show', 'dim'); loseTimer = null; }, 850);
     }
 
     return { ev, bet };
   }
 
-  /* ============================================================
-     ОСНОВНОЙ ЦИКЛ
-     ============================================================ */
+  /* === ОСНОВНОЙ ЦИКЛ === */
   async function doSpin(){
     if (spinning) return;
     const bet = BET_STEPS[state.betIndex];
@@ -1521,12 +1583,52 @@
     const r = await oneSpin(false);
 
     if (r.ev.scatterCount >= 3 && freeSpinsLeft === 0){
-      freeSpinsLeft = getFreeSpins(r.ev.scatterCount);
-      soundScatter();
-      banner.textContent = 'FREE SPINS  ×' + freeSpinsLeft;
+      banner.textContent = 'SCATTER!';
+      banner.classList.remove('big', 'mega', 'jackpot', 'dim');
       banner.classList.add('show', 'big');
-      updateFreeSpinsUI();
+      soundScatter();
+      vibrate([15, 30, 15]);
+      await wait(1200);
+      banner.classList.remove('show', 'big');
+      winOverlay.classList.remove('show');
+
+      const prize = await runBonusGame();
+
+      if (prize.type === 'coins'){
+        state.balance += prize.value;
+        state.totalWin += prize.value;
+        if (prize.value > state.maxWin) state.maxWin = prize.value;
+        setBalance(state.balance);
+        updateStats();
+        save();
+        banner.textContent = 'БОНУС  +' + prize.value;
+        banner.classList.remove('big', 'mega', 'jackpot', 'dim');
+        banner.classList.add('show', 'big');
+        const mult = prize.value / bet;
+        const tier = mult >= 100 ? 'jackpot' : mult >= 30 ? 'mega' : mult >= 10 ? 'big' : 'medium';
+        celebrate(tier, prize.value, bet);
+      } else if (prize.type === 'freeSpins'){
+        freeSpinsLeft = prize.value;
+        updateFreeSpinsUI();
+        banner.textContent = 'FREE SPINS  ×' + prize.value;
+        banner.classList.remove('big', 'mega', 'jackpot', 'dim');
+        banner.classList.add('show', 'big');
+      } else if (prize.type === 'jackpot'){
+        state.balance += prize.value;
+        state.totalWin += prize.value;
+        state.jackpot = 1000;
+        updateJackpot();
+        setBalance(state.balance);
+        updateStats();
+        save();
+        banner.textContent = 'JACKPOT  +' + prize.value;
+        banner.classList.remove('big', 'mega', 'dim');
+        banner.classList.add('show', 'jackpot');
+        celebrate('jackpot', prize.value, bet);
+      }
+
       await wait(1600);
+      banner.classList.remove('show', 'big', 'mega', 'jackpot');
     }
 
     while (freeSpinsLeft > 0){
@@ -1536,7 +1638,7 @@
       clearWinLines();
       const fr = await oneSpin(true);
       if (fr.ev.scatterCount >= 3){
-        const extra = getFreeSpins(fr.ev.scatterCount);
+        const extra = fr.ev.scatterCount >= 5 ? 20 : fr.ev.scatterCount === 4 ? 15 : 10;
         freeSpinsLeft += extra;
         soundScatter();
         banner.textContent = 'FREE SPINS  +' + extra;
@@ -1561,23 +1663,19 @@
     }
   }
 
-  /* ============================================================
-     АВТОПЛЕЙ
-     ============================================================ */
+  /* === АВТОПЛЕЙ === */
   function updateAutoButtons(){
     auto10Btn.classList.toggle('active', autoplayLeft > 0);
     auto25Btn.classList.toggle('active', autoplayLeft > 0);
     auto10Btn.textContent = autoplayLeft > 0 ? 'STOP (' + autoplayLeft + ')' : 'AUTO ×10';
     auto25Btn.textContent = autoplayLeft > 0 ? 'STOP (' + autoplayLeft + ')' : 'AUTO ×25';
   }
-
   auto10Btn.addEventListener('click', () => {
     if (spinning) return;
     if (autoplayLeft > 0){ autoplayLeft = 0; updateAutoButtons(); return; }
     if (state.balance < BET_STEPS[state.betIndex]) return;
     autoplayLeft = 10; updateAutoButtons(); doSpin();
   });
-
   auto25Btn.addEventListener('click', () => {
     if (spinning) return;
     if (autoplayLeft > 0){ autoplayLeft = 0; updateAutoButtons(); return; }
@@ -1585,15 +1683,10 @@
     autoplayLeft = 25; updateAutoButtons(); doSpin();
   });
 
-  /* ============================================================
-     НАСТРОЙКИ
-     ============================================================ */
+  /* === НАСТРОЙКИ === */
   settingsBtn.addEventListener('click', () => { settingsModal.hidden = false; });
   settingsClose.addEventListener('click', () => { settingsModal.hidden = true; });
-  settingsModal.addEventListener('click', (e) => {
-    if (e.target === settingsModal) settingsModal.hidden = true;
-  });
-
+  settingsModal.addEventListener('click', (e) => { if (e.target === settingsModal) settingsModal.hidden = true; });
   soundToggle.addEventListener('click', () => {
     state.soundOn = !state.soundOn;
     soundToggle.textContent = state.soundOn ? '🔊 Звук вкл' : '🔇 Звук выкл';
@@ -1601,13 +1694,11 @@
     if (state.soundOn) initAudio();
     save();
   });
-
   turboToggle.addEventListener('click', () => {
     state.turbo = !state.turbo;
     turboToggle.classList.toggle('active', state.turbo);
     save();
   });
-
   resetStatsBtn.addEventListener('click', () => {
     state.spins = 0; state.totalBet = 0; state.totalWin = 0; state.maxWin = 0;
     updateStats(); save();
@@ -1615,60 +1706,36 @@
     setTimeout(() => { resetStatsBtn.textContent = 'Сбросить статистику'; }, 1500);
   });
 
-  /* ============================================================
-     ОБРАБОТЧИКИ
-     ============================================================ */
+  /* === ОБРАБОТЧИКИ === */
   spinBtn.addEventListener('click', doSpin);
-
-  betMinus.addEventListener('click', () => {
-    if (spinning) return;
-    if (state.betIndex > 0){ state.betIndex--; updateBet(); updateControls(); save(); }
-  });
-
-  betPlus.addEventListener('click', () => {
-    if (spinning) return;
-    if (state.betIndex < BET_STEPS.length - 1){ state.betIndex++; updateBet(); updateControls(); save(); }
-  });
-
+  betMinus.addEventListener('click', () => { if (spinning) return; if (state.betIndex > 0){ state.betIndex--; updateBet(); updateControls(); save(); } });
+  betPlus.addEventListener('click', () => { if (spinning) return; if (state.betIndex < BET_STEPS.length - 1){ state.betIndex++; updateBet(); updateControls(); save(); } });
   maxBtn.addEventListener('click', () => {
     if (spinning) return;
     let idx = 0;
-    for (let k = 0; k < BET_STEPS.length; k++){
-      if (BET_STEPS[k] <= state.balance) idx = k;
-    }
+    for (let k = 0; k < BET_STEPS.length; k++) if (BET_STEPS[k] <= state.balance) idx = k;
     state.betIndex = idx;
     updateBet(); updateControls(); save();
   });
-
   addBtn.addEventListener('click', () => {
-    initAudio();
-    soundClick();
+    initAudio(); soundClick();
     state.balance += 1000;
     setBalance(state.balance);
-    updateControls();
-    updateStats();
-    save();
+    updateControls(); updateStats(); save();
     vibrate(15);
   });
-
-  banner.addEventListener('click', () => {
-    banner.classList.remove('show', 'big', 'mega', 'jackpot', 'dim');
-  });
-
+  banner.addEventListener('click', () => { banner.classList.remove('show', 'big', 'mega', 'jackpot', 'dim'); });
   document.addEventListener('keydown', (e) => {
-    if (!settingsModal.hidden) return;
+    if (!settingsModal.hidden || !bonusModal.hidden) return;
     if (e.code === 'Space' || e.code === 'Enter'){
       if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
       e.preventDefault();
       doSpin();
     }
   });
-
   window.addEventListener('resize', () => { updateCellSizes(); });
 
-  /* ============================================================
-     СТАРТ
-     ============================================================ */
+  /* === СТАРТ === */
   load();
   buildReels();
   buildBulbs();
@@ -1679,14 +1746,11 @@
   balEl.textContent = state.balance;
   shownBalance = state.balance;
   updateCellSizes();
-
   soundToggle.textContent = state.soundOn ? '🔊 Звук вкл' : '🔇 Звук выкл';
   soundToggle.classList.toggle('active', state.soundOn);
   turboToggle.classList.toggle('active', state.turbo);
-
   updateControls();
   updateAutoButtons();
-
   if (document.fonts && document.fonts.ready){
     document.fonts.ready.then(() => updateCellSizes());
   }
