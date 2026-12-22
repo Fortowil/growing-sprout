@@ -8,10 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Lucky 7">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rubik:wght@400;500;600;700&display=swap"
-      rel="stylesheet" media="print" onload="this.media='all'" onerror="this.remove()">
+<!-- Автономная версия: не требует интернета. Скачай и открывай офлайн. -->
 <style>
   *{box-sizing:border-box}
   :root{
@@ -30,7 +27,7 @@
       radial-gradient(820px 520px at 2% 105%, #0d2b3f 0%, rgba(13,43,63,0) 60%),
       radial-gradient(820px 520px at 98% 105%, #3f0d2b 0%, rgba(63,13,43,0) 60%),
       #05050b;
-    font-family: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-family: 'Rubik', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
     color:#e8e4ff;
     display:flex; align-items:center; justify-content:center;
     padding:14px;
@@ -48,7 +45,7 @@
 
   .topbar{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
   .logo{
-    font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-family:'Orbitron', 'Arial Black', Impact, 'Trebuchet MS', sans-serif;
     font-weight:900; font-size:19px; letter-spacing:3px;
     color:var(--gold);
     text-shadow:0 0 24px rgba(255,190,60,.75), 0 0 60px rgba(255,150,20,.35);
@@ -65,7 +62,7 @@
   }
   .jackpot-box .label{ font-size:9px; letter-spacing:2px; text-transform:uppercase; color:#c9a3e3; }
   .jackpot-box .value{
-    font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-family:'Orbitron', 'Arial Black', Impact, 'Trebuchet MS', sans-serif;
     font-weight:800; font-size:17px; color:#ff9dff;
     text-shadow:0 0 18px rgba(255,120,255,.75);
   }
@@ -90,7 +87,7 @@
   }
   .balance-box .label{ font-size:10px; letter-spacing:2.5px; text-transform:uppercase; color:#d4c58a; font-weight:600; }
   .balance-box .value{
-    font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-family:'Orbitron', 'Arial Black', Impact, 'Trebuchet MS', sans-serif;
     font-weight:900; font-size:30px; color:var(--gold);
     text-shadow:0 0 24px rgba(255,200,80,.85), 0 0 50px rgba(255,150,20,.45);
     letter-spacing:1px; margin-left:auto; font-variant-numeric: tabular-nums;
@@ -99,7 +96,7 @@
     padding:0 18px; border-radius:16px;
     border:2px solid rgba(122, 229, 130, .55);
     background:linear-gradient(180deg, #34c285, #1a7a4a);
-    color:#fff; font-family:'Orbitron', 'Arial Black', sans-serif;
+    color:#fff; font-family:'Orbitron', 'Arial Black', Impact, 'Trebuchet MS', sans-serif;
     font-weight:900; font-size:13px; letter-spacing:1.5px;
     cursor:pointer; white-space:nowrap;
     box-shadow:0 0 22px rgba(52,194,133,.5), inset 0 1px 0 rgba(255,255,255,.25);
@@ -175,7 +172,7 @@
   .fs-badge{
     position:absolute; top:8px; right:10px; padding:5px 10px; border-radius:10px;
     background:linear-gradient(180deg, #ffd35c, #e09b1a); color:#2a1a00;
-    font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-family:'Orbitron', 'Arial Black', Impact, 'Trebuchet MS', sans-serif;
     font-weight:900; font-size:11px; letter-spacing:1.5px;
     box-shadow:0 0 22px rgba(255,200,80,.7);
     z-index:10; display:flex; gap:6px; align-items:center;
@@ -185,7 +182,7 @@
 
   .win-banner{
     min-height:46px; display:flex; align-items:center; justify-content:center;
-    font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-family:'Orbitron', 'Arial Black', Impact, 'Trebuchet MS', sans-serif;
     font-weight:900; font-size:20px; letter-spacing:2px;
     color:var(--gold);
     text-shadow:0 0 24px rgba(255,190,60,.85), 0 0 60px rgba(255,140,0,.5);
@@ -194,7 +191,7 @@
     text-align:center; white-space:nowrap; cursor:pointer; user-select:none;
   }
   .win-banner.show{ opacity:1; transform:scale(1); }
-  .win-banner.dim{ font-size:14px; letter-spacing:1px; color:#8b83b8; text-shadow:none; font-family:'Rubik', sans-serif; font-weight:500; }
+  .win-banner.dim{ font-size:14px; letter-spacing:1px; color:#8b83b8; text-shadow:none; font-family:'Rubik', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; font-weight:500; }
   .win-banner.big{ font-size:27px; color:#fff; text-shadow:0 0 30px var(--gold), 0 0 70px #ff9f1c; }
   .win-banner.mega{
     font-size:31px; color:#fff;
@@ -231,7 +228,7 @@
   }
   .win-overlay-text{
     position:relative; text-align:center; z-index:1;
-    font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-family:'Orbitron', 'Arial Black', Impact, 'Trebuchet MS', sans-serif;
     font-weight:900; transform:scale(.75);
     transition:transform .45s cubic-bezier(.2, 1.6, .4, 1);
   }
@@ -295,7 +292,7 @@
 
   .bonus-header{ text-align:center; }
   .bonus-title{
-    font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-family:'Orbitron', 'Arial Black', Impact, 'Trebuchet MS', sans-serif;
     font-size:clamp(18px, 4.5vw, 26px);
     font-weight:900; letter-spacing:3px;
     color:var(--gold);
@@ -376,7 +373,7 @@
 
   .bonus-result{
     min-height:32px;
-    font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-family:'Orbitron', 'Arial Black', Impact, 'Trebuchet MS', sans-serif;
     font-weight:900; font-size:clamp(16px, 4vw, 22px);
     letter-spacing:2px; color:var(--gold);
     text-shadow:0 0 16px rgba(255,200,80,.7);
@@ -397,7 +394,7 @@
 
   .bonus-collect{
     padding:13px 42px; border-radius:999px; border:none;
-    font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-family:'Orbitron', 'Arial Black', Impact, 'Trebuchet MS', sans-serif;
     font-weight:900; font-size:14px; letter-spacing:2.5px;
     color:#2a1a00;
     background:linear-gradient(180deg, #ffe89a 0%, #ffc93c 45%, #e09b1a 56%, #ffd76b 100%);
@@ -440,12 +437,12 @@
   .bet-control button:disabled{ opacity:.4; cursor:not-allowed; }
   .bet-value{ display:flex; flex-direction:column; align-items:center; min-width:52px; }
   .bet-value .lbl{ font-size:8px; letter-spacing:2px; text-transform:uppercase; color:#8b83b8; }
-  #bet{ font-family:'Orbitron', 'Arial Black', sans-serif; font-size:16px; font-weight:800; color:var(--gold); text-shadow:0 0 14px rgba(255,190,60,.5); }
+  #bet{ font-family:'Orbitron', 'Arial Black', Impact, 'Trebuchet MS', sans-serif; font-size:16px; font-weight:800; color:var(--gold); text-shadow:0 0 14px rgba(255,190,60,.5); }
   .max-btn{ width:auto !important; padding:0 8px; font-size:9px !important; letter-spacing:1px; font-weight:800 !important; color:var(--purple) !important; border-color:rgba(199,125,255,.4) !important; background:linear-gradient(180deg, #2a1f45, #17102a) !important; }
 
   .spin-btn{
     padding:14px 38px; border-radius:999px; border:none;
-    font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-family:'Orbitron', 'Arial Black', Impact, 'Trebuchet MS', sans-serif;
     font-weight:900; font-size:16px; letter-spacing:3px;
     color:#2a1a00;
     background:linear-gradient(180deg, #ffe89a 0%, #ffc93c 45%, #e09b1a 56%, #ffd76b 100%);
@@ -497,7 +494,7 @@
     background:linear-gradient(180deg, #1b1730, #1b1730ee); flex-shrink:0;
   }
   .modal-header h2{
-    margin:0; font-family:'Orbitron', 'Arial Black', sans-serif;
+    margin:0; font-family:'Orbitron', 'Arial Black', Impact, 'Trebuchet MS', sans-serif;
     font-size:14px; letter-spacing:3px; color:var(--gold);
     text-transform:uppercase; text-shadow:0 0 16px rgba(255,190,60,.5);
   }
@@ -515,7 +512,7 @@
     overflow-y:auto; -webkit-overflow-scrolling:touch;
   }
   .settings-section h3{
-    margin:0 0 10px; font-family:'Orbitron', 'Arial Black', sans-serif;
+    margin:0 0 10px; font-family:'Orbitron', 'Arial Black', Impact, 'Trebuchet MS', sans-serif;
     font-size:10px; letter-spacing:2.5px; color:#9d95c9;
     text-transform:uppercase; font-weight:600;
   }
@@ -538,6 +535,15 @@
   }
   .reset-btn:hover{ background:rgba(255,80,80,.2); border-color:#ff6b6b; color:#fff; }
   .reset-btn:active{ transform:scale(.98); }
+  .download-btn{
+    width:100%; padding:11px; border-radius:12px;
+    border:1px solid rgba(255,200,80,.45);
+    background:rgba(255,200,80,.12); color:var(--gold);
+    font-size:12px; font-weight:600; cursor:pointer;
+    transition:all .15s; font-family:inherit;
+  }
+  .download-btn:hover{ background:rgba(255,200,80,.22); border-color:var(--gold); box-shadow:0 0 16px rgba(255,200,80,.35); }
+  .download-btn:active{ transform:scale(.98); }
 
   .stats{
     display:grid; grid-template-columns:repeat(auto-fit, minmax(78px, 1fr));
@@ -546,7 +552,7 @@
   }
   .stat{ display:flex; flex-direction:column; align-items:center; gap:2px; }
   .stat .lbl{ font-size:8px; letter-spacing:1.5px; text-transform:uppercase; color:#7d76a8; }
-  .stat .val{ font-family:'Orbitron', 'Arial Black', sans-serif; font-size:13px; font-weight:700; color:#c9c2ef; }
+  .stat .val{ font-family:'Orbitron', 'Arial Black', Impact, 'Trebuchet MS', sans-serif; font-size:13px; font-weight:700; color:#c9c2ef; }
   .stat .val.gold{ color:var(--gold); text-shadow:0 0 12px rgba(255,190,60,.4); }
 
   .paytable{
@@ -554,7 +560,7 @@
     background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08);
   }
   .paytable h3{
-    margin:0 0 8px; font-family:'Orbitron', 'Arial Black', sans-serif;
+    margin:0 0 8px; font-family:'Orbitron', 'Arial Black', Impact, 'Trebuchet MS', sans-serif;
     font-size:10px; letter-spacing:2.5px; color:#9d95c9;
     text-transform:uppercase; font-weight:600;
   }
@@ -565,7 +571,7 @@
   }
   .pt-table td{ padding:4px 6px; text-align:center; }
   .pt-table td.sym svg{ width:28px; height:28px; display:inline-block; vertical-align:middle; }
-  .pt-table td.pay{ font-family:'Orbitron', 'Arial Black', sans-serif; font-weight:700; color:var(--gold); font-size:12px; }
+  .pt-table td.pay{ font-family:'Orbitron', 'Arial Black', Impact, 'Trebuchet MS', sans-serif; font-weight:700; color:var(--gold); font-size:12px; }
   .pt-table td.pay.muted{ color:#7d76a8; }
   .pt-table tr.wild-row td.pay{ color:#ff9dff; }
   .paytable .hint{ margin:8px 0 0; font-size:10.5px; color:#8b83b8; text-align:center; line-height:1.5; }
@@ -753,6 +759,10 @@
           <table class="pt-table" id="ptTable"></table>
           <p class="hint">Любые <b>3+</b> одинаковых с начала линии — выплата × ставка на линию<br>🌟 Wild заменяет любой символ · 💫 3+ Scatter → <b>BONUS GAME</b> (сундуки с монетами / фриспинами / джекпотом)</p>
         </div>
+      </div>
+      <div class="settings-section">
+        <h3>Автономная версия</h3>
+        <button class="download-btn" id="downloadBtn">💾 Скачать игру для офлайн-игры</button>
       </div>
       <div class="settings-section">
         <h3>Сброс</h3>
@@ -949,6 +959,7 @@
   const soundToggle   = document.getElementById('soundToggle');
   const turboToggle   = document.getElementById('turboToggle');
   const resetStatsBtn = document.getElementById('resetStats');
+  const downloadBtn   = document.getElementById('downloadBtn');
 
   const reels = [];
   const wait  = ms => new Promise(r => setTimeout(r, ms));
@@ -1347,6 +1358,8 @@
 
   /* === ПОСТРОЕНИЕ ИНТЕРФЕЙСА === */
   function buildReels(){
+    reelsEl.innerHTML = '';  // очистка перед постройкой (важно для скачанной копии)
+    reels.length = 0;
     for (let i = 0; i < REEL_COUNT; i++){
       const reel = document.createElement('div');
       reel.className = 'reel';
@@ -1369,6 +1382,7 @@
     }
   }
   function buildBulbs(){
+    bulbsEl.innerHTML = '';  // очистка перед постройкой
     for (let i = 0; i < 16; i++){
       const b = document.createElement('span');
       b.style.setProperty('--i', i);
@@ -1706,6 +1720,25 @@
     setTimeout(() => { resetStatsBtn.textContent = 'Сбросить статистику'; }, 1500);
   });
 
+  /* === СКАЧАТЬ ИГРУ (автономная версия) === */
+  downloadBtn.addEventListener('click', () => {
+    initAudio(); soundClick();
+    try {
+      const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'lucky7-offline.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    } catch(e) {
+      alert('Не удалось скачать файл. Используй Ctrl+S (Cmd+S) — сохрани страницу вручную.');
+    }
+  });
+
   /* === ОБРАБОТЧИКИ === */
   spinBtn.addEventListener('click', doSpin);
   betMinus.addEventListener('click', () => { if (spinning) return; if (state.betIndex > 0){ state.betIndex--; updateBet(); updateControls(); save(); } });
@@ -1751,6 +1784,11 @@
   turboToggle.classList.toggle('active', state.turbo);
   updateControls();
   updateAutoButtons();
+  // Очистка «залипшего» состояния при старте (важно для скачанной копии)
+  winOverlay.classList.remove('show');
+  banner.classList.remove('show', 'big', 'mega', 'jackpot', 'dim');
+  winLineSvg.innerHTML = '';
+  parts = [];
   if (document.fonts && document.fonts.ready){
     document.fonts.ready.then(() => updateCellSizes());
   }
