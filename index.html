@@ -2,1701 +2,1695 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffd700">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lucky 7 — Слоты</title>
+<meta name="theme-color" content="#05050b">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Casino Deluxe">
-<title>🎰 Casino Deluxe v8.2</title>
+<meta name="apple-mobile-web-app-title" content="Lucky 7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg1:#2a0845;--bg2:#0b0014;--accent:#ffd700;--accent2:#ff8c00;--panel:#1a1a2e;--panel2:#0f0f1a;--green:#7bffb0;--red:#ff6b6b;--muted:#888;--card-bg:#fff;--card-text:#1a1a2e;--card-red:#d42a2a;--sym-h:62px;--reel-w:54px}
-body.theme-neon{--bg1:#0a0025;--bg2:#000;--accent:#00fff7;--accent2:#ff00e5;--panel:#12002a;--panel2:#05000a}
-body.theme-classic{--bg1:#0a3a0a;--bg2:#001a00;--accent:#ffd700;--accent2:#c9a227;--panel:#0f2a0f;--panel2:#051005}
-body.theme-newyear{--bg1:#1a472a;--bg2:#0a1f10;--accent:#ff3333;--accent2:#00cc55;--panel:#0f2a1a;--panel2:#051208;--green:#7bffb0}
-body.theme-newyear h1{background:linear-gradient(90deg,#ff3333,#ffd700,#00cc55,#ffd700,#ff3333);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:radial-gradient(circle at 50% 0%,var(--bg1),var(--bg2) 70%);font-family:'Segoe UI',system-ui,sans-serif;color:#fff;padding:10px;transition:background .4s ease}
-.app{max-width:720px;margin:0 auto}
-button{font-family:inherit;transition:all .2s cubic-bezier(.4,0,.2,1)}
-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#snow{position:fixed;inset:0;pointer-events:none;z-index:998;overflow:hidden;display:none}
-body.theme-newyear #snow{display:block}
-.snowflake{position:absolute;top:-30px;color:#fff;opacity:.85;animation:snowFall linear infinite;text-shadow:0 0 8px rgba(255,255,255,.8);user-select:none}
-@keyframes snowFall{to{transform:translateY(110vh) rotate(720deg)}}
-.coin{display:inline-block;width:1.05em;height:1.05em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff8dc 0%,#ffd700 28%,#d4a017 62%,#8b6914 100%);box-shadow:inset 0 -0.15em 0.28em rgba(0,0,0,.4),inset 0 0.1em 0.18em rgba(255,255,255,.55),0 0.06em 0.14em rgba(0,0,0,.5);position:relative;vertical-align:middle;font-size:1em;line-height:1}
-.coin::before{content:'';position:absolute;inset:14%;border-radius:50%;border:0.05em dashed rgba(139,105,20,.75)}
-.coin::after{content:'₽';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.6em;font-weight:bold;color:#8b6914;text-shadow:0 0.04em 0 rgba(255,255,255,.4);font-family:serif}
-.money{display:inline-flex;align-items:center;gap:3px;font-weight:bold}
-.header{background:linear-gradient(160deg,var(--panel),var(--panel2));border:2px solid var(--accent);border-radius:20px;padding:14px;margin-bottom:10px;box-shadow:0 0 40px rgba(255,215,0,.2)}
-h1{text-align:center;font-size:20px;margin-bottom:10px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:titleShimmer 4s linear infinite}
-@keyframes titleShimmer{0%{background-position:0% 0%}100%{background-position:200% 0%}}
-.stats-bar{display:flex;gap:8px;margin-bottom:8px}
-.stat-box{flex:1;padding:8px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,215,0,.2);text-align:center}
-.stat-label{font-size:10px;color:var(--muted);letter-spacing:1px}
-.stat-value{font-size:17px;font-weight:bold;color:var(--accent);display:inline-flex;align-items:center;gap:4px}
-.icon-row{display:flex;gap:5px;flex-wrap:wrap}
-.icon-row button{flex:1;min-width:40px;padding:8px 4px;border:1px solid rgba(255,215,0,.3);border-radius:10px;background:rgba(255,255,255,.05);color:#ccc;cursor:pointer;font-size:13px;font-weight:bold;position:relative;overflow:hidden}
-.icon-row button:hover{background:rgba(255,215,0,.15);color:var(--accent);transform:translateY(-2px);box-shadow:0 6px 16px rgba(255,215,0,.25)}
-.icon-row button:active{transform:translateY(0) scale(.95)}
-.icon-row button.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1a2e;border-color:var(--accent)}
-.nav{display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap}
-.nav-btn{flex:1;min-width:60px;padding:10px 2px;border:2px solid rgba(255,215,0,.3);border-radius:12px;background:var(--panel);color:var(--muted);cursor:pointer;font-size:10px;font-weight:bold}
-.nav-btn:hover:not(.active){background:rgba(255,215,0,.08);color:var(--accent);border-color:rgba(255,215,0,.55);transform:translateY(-1px)}
-.nav-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1a2e;border-color:var(--accent);box-shadow:0 4px 16px rgba(255,215,0,.4)}
-.game{background:linear-gradient(160deg,var(--panel),var(--panel2));border:2px solid var(--accent);border-radius:20px;padding:16px;box-shadow:0 0 30px rgba(255,215,0,.15);animation:gameFadeIn .3s ease-out}
-@keyframes gameFadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.game.hidden{display:none}
-.msg{min-height:26px;text-align:center;font-weight:bold;font-size:15px;margin:6px 0}
-.msg.win{color:var(--accent);text-shadow:0 0 12px rgba(255,215,0,.6);animation:msgPop .3s cubic-bezier(.34,1.56,.64,1)}
-.msg.lose{color:var(--muted)}.msg.error{color:var(--red)}.msg.info{color:#88c0ff}
-@keyframes msgPop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
-.bet-row{display:flex;gap:4px;justify-content:center;align-items:center;margin:6px 0;font-size:12px;color:var(--muted);flex-wrap:wrap}
-.chip-btn{padding:7px 10px;border-radius:8px;border:1px solid rgba(255,215,0,.3);background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02));color:#ccc;cursor:pointer;font-weight:bold;font-size:12px}
-.chip-btn:hover:not(:disabled){background:linear-gradient(135deg,rgba(255,215,0,.3),rgba(255,215,0,.12));color:#fff;transform:translateY(-2px);box-shadow:0 4px 14px rgba(255,215,0,.35)}
-.chip-btn:active:not(:disabled){transform:translateY(0) scale(.96)}
-.chip-btn.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1a2e;border-color:var(--accent);box-shadow:0 2px 10px rgba(255,215,0,.4)}
-.chip-btn:disabled{opacity:.35;cursor:not-allowed}
-.action-btn{width:100%;padding:13px;border:none;border-radius:12px;background:linear-gradient(90deg,var(--accent) 0%,var(--accent2) 50%,var(--accent) 100%);background-size:200% 100%;color:#1a1a2e;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 4px 20px rgba(255,215,0,.4);letter-spacing:1px;position:relative;overflow:hidden;transition:transform .15s cubic-bezier(.4,0,.2,1),box-shadow .3s ease,background-position .6s ease}
-.action-btn::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transition:left .7s ease;pointer-events:none}
-.action-btn:hover:not(:disabled){box-shadow:0 8px 32px rgba(255,215,0,.7);transform:translateY(-2px);background-position:100% 0%}
-.action-btn:hover:not(:disabled)::before{left:150%}
-.action-btn:active:not(:disabled){transform:translateY(0) scale(.97);box-shadow:0 2px 10px rgba(255,215,0,.5)}
-.action-btn:disabled{opacity:.4;cursor:not-allowed}
-.action-btn.danger{background:linear-gradient(90deg,#c0392b 0%,#e74c3c 50%,#c0392b 100%);color:#fff;box-shadow:0 4px 20px rgba(231,76,60,.4)}
-.mini-btns{display:flex;gap:6px;margin-top:8px}
-.mini-btns button{flex:1;padding:9px;border:1px solid rgba(255,215,0,.3);border-radius:10px;background:rgba(255,255,255,.05);color:#ccc;cursor:pointer;font-size:12px;font-weight:bold}
-.mini-btns button:hover{background:rgba(255,215,0,.15);color:var(--accent);transform:translateY(-1px)}
-.mini-btns button.active{background:linear-gradient(135deg,#7b2ff7,#f107a3);color:#fff;border-color:#7b2ff7;box-shadow:0 4px 14px rgba(123,47,247,.4)}
-.free-badge{display:none;background:linear-gradient(135deg,#7b2ff7,#f107a3);padding:8px;border-radius:10px;margin-bottom:8px;font-weight:bold;font-size:12px;text-align:center;animation:pulse 1.2s ease-in-out infinite}
-.free-badge.show{display:block}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.8;transform:scale(1.02)}}
-.reels5{display:flex;gap:4px;justify-content:center;margin:10px 0;padding:8px;background:rgba(0,0,0,.35);border-radius:14px;border:2px solid rgba(255,215,0,.15)}
-.reel5{width:var(--reel-w);height:calc(var(--sym-h)*3);background:#fff;border-radius:8px;overflow:hidden;position:relative;box-shadow:inset 0 0 14px rgba(0,0,0,.25)}
-.strip5{position:absolute;top:0;left:0;right:0;will-change:transform}
-.sym5{height:var(--sym-h);display:flex;align-items:center;justify-content:center;font-size:calc(var(--sym-h)*.62);transition:filter .2s;position:relative}
-.sym5.bomb{filter:drop-shadow(0 0 4px rgba(255,80,80,.6));animation:bombPulse 1.8s ease-in-out infinite}
-@keyframes bombPulse{0%,100%{filter:drop-shadow(0 0 3px rgba(255,80,80,.5))}50%{filter:drop-shadow(0 0 10px rgba(255,80,80,.95))}}
-.sym5.multiplier{filter:drop-shadow(0 0 6px rgba(255,215,0,.9));animation:multPulse 1s ease-in-out infinite}
-@keyframes multPulse{0%,100%{filter:drop-shadow(0 0 5px rgba(255,215,0,.7));transform:scale(1)}50%{filter:drop-shadow(0 0 14px rgba(255,215,0,1));transform:scale(1.08)}}
-.sym5.collector{filter:drop-shadow(0 0 6px rgba(123,255,176,.9));animation:collPulse 1s ease-in-out infinite}
-@keyframes collPulse{0%,100%{filter:drop-shadow(0 0 5px rgba(123,255,176,.7))}50%{filter:drop-shadow(0 0 14px rgba(123,255,176,1))}}
-.sym5.win-line{background:linear-gradient(135deg,#fff8dc,#ffd700);animation:symWin .6s ease-in-out}
-.sym5.win-line::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(255,255,255,.8),transparent 70%);animation:flash .5s}
-.sym5.sticky{box-shadow:inset 0 0 0 2px #00ffff;animation:stickyGlow 1.2s infinite}
-.sym5.sticky-expanded{box-shadow:inset 0 0 0 2px #ff00ff,inset 0 0 15px #ff00ff;animation:expandedGlow 1.2s infinite}
-.sym5.poof{animation:poof 0.4s ease-in forwards}
-.sym5.cascade-new{animation:cascadeFall 0.45s cubic-bezier(.34,1.56,.64,1)}
-@keyframes poof{0%{transform:scale(1);opacity:1}50%{transform:scale(1.2) rotate(20deg);opacity:.7}100%{transform:scale(0) rotate(180deg);opacity:0}}
-@keyframes cascadeFall{from{transform:translateY(-60px) scale(0.9);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
-@keyframes stickyGlow{0%,100%{box-shadow:inset 0 0 0 2px #00ffff,inset 0 0 8px #00ffff}50%{box-shadow:inset 0 0 0 2px #00ffff,inset 0 0 20px #00ffff}}
-@keyframes expandedGlow{0%,100%{box-shadow:inset 0 0 0 2px #ff00ff,inset 0 0 10px #ff00ff}50%{box-shadow:inset 0 0 0 2px #ff00ff,inset 0 0 25px #ff00ff}}
-@keyframes symWin{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
-@keyframes flash{0%{opacity:1}100%{opacity:0}}
-.paylines-info{margin-top:10px;padding:8px;background:rgba(255,255,255,.03);border-radius:10px;font-size:10px;color:#999;line-height:1.6;text-align:left}
-.paylines-info b{color:var(--accent)}
-.slots-stats{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:10px;font-size:11px;color:var(--muted)}
-.slots-stats b{color:var(--accent)}
-.craps-display{text-align:center;padding:20px;background:linear-gradient(160deg,rgba(0,80,0,.3),rgba(0,40,0,.3));border-radius:12px;margin-bottom:10px;border:1px solid rgba(0,255,0,.15)}
-.craps-dice{display:flex;gap:12px;justify-content:center;margin-bottom:10px}
-.die{width:60px;height:60px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:50px;color:#c41e3a;box-shadow:0 4px 12px rgba(0,0,0,.3);line-height:1}
-.die.rolling{animation:diceRoll 0.15s linear infinite}
-@keyframes diceRoll{0%{transform:rotate(-15deg) translateY(-4px)}50%{transform:rotate(15deg) translateY(4px)}100%{transform:rotate(-15deg) translateY(-4px)}}
-.craps-sum{font-size:18px;color:#ffd700;font-weight:bold}
-.craps-bets{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:10px 0}
-.craps-bet{padding:10px;border:1px solid rgba(255,215,0,.3);border-radius:8px;background:rgba(255,255,255,.05);color:#ccc;cursor:pointer;font-weight:bold;font-size:12px;position:relative;text-align:center}
-.craps-bet:hover{background:rgba(255,215,0,.15);color:var(--accent);transform:translateY(-1px)}
-.craps-bet.has-bet{background:rgba(255,215,0,.25);color:var(--accent);border-color:var(--accent)}
-.craps-bet.has-bet::after{content:attr(data-betchip);position:absolute;top:-4px;right:-4px;background:var(--accent);color:#000;border-radius:50%;width:20px;height:20px;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:bold}
-.wheel-modal-content{background:rgba(10,5,25,.95);border:3px solid var(--accent);border-radius:20px;padding:20px;text-align:center;box-shadow:0 0 80px rgba(255,215,0,.6);max-width:360px}
-.wheel-modal-content h2{color:var(--accent);font-size:20px;margin-bottom:14px;text-shadow:0 0 20px rgba(255,215,0,.8);letter-spacing:2px}
-.wheel-wrap{position:relative;width:280px;height:280px;margin:0 auto}
-.wheel-pointer{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:32px;color:#ffd700;z-index:10;filter:drop-shadow(0 0 8px rgba(255,215,0,1));animation:ptrBounce 0.5s infinite}
-@keyframes ptrBounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-4px)}}
-.wheel-svg{width:100%;height:100%;filter:drop-shadow(0 0 20px rgba(255,215,0,.5))}
-#wheelRotate{transform-origin:center;transform-box:fill-box;transition:transform 4s cubic-bezier(0.17,0.67,0.12,0.99)}
-#wheelResult{text-align:center;font-size:17px;font-weight:bold;color:var(--accent);min-height:30px;margin-top:14px}
-#spinWheelBtn{margin-top:12px}
-.wheel-seg-label{font-family:'Segoe UI',sans-serif;font-weight:900;fill:#0b0014;font-size:16px}
-.gamble-content{background:linear-gradient(160deg,#2a0845,#0b0014);border:2px solid var(--accent);border-radius:18px;padding:20px;text-align:center;max-width:380px;box-shadow:0 0 60px rgba(255,215,0,.4)}
-.gamble-content h2{color:var(--accent);font-size:19px;margin-bottom:10px}
-.gamble-amount{font-size:20px;margin:10px 0;font-weight:bold}
-.gamble-hint{color:#aaa;font-size:12px;margin-bottom:14px;line-height:1.5}
-.gamble-pick-btns{display:flex;gap:10px;margin-bottom:12px}
-.gamble-pick-btns button{flex:1;padding:14px;border:none;border-radius:12px;font-size:14px;font-weight:bold;cursor:pointer;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.3)}
-.gamble-pick-btns button:disabled{opacity:.4;cursor:not-allowed}
-.gamble-red{background:linear-gradient(135deg,#c41e3a,#ff4444)}
-.gamble-black{background:linear-gradient(135deg,#1a1a1a,#444)}
-.gamble-result{min-height:50px;margin:10px 0;font-size:16px;font-weight:bold}
-.gamble-card{font-size:56px;margin:8px 0;animation:cardReveal .45s cubic-bezier(.34,1.56,.64,1)}
-@keyframes cardReveal{from{transform:rotateY(90deg) scale(.8);opacity:0}to{transform:rotateY(0) scale(1);opacity:1}}
-.roulette-info{text-align:center;padding:10px;background:rgba(255,255,255,.04);border-radius:10px;margin-bottom:8px;font-size:14px;min-height:44px}
-.num-0{width:100%;padding:9px;margin-bottom:4px;background:#0a7a3a;color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:8px;font-weight:bold;cursor:pointer;font-size:13px}
-.num-0:hover{filter:brightness(1.2);transform:translateY(-1px)}
-.numbers-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
-.num{padding:7px 2px;border:1px solid rgba(255,255,255,.15);border-radius:6px;color:#fff;font-weight:bold;font-size:11px;cursor:pointer;position:relative}
-.num:hover{filter:brightness(1.3);transform:scale(1.05);z-index:2}
-.num.red{background:#c41e3a}.num.black{background:#1a1a1a}
-.num.has-bet::after,.outside-bet.has-bet::after{content:attr(data-betchip);position:absolute;top:-4px;right:-4px;background:var(--accent);color:#000;border-radius:50%;width:17px;height:17px;font-size:10px;display:flex;align-items:center;justify-content:center;font-weight:bold}
-.outside-bets{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;margin:8px 0}
-.outside-bet{padding:7px 4px;border:1px solid rgba(255,255,255,.2);border-radius:6px;background:rgba(255,255,255,.06);color:#ccc;cursor:pointer;font-size:10px;font-weight:bold;position:relative}
-.outside-bet:hover{background:rgba(255,215,0,.15);color:var(--accent);transform:translateY(-1px)}
-.outside-bet.has-bet{background:rgba(255,215,0,.3);color:var(--accent)}
-.total-bet{text-align:center;margin:6px 0;font-size:13px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:6px}
-.total-bet b{color:var(--accent);font-size:15px}
-.bj-table{padding:12px;background:rgba(0,80,0,.3);border-radius:12px;margin-bottom:8px;border:1px solid rgba(0,255,0,.1)}
-.bj-side{margin:6px 0}
-.bj-label{font-size:11px;color:var(--muted);margin-bottom:4px;letter-spacing:1px}
-.bj-cards{display:flex;gap:6px;min-height:58px;flex-wrap:wrap}
-.card{width:46px;height:64px;background:var(--card-bg);color:var(--card-text);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:bold;box-shadow:0 2px 8px rgba(0,0,0,.3);animation:cardDeal .32s cubic-bezier(.34,1.56,.64,1);flex-shrink:0;user-select:none}
-.card.red{color:var(--card-red)}
-.card.hidden{background:linear-gradient(135deg,#333,#1a1a1a);color:transparent}
-.card.empty{background:rgba(255,255,255,.06);border:1px dashed rgba(255,255,255,.2);box-shadow:none;animation:none}
-.card.clickable{cursor:pointer;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s}
-.card.clickable:hover{transform:translateY(-8px);box-shadow:0 6px 20px rgba(255,215,0,.4)}
-@keyframes cardDeal{from{transform:translateY(-16px) scale(.7) rotate(-4deg);opacity:0}to{transform:translateY(0) scale(1) rotate(0);opacity:1}}
-.bj-actions{display:flex;gap:6px;margin-top:8px}
-.bj-actions button{flex:1;padding:11px;border:1px solid rgba(255,215,0,.3);border-radius:10px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-weight:bold;font-size:13px}
-.bj-actions button:hover:not(:disabled){background:rgba(255,215,0,.2);transform:translateY(-2px);box-shadow:0 4px 14px rgba(255,215,0,.3)}
-.bj-actions button:disabled{opacity:.4;cursor:not-allowed}
-.bj-actions.hidden{display:none}
-.poker-table{background:radial-gradient(ellipse at center,#0d4d2b,#062a17 70%);border-radius:16px;padding:12px;margin-bottom:8px;border:3px solid #5a3a1a;box-shadow:inset 0 0 40px rgba(0,0,0,.6)}
-.poker-pot{text-align:center;padding:6px;margin-bottom:8px;background:rgba(0,0,0,.4);border-radius:8px;font-size:13px;color:#ffd700;display:flex;align-items:center;justify-content:center;gap:4px}
-.poker-pot b{font-size:15px;display:inline-block;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
-.poker-seat{display:flex;align-items:center;gap:8px;padding:6px;margin:5px 0;background:rgba(0,0,0,.25);border-radius:10px}
-.poker-seat-human{background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.25)}
-.seat-name{font-size:11px;font-weight:bold;color:#fff;min-width:58px;display:flex;flex-direction:column;gap:2px}
-.seat-bet{font-size:10px;color:var(--accent);font-weight:normal}
-.poker-cards{display:flex;gap:4px;flex:1;flex-wrap:wrap;min-height:60px}
-.poker-cards .card{width:40px;height:56px;font-size:15px}
-.poker-community{text-align:center;padding:6px 0;margin:4px 0}
-.community-label{font-size:10px;color:#8fbf8f;letter-spacing:2px;margin-bottom:4px}
-.poker-community .poker-cards{justify-content:center}
-.poker-actions{margin-top:8px}
-.poker-actions .hidden{display:none}
-.pk-btns{display:flex;gap:6px;margin-top:8px}
-.pk-btn{flex:1;padding:11px 6px;border-radius:10px;border:1px solid rgba(255,215,0,.4);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-weight:bold;font-size:12px}
-.pk-btn:hover:not(:disabled){background:rgba(255,215,0,.22);transform:translateY(-2px);box-shadow:0 4px 14px rgba(255,215,0,.3)}
-.pk-btn:disabled{opacity:.35;cursor:not-allowed}
-.pk-btn.fold{background:rgba(255,80,80,.2);border-color:#ff6b6b}
-.pk-btn.raise{background:rgba(255,215,0,.2);border-color:var(--accent);color:var(--accent)}
-.poker-log{margin-top:8px;max-height:80px;overflow-y:auto;font-size:11px;color:#999;background:rgba(0,0,0,.3);border-radius:8px;padding:8px;line-height:1.5}
-.poker-log .log-win{color:var(--accent);font-weight:bold}
-.poker-log .log-human{color:#88c0ff}
-.durak-info{display:flex;justify-content:space-between;padding:10px;background:rgba(255,215,0,.08);border-radius:10px;margin-bottom:8px;font-size:12px;border:1px solid rgba(255,215,0,.2)}
-.durak-info b{color:var(--accent);font-size:15px}
-.durak-table{background:radial-gradient(ellipse at center,#0d4d2b,#062a17 70%);border-radius:16px;padding:12px;margin-bottom:8px;border:3px solid #5a3a1a;box-shadow:inset 0 0 40px rgba(0,0,0,.6)}
-.durak-side{margin:8px 0}
-.durak-table-area{min-height:90px;padding:10px;background:rgba(0,0,0,.35);border-radius:10px;margin:8px 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
-.durak-table-pair{display:flex;gap:4px;align-items:center;background:rgba(0,0,0,.2);padding:4px;border-radius:8px;animation:pairIn .35s cubic-bezier(.34,1.56,.64,1)}
-@keyframes pairIn{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
-.durak-empty{color:#666;font-size:12px;text-align:center;width:100%}
-.durak-hand{display:flex;gap:4px;flex-wrap:wrap;min-height:64px;padding:4px;background:rgba(0,0,0,.2);border-radius:8px;justify-content:center}
-.durak-hand .card{width:44px;height:60px;font-size:16px}
-.durak-hand .card.trump{box-shadow:0 0 12px #ffd700,0 2px 8px rgba(0,0,0,.3)}
-.durak-actions{display:flex;gap:6px;margin-top:8px}
-.durak-actions.hidden{display:none}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:1000;padding:20px;animation:modalFadeIn .22s ease-out}
-@keyframes modalFadeIn{from{opacity:0}to{opacity:1}}
-.modal.hidden{display:none}
-.modal-content{background:var(--panel);border:2px solid var(--accent);border-radius:16px;padding:18px;max-width:500px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 0 60px rgba(255,215,0,.3);animation:modalSlideIn .3s cubic-bezier(.34,1.56,.64,1)}
-@keyframes modalSlideIn{from{opacity:0;transform:translateY(-30px) scale(.9)}to{opacity:1;transform:translateY(0) scale(1)}}
-.modal-content h2{text-align:center;margin-bottom:10px;color:var(--accent);font-size:19px}
-.close-btn{width:100%;margin-top:12px;padding:11px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1a2e;font-weight:bold;cursor:pointer;font-size:14px;box-shadow:0 4px 14px rgba(255,215,0,.35)}
-.close-btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(255,215,0,.55)}
-.ach-item{display:flex;gap:10px;padding:9px;margin-bottom:5px;background:rgba(255,255,255,.04);border-radius:10px;align-items:center;border:1px solid transparent}
-.ach-item.unlocked{border-color:var(--accent);background:rgba(255,215,0,.08)}
-.ach-item.locked{opacity:.5}
-.ach-icon{font-size:22px}.ach-info{flex:1}.ach-name{font-weight:bold;font-size:13px}.ach-desc{font-size:11px;color:var(--muted)}
-.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:12px;font-size:11px;color:var(--muted)}
-.stats-grid b{color:var(--accent)}
-.settings-info{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
-.settings-row{display:flex;justify-content:space-between;padding:10px 14px;background:rgba(255,255,255,.04);border-radius:10px;font-size:13px;border:1px solid rgba(255,215,0,.15)}
-.settings-row b{color:var(--accent)}
-.version-badge{display:inline-block;padding:3px 10px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1a2e;border-radius:8px;font-size:12px;font-weight:bold;letter-spacing:1px}
-.settings-section-title{text-align:center;color:var(--accent);margin:12px 0 8px;font-size:13px;letter-spacing:1px}
-.anim-speed-row{display:flex;gap:6px;margin-bottom:14px}
-.anim-speed-row button{flex:1}
-.chests{display:flex;gap:12px;justify-content:center;margin:18px 0}
-.chest{font-size:56px;background:none;border:2px solid var(--accent);border-radius:12px;padding:14px;cursor:pointer;animation:bounce 1s infinite}
-.chest:hover{transform:scale(1.1);animation:none;box-shadow:0 0 20px rgba(255,215,0,.6)}
-.chest.opened{animation:none;opacity:.5;cursor:default}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-#chestResult{text-align:center;font-size:17px;font-weight:bold;color:var(--accent);min-height:28px}
-#toasts{position:fixed;top:16px;right:16px;z-index:2000;display:flex;flex-direction:column;gap:8px}
-.toast{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#1a1a2e;padding:10px 15px;border-radius:12px;font-weight:bold;font-size:12px;box-shadow:0 4px 20px rgba(255,215,0,.5);animation:slideIn .35s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;gap:6px;max-width:280px}
-@keyframes slideIn{from{transform:translateX(120%);opacity:0}to{transform:translateX(0);opacity:1}}
-.toast.out{animation:slideOut .3s ease-in forwards}
-@keyframes slideOut{to{transform:translateX(120%);opacity:0}}
-#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:999}
-.confetti-piece{position:absolute;top:-20px;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:0}}
-@media(max-width:520px){:root{--sym-h:52px;--reel-w:46px}.card{width:40px;height:56px;font-size:15px}.poker-cards .card{width:34px;height:48px;font-size:13px}.durak-hand .card{width:38px;height:52px;font-size:14px}h1{font-size:17px}.nav-btn{font-size:9px;padding:8px 2px}.wheel-wrap{width:240px;height:240px}.die{width:48px;height:48px;font-size:38px}.icon-row button{min-width:36px;padding:7px 2px;font-size:12px}}
+  *{box-sizing:border-box}
+  :root{
+    --reel-w: clamp(48px, 15vw, 112px);
+    --cell-h: var(--reel-w);
+    --reel-h: calc(var(--cell-h) * 3);
+    --gap: clamp(4px, 1vw, 10px);
+    --gold:#ffd35c;
+    --purple:#c77dff;
+  }
+  html,body{height:100%}
+  body{
+    margin:0; min-height:100vh;
+    background:
+      radial-gradient(1000px 520px at 50% -8%, #2b1d52 0%, rgba(43,29,82,0) 65%),
+      radial-gradient(820px 520px at 2% 105%, #0d2b3f 0%, rgba(13,43,63,0) 60%),
+      radial-gradient(820px 520px at 98% 105%, #3f0d2b 0%, rgba(63,13,43,0) 60%),
+      #05050b;
+    font-family: 'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color:#e8e4ff;
+    display:flex; align-items:center; justify-content:center;
+    padding:14px;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+  }
+  body::before{
+    content:''; position:fixed; inset:0;
+    background:radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(0,0,0,.65) 100%);
+    pointer-events:none; z-index:0;
+  }
+  .wrap{
+    position:relative; z-index:1;
+    width:100%; max-width:700px;
+    display:flex; flex-direction:column; gap:12px;
+  }
+
+  /* ============ ВЕРХНЯЯ ПАНЕЛЬ ============ */
+  .topbar{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .logo{
+    font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-weight:900; font-size:19px; letter-spacing:3px;
+    color:var(--gold);
+    text-shadow:0 0 24px rgba(255,190,60,.75), 0 0 60px rgba(255,150,20,.35);
+    white-space:nowrap;
+  }
+  .logo b{ color:#fff; text-shadow:0 0 24px rgba(255,255,255,.6); }
+  .topbar-right{ display:flex; align-items:center; gap:8px; }
+
+  .jackpot-box{
+    display:flex; align-items:baseline; gap:8px;
+    padding:7px 14px; border-radius:13px;
+    background:linear-gradient(180deg, rgba(199,125,255,.18), rgba(199,125,255,.05));
+    border:1px solid rgba(199,125,255,.45);
+    box-shadow:0 0 22px rgba(199,125,255,.25), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .jackpot-box .label{ font-size:9px; letter-spacing:2px; text-transform:uppercase; color:#c9a3e3; }
+  .jackpot-box .value{
+    font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-weight:800; font-size:17px; color:#ff9dff;
+    text-shadow:0 0 18px rgba(255,120,255,.75);
+  }
+
+  .settings-btn{
+    width:42px; height:42px; border-radius:12px;
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.05); color:var(--gold);
+    font-size:20px; line-height:1; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:all .15s; flex-shrink:0; font-family:inherit;
+  }
+  .settings-btn:hover{ background:rgba(255,200,80,.12); border-color:rgba(255,200,80,.4); box-shadow:0 0 16px rgba(255,200,80,.3); transform:rotate(45deg); }
+  .settings-btn:active{ transform:scale(.92); }
+
+  /* ============ СТРОКА БАЛАНСА ============ */
+  .balance-row{ display:flex; gap:8px; align-items:stretch; }
+  .balance-box{
+    flex:1; display:flex; align-items:center; gap:14px;
+    padding:12px 18px; border-radius:16px;
+    background:linear-gradient(180deg, rgba(255,200,80,.18), rgba(255,200,80,.05));
+    border:2px solid rgba(255,200,80,.5);
+    box-shadow:0 0 34px rgba(255,190,60,.3), inset 0 1px 0 rgba(255,255,255,.12), inset 0 -2px 8px rgba(0,0,0,.3);
+  }
+  .balance-box .label{ font-size:10px; letter-spacing:2.5px; text-transform:uppercase; color:#d4c58a; font-weight:600; }
+  .balance-box .value{
+    font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-weight:900; font-size:30px; color:var(--gold);
+    text-shadow:0 0 24px rgba(255,200,80,.85), 0 0 50px rgba(255,150,20,.45);
+    letter-spacing:1px; margin-left:auto; font-variant-numeric: tabular-nums;
+  }
+  .add-btn{
+    padding:0 18px; border-radius:16px;
+    border:2px solid rgba(122, 229, 130, .55);
+    background:linear-gradient(180deg, #34c285, #1a7a4a);
+    color:#fff; font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-weight:900; font-size:13px; letter-spacing:1.5px;
+    cursor:pointer; white-space:nowrap;
+    box-shadow:0 0 22px rgba(52,194,133,.5), inset 0 1px 0 rgba(255,255,255,.25);
+    transition:transform .08s, box-shadow .15s, filter .15s;
+  }
+  .add-btn:hover{ filter:brightness(1.15); box-shadow:0 0 32px rgba(52,194,133,.75), inset 0 1px 0 rgba(255,255,255,.25); }
+  .add-btn:active{ transform:translateY(2px); }
+
+  /* ============ АВТОМАТ ============ */
+  .machine{
+    position:relative; padding:16px 12px 14px; border-radius:22px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,0) 28%),
+      linear-gradient(180deg, #1b1730 0%, #100d1c 100%);
+    border:2px solid rgba(255,200,80,.28);
+    box-shadow:
+      0 0 0 1px rgba(0,0,0,.7),
+      0 22px 50px rgba(0,0,0,.8),
+      0 0 90px rgba(255,180,50,.12),
+      inset 0 1px 0 rgba(255,255,255,.13);
+  }
+  .bulbs{ display:flex; justify-content:center; gap:7px; margin-bottom:10px; }
+  .bulbs span{
+    width:6px; height:6px; border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 10px var(--gold), 0 0 22px rgba(255,190,60,.65);
+    animation:bulb 1.25s ease-in-out infinite;
+    animation-delay:calc(var(--i) * 0.09s);
+  }
+  @keyframes bulb{ 0%,100%{opacity:.22; transform:scale(.82)} 50%{opacity:1; transform:scale(1.18)} }
+
+  .reels{
+    display:flex; justify-content:center; gap:var(--gap); padding:6px;
+    border-radius:14px; background:#07060e;
+    box-shadow:inset 0 0 40px rgba(0,0,0,.95), 0 0 0 1px rgba(255,200,80,.08);
+  }
+  .reel{
+    position:relative; width:var(--reel-w); height:var(--reel-h);
+    overflow:hidden; border-radius:10px;
+    background:linear-gradient(180deg, #0b0a14 0%, #171330 50%, #0b0a14 100%);
+    box-shadow:inset 0 0 24px rgba(0,0,0,.95), 0 0 0 1px rgba(255,200,80,.14);
+    contain: layout paint;
+  }
+  .reel::after{
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background:linear-gradient(180deg, rgba(0,0,0,.92) 0%, rgba(0,0,0,0) 24%, rgba(0,0,0,0) 76%, rgba(0,0,0,.92) 100%);
+    z-index:4;
+  }
+  .strip{ position:absolute; top:0; left:0; right:0; will-change:transform; -webkit-backface-visibility:hidden; backface-visibility:hidden; }
+  .cell{
+    height:var(--cell-h); display:flex; align-items:center; justify-content:center;
+    padding:6%; line-height:1; user-select:none; transition:filter .1s;
+  }
+  .cell svg{
+    width:100%; height:100%; display:block;
+    filter:drop-shadow(0 3px 5px rgba(0,0,0,.75)); overflow:visible;
+  }
+  .cell.win{
+    animation:cellWin .5s ease-in-out infinite alternate;
+    position:relative; z-index:3;
+  }
+  @keyframes cellWin{
+    from{ transform:scale(1);    filter:drop-shadow(0 0 8px rgba(255,215,80,.6)) brightness(1.15); }
+    to{   transform:scale(1.22); filter:drop-shadow(0 0 26px rgba(255,215,80,1)) brightness(1.6); }
+  }
+
+  /* ============ ЛИНИЯ ВЫИГРЫША ============ */
+  .win-line-svg{
+    position:absolute; inset:0; width:100%; height:100%;
+    pointer-events:none; z-index:5; opacity:0;
+    transition:opacity .25s ease; overflow:visible;
+  }
+  .win-line-svg.show{ opacity:1; }
+
+  .fs-badge{
+    position:absolute; top:8px; right:10px; padding:5px 10px; border-radius:10px;
+    background:linear-gradient(180deg, #ffd35c, #e09b1a); color:#2a1a00;
+    font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-weight:900; font-size:11px; letter-spacing:1.5px;
+    box-shadow:0 0 22px rgba(255,200,80,.7);
+    z-index:10; display:flex; gap:6px; align-items:center;
+  }
+  .fs-badge b{ font-size:15px; }
+  .fs-badge[hidden]{ display:none; }
+
+  /* ============ БАННЕР ============ */
+  .win-banner{
+    min-height:46px; display:flex; align-items:center; justify-content:center;
+    font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-weight:900; font-size:20px; letter-spacing:2px;
+    color:var(--gold);
+    text-shadow:0 0 24px rgba(255,190,60,.85), 0 0 60px rgba(255,140,0,.5);
+    opacity:0; transform:scale(.82);
+    transition:opacity .22s ease, transform .22s cubic-bezier(.2,1.6,.4,1);
+    text-align:center; white-space:nowrap; cursor:pointer; user-select:none;
+  }
+  .win-banner.show{ opacity:1; transform:scale(1); }
+  .win-banner.dim{ font-size:14px; letter-spacing:1px; color:#8b83b8; text-shadow:none; font-family:'Rubik', sans-serif; font-weight:500; }
+  .win-banner.big{ font-size:27px; color:#fff; text-shadow:0 0 30px var(--gold), 0 0 70px #ff9f1c; }
+  .win-banner.mega{
+    font-size:31px; color:#fff;
+    text-shadow:0 0 34px #ff4dff, 0 0 80px #c77dff;
+    animation:megaPulse .4s ease-in-out infinite alternate;
+  }
+  .win-banner.jackpot{
+    font-size:34px; color:#fff;
+    text-shadow:0 0 30px #ff4dff, 0 0 70px #c77dff, 0 0 120px #ff9f1c;
+    animation:megaPulse .28s ease-in-out infinite alternate, rainbowHue 1.5s linear infinite;
+  }
+  @keyframes megaPulse{ from{filter:brightness(1)} to{filter:brightness(1.6) drop-shadow(0 0 26px #ff4dff)} }
+  @keyframes rainbowHue{ from{filter:hue-rotate(0deg)} to{filter:hue-rotate(360deg)} }
+
+  /* ============ WIN OVERLAY (MEDIUM+) ============ */
+  .win-overlay{
+    position:fixed; inset:0; z-index:1001;
+    pointer-events:none;
+    display:flex; align-items:center; justify-content:center;
+    opacity:0;
+    transition:opacity .3s ease;
+  }
+  .win-overlay.show{ opacity:1; }
+
+  .win-overlay-flash{
+    position:absolute; inset:0; opacity:0;
+  }
+  .win-overlay.show .win-overlay-flash{
+    animation:winFlash 1s ease-out;
+  }
+  .win-overlay-flash.medium{
+    background:radial-gradient(circle at center, rgba(255,200,80,.35), transparent 60%);
+  }
+  .win-overlay-flash.big{
+    background:radial-gradient(circle at center, rgba(255,200,80,.55), transparent 55%);
+  }
+  .win-overlay-flash.mega{
+    background:radial-gradient(circle at center, rgba(255,100,255,.55), rgba(255,200,80,.35) 40%, transparent 65%);
+  }
+  .win-overlay-flash.jackpot{
+    background:radial-gradient(circle at center, rgba(255,100,255,.65), rgba(255,200,80,.45) 35%, transparent 65%);
+    animation:winFlash 1s ease-out, rainbowHue 2s linear infinite;
+  }
+  @keyframes winFlash{
+    0%   { opacity:0; transform:scale(.3); }
+    30%  { opacity:1; transform:scale(1.05); }
+    100% { opacity:0; transform:scale(1.5); }
+  }
+
+  .win-overlay-text{
+    position:relative; text-align:center; z-index:1;
+    font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-weight:900;
+    transform:scale(.75);
+    transition:transform .45s cubic-bezier(.2, 1.6, .4, 1);
+  }
+  .win-overlay.show .win-overlay-text{ transform:scale(1); }
+
+  .win-overlay-label{
+    font-size:clamp(32px, 9vw, 72px);
+    letter-spacing:5px;
+    color:#fff;
+    text-shadow:
+      0 0 20px var(--gold),
+      0 0 40px var(--gold),
+      0 0 80px #ff9f1c;
+  }
+  .win-overlay-label.medium{
+    text-shadow:0 0 20px var(--gold), 0 0 40px #ff9f1c;
+  }
+  .win-overlay-label.big{
+    color:var(--gold);
+    text-shadow:0 0 20px #ff9f1c, 0 0 40px #ff9f1c, 0 0 80px #ff6b00;
+    animation:winLabelPulse .6s ease-in-out infinite alternate;
+  }
+  .win-overlay-label.mega{
+    color:#fff;
+    text-shadow:
+      0 0 20px #ff4dff,
+      0 0 40px #ff4dff,
+      0 0 80px #c77dff,
+      0 0 120px #c77dff;
+    animation:winLabelPulse .4s ease-in-out infinite alternate;
+  }
+  .win-overlay-label.jackpot{
+    color:#fff;
+    text-shadow:
+      0 0 20px #ff4dff,
+      0 0 40px #ff4dff,
+      0 0 80px #c77dff,
+      0 0 120px #ff9f1c,
+      0 0 160px #ff9f1c;
+    animation:winLabelPulse .3s ease-in-out infinite alternate, rainbowHue 2s linear infinite;
+  }
+  @keyframes winLabelPulse{
+    from{ transform:scale(1); }
+    to{   transform:scale(1.08); }
+  }
+
+  .win-overlay-amount{
+    font-size:clamp(20px, 5vw, 40px);
+    color:var(--gold);
+    text-shadow:0 0 20px rgba(255,190,60,.9), 0 0 40px rgba(255,150,20,.6);
+    margin-top:12px;
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* ============ УПРАВЛЕНИЕ ============ */
+  .controls{ display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap; }
+  .bet-control{
+    display:flex; align-items:center; gap:6px; padding:5px 7px; border-radius:14px;
+    background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.1);
+  }
+  .bet-control button{
+    width:30px; height:30px; border-radius:9px;
+    border:1px solid rgba(255,200,80,.35);
+    background:linear-gradient(180deg, #241d3a, #15102a);
+    color:var(--gold); font-size:17px; font-weight:700; line-height:1;
+    cursor:pointer; transition:background .15s, box-shadow .15s, transform .08s;
+    font-family:inherit;
+  }
+  .bet-control button:hover:not(:disabled){ background:linear-gradient(180deg, #33264f, #1d1638); box-shadow:0 0 14px rgba(255,190,60,.35); }
+  .bet-control button:active:not(:disabled){ transform:translateY(2px); }
+  .bet-control button:disabled{ opacity:.4; cursor:not-allowed; }
+  .bet-value{ display:flex; flex-direction:column; align-items:center; min-width:52px; }
+  .bet-value .lbl{ font-size:8px; letter-spacing:2px; text-transform:uppercase; color:#8b83b8; }
+  #bet{ font-family:'Orbitron', 'Arial Black', sans-serif; font-size:16px; font-weight:800; color:var(--gold); text-shadow:0 0 14px rgba(255,190,60,.5); }
+  .max-btn{ width:auto !important; padding:0 8px; font-size:9px !important; letter-spacing:1px; font-weight:800 !important; color:var(--purple) !important; border-color:rgba(199,125,255,.4) !important; background:linear-gradient(180deg, #2a1f45, #17102a) !important; }
+
+  .spin-btn{
+    padding:14px 38px; border-radius:999px; border:none;
+    font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-weight:900; font-size:16px; letter-spacing:3px;
+    color:#2a1a00;
+    background:linear-gradient(180deg, #ffe89a 0%, #ffc93c 45%, #e09b1a 56%, #ffd76b 100%);
+    box-shadow:
+      inset 0 0 0 2px rgba(255,255,255,.35),
+      inset 0 -4px 10px rgba(160,90,0,.35),
+      0 7px 0 #9a6a00,
+      0 12px 30px rgba(255,180,40,.42),
+      0 0 60px rgba(255,190,60,.35);
+    cursor:pointer;
+    transition:transform .08s ease, box-shadow .2s ease, filter .2s;
+  }
+  .spin-btn:hover:not(:disabled){ filter:brightness(1.07); }
+  .spin-btn:active:not(:disabled){ transform:translateY(5px); box-shadow:inset 0 0 0 2px rgba(255,255,255,.35), 0 2px 0 #9a6a00, 0 5px 16px rgba(255,180,40,.35); }
+  .spin-btn:disabled{ filter:grayscale(.55) brightness(.75); cursor:not-allowed; transform:translateY(3px); box-shadow:inset 0 0 0 2px rgba(255,255,255,.2), 0 4px 0 #6b4a00, 0 6px 14px rgba(0,0,0,.5); }
+
+  .extra-controls{ display:flex; gap:6px; justify-content:center; flex-wrap:wrap; }
+  .chip-btn{
+    padding:6px 12px; border-radius:999px;
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.04);
+    color:#c9c2ef; font-size:11px; font-weight:600; letter-spacing:.5px;
+    cursor:pointer; transition:all .15s; font-family:inherit; white-space:nowrap;
+  }
+  .chip-btn:hover{ background:rgba(255,200,80,.1); border-color:rgba(255,200,80,.35); color:var(--gold); }
+  .chip-btn.active{ background:rgba(255,200,80,.18); border-color:var(--gold); color:var(--gold); box-shadow:0 0 14px rgba(255,200,80,.3); }
+
+  /* ============ МОДАЛКА НАСТРОЕК ============ */
+  .modal{
+    position:fixed; inset:0; z-index:1005;
+    background:rgba(0,0,0,.75);
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+    display:flex; align-items:center; justify-content:center;
+    padding:14px; animation:fadeIn .2s ease;
+  }
+  .modal[hidden]{ display:none; }
+  @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+  .modal-panel{
+    width:100%; max-width:560px; max-height:90vh;
+    display:flex; flex-direction:column;
+    background:linear-gradient(180deg, #1b1730, #0d0a18);
+    border:2px solid rgba(255,200,80,.3); border-radius:20px;
+    box-shadow:0 20px 60px rgba(0,0,0,.8), 0 0 80px rgba(255,180,50,.12);
+    animation:slideUp .28s cubic-bezier(.2,1.4,.4,1);
+    overflow:hidden;
+  }
+  @keyframes slideUp{ from{transform:translateY(30px); opacity:0} to{transform:translateY(0); opacity:1} }
+  .modal-header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 18px; border-bottom:1px solid rgba(255,255,255,.08);
+    background:linear-gradient(180deg, #1b1730, #1b1730ee); flex-shrink:0;
+  }
+  .modal-header h2{
+    margin:0; font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-size:14px; letter-spacing:3px; color:var(--gold);
+    text-transform:uppercase; text-shadow:0 0 16px rgba(255,190,60,.5);
+  }
+  .modal-close{
+    width:34px; height:34px; border-radius:10px;
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.05); color:#c9c2ef;
+    font-size:16px; line-height:1; cursor:pointer;
+    transition:all .15s; font-family:inherit;
+  }
+  .modal-close:hover{ background:rgba(255,80,80,.2); border-color:rgba(255,80,80,.5); color:#fff; }
+  .modal-close:active{ transform:scale(.9); }
+  .modal-body{
+    padding:16px 18px 20px; display:flex; flex-direction:column; gap:18px;
+    overflow-y:auto; -webkit-overflow-scrolling:touch;
+  }
+  .settings-section h3{
+    margin:0 0 10px; font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-size:10px; letter-spacing:2.5px; color:#9d95c9;
+    text-transform:uppercase; font-weight:600;
+  }
+  .toggle-row{ display:flex; gap:8px; flex-wrap:wrap; }
+  .toggle-btn{
+    flex:1; min-width:130px; padding:11px 14px; border-radius:12px;
+    border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.04); color:#c9c2ef;
+    font-size:12px; font-weight:600; cursor:pointer; transition:all .15s;
+    font-family:inherit; text-align:center;
+  }
+  .toggle-btn:hover{ background:rgba(255,200,80,.1); border-color:rgba(255,200,80,.35); color:var(--gold); }
+  .toggle-btn.active{ background:rgba(255,200,80,.18); border-color:var(--gold); color:var(--gold); box-shadow:0 0 14px rgba(255,200,80,.3); }
+  .reset-btn{
+    width:100%; padding:11px; border-radius:12px;
+    border:1px solid rgba(255,80,80,.4);
+    background:rgba(255,80,80,.1); color:#ff9e9e;
+    font-size:12px; font-weight:600; cursor:pointer;
+    transition:all .15s; font-family:inherit;
+  }
+  .reset-btn:hover{ background:rgba(255,80,80,.2); border-color:#ff6b6b; color:#fff; }
+  .reset-btn:active{ transform:scale(.98); }
+
+  /* ============ СТАТИСТИКА ============ */
+  .stats{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(78px, 1fr));
+    gap:6px; padding:10px 12px; border-radius:14px;
+    background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08);
+  }
+  .stat{ display:flex; flex-direction:column; align-items:center; gap:2px; }
+  .stat .lbl{ font-size:8px; letter-spacing:1.5px; text-transform:uppercase; color:#7d76a8; }
+  .stat .val{ font-family:'Orbitron', 'Arial Black', sans-serif; font-size:13px; font-weight:700; color:#c9c2ef; }
+  .stat .val.gold{ color:var(--gold); text-shadow:0 0 12px rgba(255,190,60,.4); }
+
+  /* ============ ТАБЛИЦА ВЫПЛАТ ============ */
+  .paytable{
+    padding:12px 14px; border-radius:16px;
+    background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08);
+  }
+  .paytable h3{
+    margin:0 0 8px; font-family:'Orbitron', 'Arial Black', sans-serif;
+    font-size:10px; letter-spacing:2.5px; color:#9d95c9;
+    text-transform:uppercase; font-weight:600;
+  }
+  .pt-table{ width:100%; border-collapse:collapse; font-size:12px; }
+  .pt-table th{
+    font-size:9px; letter-spacing:1.5px; text-transform:uppercase;
+    color:#7d76a8; padding:3px 6px; text-align:center; font-weight:600;
+  }
+  .pt-table td{ padding:4px 6px; text-align:center; }
+  .pt-table td.sym svg{ width:28px; height:28px; display:inline-block; vertical-align:middle; }
+  .pt-table td.pay{ font-family:'Orbitron', 'Arial Black', sans-serif; font-weight:700; color:var(--gold); font-size:12px; }
+  .pt-table td.pay.muted{ color:#7d76a8; }
+  .pt-table tr.wild-row td.pay{ color:#ff9dff; }
+  .paytable .hint{ margin:8px 0 0; font-size:10.5px; color:#8b83b8; text-align:center; line-height:1.5; }
+  .paytable .hint b{ color:#c9c2ef; }
+
+  /* ============ КОНФЕТТИ ============ */
+  #fx{ position:fixed; inset:0; pointer-events:none; z-index:999; }
+
+  /* ============ АДАПТИВ ============ */
+  @media (max-width:480px){
+    body{ padding:8px; }
+    .wrap{ gap:9px; }
+    .logo{ font-size:15px; letter-spacing:2px; }
+    .jackpot-box{ padding:5px 9px; gap:5px; }
+    .jackpot-box .label{ font-size:8px; }
+    .jackpot-box .value{ font-size:14px; }
+    .settings-btn{ width:36px; height:36px; font-size:17px; border-radius:10px; }
+    .balance-box{ padding:9px 12px; gap:8px; border-radius:13px; }
+    .balance-box .label{ font-size:8px; letter-spacing:2px; }
+    .balance-box .value{ font-size:24px; }
+    .add-btn{ padding:0 12px; font-size:11px; border-radius:13px; }
+    .machine{ padding:12px 8px 10px; border-radius:18px; }
+    .bulbs{ gap:5px; margin-bottom:8px; }
+    .bulbs span{ width:5px; height:5px; }
+    .reels{ padding:4px; gap:3px; }
+    .win-banner{ font-size:17px; min-height:40px; }
+    .win-banner.big{ font-size:22px; }
+    .win-banner.mega{ font-size:25px; }
+    .win-banner.jackpot{ font-size:27px; }
+    .spin-btn{ padding:12px 30px; font-size:14px; letter-spacing:2px; }
+    .bet-control button{ width:28px; height:28px; font-size:15px; }
+    .stats{ padding:8px 6px; gap:4px; }
+    .stat .val{ font-size:11px; }
+    .stat .lbl{ font-size:7px; }
+    .pt-table{ font-size:11px; }
+    .pt-table td.sym svg{ width:24px; height:24px; }
+    .pt-table td.pay{ font-size:11px; }
+    .fs-badge{ font-size:9px; padding:4px 8px; }
+    .fs-badge b{ font-size:13px; }
+    .modal-panel{ max-height:94vh; }
+    .modal-body{ padding:14px 14px 18px; gap:16px; }
+  }
 </style>
 </head>
-<body class="theme-gold">
-<div id="snow"></div>
-<div id="confetti"></div>
-<div id="toasts"></div>
+<body>
 
-<div class="app">
-  <div class="header">
-    <h1>🎰 CASINO DELUXE</h1>
-    <div class="stats-bar">
-      <div class="stat-box"><div class="stat-label">БАЛАНС</div><div class="stat-value" id="balance"></div></div>
-      <div class="stat-box"><div class="stat-label">🎰 ДЖЕКПОТ</div><div class="stat-value" id="jackpot"></div></div>
-    </div>
-    <div class="icon-row">
-      <button id="addBtn">+1000</button>
-      <button id="themeBtn">🎨</button>
-      <button id="achBtn">🏆</button>
-      <button id="soundBtn">🔊</button>
-      <button id="musicBtn">🎵</button>
-      <button id="settingsBtn">⚙️</button>
-      <button id="installBtn" style="display:none">📲</button>
-    </div>
-  </div>
+<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+  <defs>
+    <radialGradient id="g-cherry" cx="35%" cy="30%">
+      <stop offset="0" stop-color="#ff8a8a"/>
+      <stop offset="0.5" stop-color="#e63946"/>
+      <stop offset="1" stop-color="#8b1e2d"/>
+    </radialGradient>
+    <radialGradient id="g-lemon" cx="40%" cy="35%">
+      <stop offset="0" stop-color="#fff59d"/>
+      <stop offset="0.5" stop-color="#fdd835"/>
+      <stop offset="1" stop-color="#f9a825"/>
+    </radialGradient>
+    <linearGradient id="g-watermelon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff5a6e"/>
+      <stop offset="0.7" stop-color="#e63946"/>
+      <stop offset="1" stop-color="#c1121f"/>
+    </linearGradient>
+    <radialGradient id="g-grape" cx="35%" cy="30%">
+      <stop offset="0" stop-color="#d8b4fe"/>
+      <stop offset="0.5" stop-color="#9333ea"/>
+      <stop offset="1" stop-color="#4c1d95"/>
+    </radialGradient>
+    <linearGradient id="g-star" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff59d"/>
+      <stop offset="0.5" stop-color="#ffc107"/>
+      <stop offset="1" stop-color="#e65100"/>
+    </linearGradient>
+    <linearGradient id="g-bell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe082"/>
+      <stop offset="0.5" stop-color="#ffb300"/>
+      <stop offset="1" stop-color="#b26a00"/>
+    </linearGradient>
+    <linearGradient id="g-diamond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e0f7fa"/>
+      <stop offset="0.4" stop-color="#4dd0e1"/>
+      <stop offset="1" stop-color="#006064"/>
+    </linearGradient>
+    <linearGradient id="g-diamond-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#80deea"/>
+    </linearGradient>
+    <linearGradient id="g-seven" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff59d"/>
+      <stop offset="0.4" stop-color="#ffd35c"/>
+      <stop offset="0.55" stop-color="#e09b1a"/>
+      <stop offset="1" stop-color="#ffd76b"/>
+    </linearGradient>
+    <linearGradient id="g-wild" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9dff"/>
+      <stop offset="0.5" stop-color="#c77dff"/>
+      <stop offset="1" stop-color="#6a1b9a"/>
+    </linearGradient>
+    <linearGradient id="g-scatter" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5ac8fa"/>
+      <stop offset="0.5" stop-color="#4dd0e1"/>
+      <stop offset="1" stop-color="#0d47a1"/>
+    </linearGradient>
+  </defs>
+</svg>
 
-  <nav class="nav">
-    <button class="nav-btn active" data-game="slots">🎰 Слоты</button>
-    <button class="nav-btn" data-game="roulette">🎡 Рулетка</button>
-    <button class="nav-btn" data-game="blackjack">🃏 Блэкджек</button>
-    <button class="nav-btn" data-game="poker">♠️ Покер</button>
-    <button class="nav-btn" data-game="durak">🃏 Дурак</button>
-    <button class="nav-btn" data-game="craps">🎲 Крэпс</button>
-  </nav>
-
-  <section class="game" id="game-slots">
-    <div class="free-badge" id="freeBadge"></div>
-    <div class="reels5">
-      <div class="reel5"><div class="strip5" id="strip0"></div></div>
-      <div class="reel5"><div class="strip5" id="strip1"></div></div>
-      <div class="reel5"><div class="strip5" id="strip2"></div></div>
-      <div class="reel5"><div class="strip5" id="strip3"></div></div>
-      <div class="reel5"><div class="strip5" id="strip4"></div></div>
-    </div>
-    <div class="msg" id="slotsMsg"></div>
-    <div class="bet-row" id="slotsBetRow">Ставка:
-      <button class="chip-btn" data-bet="10">10</button>
-      <button class="chip-btn" data-bet="25">25</button>
-      <button class="chip-btn" data-bet="50">50</button>
-      <button class="chip-btn" data-bet="100">100</button>
-      <button class="chip-btn" data-bet="250">250</button>
-      <button class="chip-btn" data-bet="500">500</button>
-      <button class="chip-btn" data-bet="1000">1000</button>
-    </div>
-    <button class="action-btn" id="spinBtn">КРУТИТЬ</button>
-    <div class="mini-btns"><button id="autoBtn">АВТО ▶</button></div>
-    <div class="slots-stats" id="slotsStats"></div>
-    <div class="paylines-info">
-      <b>10 линий</b> · <b>💎 WILD</b> (липкий + расширяется!) · <b>🎁 SCATTER</b> → <b>КОЛЕСО</b> · <b>💣 БОМБА</b> рвёт линию<br>
-      <b>⚡ МНОЖИТЕЛЬ</b> — ×2/×4/×8/×16 · <b>💰 СБОРЩИК</b> — +50% за каждый · <b>⚡ КАСКАД</b> до 5 раз!<br>
-      7️⃣×5 = ДЖЕКПОТ · ⭐×5 = 250× · 🍒×5 = 120× · 🔔×5 = 80× · 🍋×5 = 50×
-    </div>
-  </section>
-
-  <section class="game hidden" id="game-roulette">
-    <div class="roulette-info" id="rouletteInfo">Сделайте ставку</div>
-    <div class="roulette-board">
-      <button class="num num-0" data-bet="n0">0</button>
-      <div class="numbers-grid" id="numbersGrid"></div>
-    </div>
-    <div class="outside-bets" id="outsideBets"></div>
-    <div class="bet-row">Чип:
-      <button class="chip-btn active" data-chip="10">10</button>
-      <button class="chip-btn" data-chip="50">50</button>
-      <button class="chip-btn" data-chip="100">100</button>
-    </div>
-    <div class="total-bet">Ставка: <b id="rouletteTotal">0</b><span class="coin"></span></div>
-    <button class="action-btn" id="spinRouletteBtn">КРУТИТЬ 🎡</button>
-    <div class="mini-btns"><button id="clearBetsBtn">ОЧИСТИТЬ СТАВКИ</button></div>
-  </section>
-
-  <section class="game hidden" id="game-blackjack">
-    <div class="bj-table">
-      <div class="bj-side"><div class="bj-label">ДИЛЕР <span id="dealerScore"></span></div><div class="bj-cards" id="dealerCards"></div></div>
-      <div class="bj-side"><div class="bj-label">ВЫ <span id="playerScore"></span></div><div class="bj-cards" id="playerCards"></div></div>
-    </div>
-    <div class="msg" id="bjMsg"></div>
-    <div class="bet-row">Ставка:
-      <button class="chip-btn" data-bjbet="50">50</button>
-      <button class="chip-btn" data-bjbet="100">100</button>
-      <button class="chip-btn" data-bjbet="200">200</button>
-    </div>
-    <button class="action-btn" id="dealBtn">РАЗДАТЬ 🃏</button>
-    <div class="bj-actions hidden" id="bjActions">
-      <button id="hitBtn">ЕЩЁ</button>
-      <button id="standBtn">ХВАТИТ</button>
-      <button id="doubleBtn">УДВОИТЬ</button>
-    </div>
-  </section>
-
-  <section class="game hidden" id="game-poker">
-    <div class="poker-table">
-      <div class="poker-pot">ПОТ: <b id="pokerPot">0</b><span class="coin"></span></div>
-      <div id="aiSeats"></div>
-      <div class="poker-community">
-        <div class="community-label">КОММУНАЛЬНЫЕ КАРТЫ</div>
-        <div class="poker-cards" id="communityCards"></div>
+<div class="wrap">
+  <header class="topbar">
+    <div class="logo">LUCKY<b>7</b></div>
+    <div class="topbar-right">
+      <div class="jackpot-box">
+        <span class="label">Джекпот</span>
+        <span class="value" id="jackpot">1000</span>
       </div>
-      <div class="poker-seat poker-seat-human">
-        <div class="seat-name">ВЫ<span class="seat-bet" id="bet0"></span></div>
-        <div class="poker-cards" id="cards0"></div>
+      <button class="settings-btn" id="settingsBtn" title="Настройки" aria-label="Настройки">⚙</button>
+    </div>
+  </header>
+
+  <div class="balance-row">
+    <div class="balance-box">
+      <span class="label">Баланс</span>
+      <span class="value" id="balance">1000</span>
+    </div>
+    <button id="addBtn" class="add-btn" title="Добавить 1000">+1000</button>
+  </div>
+
+  <div class="machine">
+    <div class="bulbs" id="bulbs"></div>
+    <div class="fs-badge" id="fsBadge" hidden>
+      <span>FREE SPINS</span><b id="fsCount">0</b>
+    </div>
+    <div class="reels" id="reels"></div>
+    <svg class="win-line-svg" id="winLineSvg" aria-hidden="true"></svg>
+  </div>
+
+  <div class="win-banner" id="winBanner"></div>
+
+  <div class="controls">
+    <div class="bet-control">
+      <button id="betMinus" title="Уменьшить ставку">−</button>
+      <div class="bet-value">
+        <span class="lbl">Ставка</span>
+        <span id="bet">10</span>
+      </div>
+      <button id="betPlus" title="Увеличить ставку">+</button>
+      <button id="maxBtn" class="max-btn" title="Максимальная ставка">MAX</button>
+    </div>
+    <button id="spinBtn" class="spin-btn">SPIN</button>
+  </div>
+
+  <div class="extra-controls">
+    <button id="auto10Btn" class="chip-btn">AUTO ×10</button>
+    <button id="auto25Btn" class="chip-btn">AUTO ×25</button>
+  </div>
+</div>
+
+<!-- WIN OVERLAY -->
+<div class="win-overlay" id="winOverlay" aria-live="polite">
+  <div class="win-overlay-flash" id="winOverlayFlash"></div>
+  <div class="win-overlay-text">
+    <div class="win-overlay-label" id="winOverlayLabel"></div>
+    <div class="win-overlay-amount" id="winOverlayAmount"></div>
+  </div>
+</div>
+
+<!-- МОДАЛКА НАСТРОЕК -->
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal-panel">
+    <div class="modal-header">
+      <h2>⚙ Настройки</h2>
+      <button class="modal-close" id="settingsClose" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="settings-section">
+        <h3>Статистика</h3>
+        <div class="stats">
+          <div class="stat"><span class="lbl">Спинов</span><span class="val" id="stSpins">0</span></div>
+          <div class="stat"><span class="lbl">Поставлено</span><span class="val" id="stBet">0</span></div>
+          <div class="stat"><span class="lbl">Выиграно</span><span class="val gold" id="stWin">0</span></div>
+          <div class="stat"><span class="lbl">RTP</span><span class="val" id="stRtp">—</span></div>
+          <div class="stat"><span class="lbl">Макс. куш</span><span class="val" id="stMax">0</span></div>
+        </div>
+      </div>
+      <div class="settings-section">
+        <h3>Звук и скорость</h3>
+        <div class="toggle-row">
+          <button class="toggle-btn active" id="soundToggle">🔊 Звук вкл</button>
+          <button class="toggle-btn" id="turboToggle">⚡ Турбо</button>
+        </div>
+      </div>
+      <div class="settings-section">
+        <h3>Таблица выплат · 10 линий</h3>
+        <div class="paytable">
+          <table class="pt-table" id="ptTable"></table>
+          <p class="hint">Любые <b>3+</b> одинаковых с начала линии — выплата × ставка на линию<br>🌟 Wild заменяет любой символ · 💫 3+ Scatter → бесплатные вращения ×1.5</p>
+        </div>
+      </div>
+      <div class="settings-section">
+        <h3>Сброс</h3>
+        <button class="reset-btn" id="resetStats">Сбросить статистику</button>
       </div>
     </div>
-    <div class="msg" id="pokerMsg"></div>
-    <div class="bet-row">Ботов:
-      <button class="chip-btn" data-poker-bots="1">1</button>
-      <button class="chip-btn active" data-poker-bots="2">2</button>
-      <button class="chip-btn" data-poker-bots="3">3</button>
-      <button class="chip-btn" data-poker-bots="4">4</button>
-    </div>
-    <div class="poker-actions">
-      <button class="action-btn" id="dealPokerBtn">НОВАЯ РАЗДАЧА 🂠</button>
-      <div class="pk-btns hidden" id="pokerActionBtns">
-        <button class="pk-btn fold" id="foldBtn">FOLD</button>
-        <button class="pk-btn" id="callBtn">CHECK</button>
-        <button class="pk-btn raise" id="raiseBtn">RAISE 20</button>
-      </div>
-    </div>
-    <div class="poker-log" id="pokerLog"></div>
-  </section>
-
-  <section class="game hidden" id="game-durak">
-    <div class="durak-info">
-      <span>Козырь: <b id="durakTrump"></b></span>
-      <span>Колода: <b id="durakDeckCount">0</b></span>
-      <span>Счёт: <b id="durakScore">0:0</b></span>
-    </div>
-    <div class="durak-table">
-      <div class="durak-side"><div class="bj-label">БОТ (<span id="durakBotCount">0</span> карт)</div><div class="durak-hand" id="durakBotHand"></div></div>
-      <div class="durak-table-area" id="durakTable"></div>
-      <div class="durak-side"><div class="bj-label">ВЫ (<span id="durakPlayerCount">0</span> карт)</div><div class="durak-hand" id="durakPlayerHand"></div></div>
-    </div>
-    <div class="msg" id="durakMsg"></div>
-    <button class="action-btn" id="durakStartBtn">НАЧАТЬ 🃏</button>
-    <div class="durak-actions hidden" id="durakActions">
-      <button class="pk-btn fold" id="durakTakeBtn">ВЗЯТЬ</button>
-      <button class="pk-btn raise" id="durakPassBtn">БИТО</button>
-    </div>
-  </section>
-
-  <section class="game hidden" id="game-craps">
-    <div class="craps-display">
-      <div class="craps-dice"><div class="die" id="die1">⚀</div><div class="die" id="die2">⚀</div></div>
-      <div class="craps-sum" id="crapsSum">Сумма: —</div>
-    </div>
-    <div class="msg" id="crapsMsg"></div>
-    <div class="craps-bets" id="crapsBets"></div>
-    <div class="bet-row">Чип:
-      <button class="chip-btn active" data-craps-chip="10">10</button>
-      <button class="chip-btn" data-craps-chip="50">50</button>
-      <button class="chip-btn" data-craps-chip="100">100</button>
-    </div>
-    <div class="total-bet">Ставка: <b id="crapsTotal">0</b><span class="coin"></span></div>
-    <button class="action-btn" id="rollCrapsBtn">🎲 БРОСИТЬ КОСТИ</button>
-    <div class="mini-btns"><button id="clearCrapsBtn">ОЧИСТИТЬ СТАВКИ</button></div>
-  </section>
-</div>
-
-<div class="modal hidden" id="wheelModal">
-  <div class="wheel-modal-content">
-    <h2>🎡 БОНУСНОЕ КОЛЕСО</h2>
-    <div class="wheel-wrap">
-      <div class="wheel-pointer">▼</div>
-      <svg viewBox="-100 -100 200 200" class="wheel-svg">
-        <g id="wheelRotate"></g>
-        <circle cx="0" cy="0" r="16" fill="#ffd700" stroke="#8b6914" stroke-width="2"/>
-        <circle cx="0" cy="0" r="8" fill="#1a1a2e"/>
-      </svg>
-    </div>
-    <div id="wheelResult"></div>
-    <button class="action-btn" id="spinWheelBtn">КРУТИТЬ КОЛЕСО 🎡</button>
   </div>
 </div>
 
-<div class="modal hidden" id="gambleModal">
-  <div class="gamble-content">
-    <h2>🎲 РИСКНУТЬ?</h2>
-    <div class="gamble-amount">Выигрыш: <b id="gambleWin" style="color:#ffd700"></b></div>
-    <div class="gamble-hint">Угадай цвет карты — удвой выигрыш!<br>Не угадаешь — потеряешь всё</div>
-    <div class="gamble-pick-btns">
-      <button class="gamble-red" id="gambleRed">🔴 КРАСНАЯ</button>
-      <button class="gamble-black" id="gambleBlack">⚫ ЧЁРНАЯ</button>
-    </div>
-    <div class="gamble-result" id="gambleResult"></div>
-    <button class="close-btn" id="gambleCollect">ЗАБРАТЬ 💰</button>
-  </div>
-</div>
-
-<div class="modal hidden" id="statsModal">
-  <div class="modal-content">
-    <h2>📊 Статистика</h2>
-    <div class="stats-grid" id="statsContent"></div>
-    <h2 style="margin-top:14px">🏆 Достижения</h2>
-    <div id="achContent"></div>
-    <button class="close-btn" data-close="statsModal">ЗАКРЫТЬ</button>
-  </div>
-</div>
-
-<div class="modal hidden" id="settingsModal">
-  <div class="modal-content">
-    <h2>⚙️ НАСТРОЙКИ</h2>
-    <div class="settings-info">
-      <div class="settings-row"><span>Версия игры</span><b class="version-badge" id="settingsVersion">v8.2</b></div>
-      <div class="settings-row"><span>Баланс</span><b id="settingsBalance">1000</b></div>
-      <div class="settings-row"><span>Достижений</span><b id="settingsAch">0 / 21</b></div>
-      <div class="settings-row"><span>Тема</span><b id="settingsTheme">Золото</b></div>
-      <div class="settings-row"><span>Дневная серия</span><b id="settingsStreak">0</b></div>
-      <div class="settings-row"><span>Офлайн режим</span><b id="settingsOffline">—</b></div>
-    </div>
-    <div class="settings-section-title">СКОРОСТЬ АНИМАЦИЙ</div>
-    <div class="anim-speed-row">
-      <button class="chip-btn" data-anim-speed="slow">🐢 Медленно</button>
-      <button class="chip-btn active" data-anim-speed="normal">🚶 Обычно</button>
-      <button class="chip-btn" data-anim-speed="fast">🐇 Быстро</button>
-    </div>
-    <button class="close-btn" id="downloadSwBtn" style="margin-top:0">💾 Скачать sw.js (для PWA)</button>
-    <button class="action-btn danger" id="resetBtn" style="margin-top:10px">🗑️ СБРОСИТЬ ПРОГРЕСС</button>
-    <button class="close-btn" data-close="settingsModal">ЗАКРЫТЬ</button>
-  </div>
-</div>
-
-<div class="modal hidden" id="minigameModal">
-  <div class="modal-content">
-    <h2>🎁 БОНУСНЫЙ СУНДУК!</h2>
-    <div class="chests">
-      <button class="chest" data-chest="0">🎁</button>
-      <button class="chest" data-chest="1">🎁</button>
-      <button class="chest" data-chest="2">🎁</button>
-    </div>
-    <div id="chestResult"></div>
-    <button class="close-btn" id="closeMinigameBtn">ПРОПУСТИТЬ</button>
-  </div>
-</div>
+<canvas id="fx"></canvas>
 
 <script>
-const VERSION='8.2',STORAGE_KEY='casino-deluxe-v8';
-const $=id=>document.getElementById(id);
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const rnd=n=>Math.floor(Math.random()*n);
-const COIN='<span class="coin"></span>';
-const SUITS=['♠','♥','♦','♣'],VALS=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
-const VMAP={'2':2,'3':3,'4':4,'5':5,'6':6,'7':7,'8':8,'9':9,'10':10,'J':11,'Q':12,'K':13,'A':14};
-const REDS=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
-const BASE_JACKPOT=10000,WILD='💎',SCATTER='🎁',BLOCKER='💣',MULTIPLIER='⚡',COLLECTOR='💰';
-const DICE=['⚀','⚁','⚂','⚃','⚄','⚅'];
+(function(){
+  'use strict';
 
-const ICON_SVG=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><radialGradient id="bg" cx="50%" cy="40%" r="80%"><stop offset="0%" stop-color="#5a1a9a"/><stop offset="60%" stop-color="#2a0845"/><stop offset="100%" stop-color="#0b0014"/></radialGradient><linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#fff8dc"/><stop offset="40%" stop-color="#ffd700"/><stop offset="100%" stop-color="#b8860b"/></linearGradient><linearGradient id="red" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ff5555"/><stop offset="100%" stop-color="#8b0000"/></linearGradient></defs><rect width="512" height="512" fill="url(#bg)"/><rect x="20" y="20" width="472" height="472" rx="100" fill="none" stroke="url(#gold)" stroke-width="10"/><rect x="86" y="196" width="102" height="180" rx="14" fill="#fff" stroke="#8b6914" stroke-width="4"/><rect x="205" y="196" width="102" height="180" rx="14" fill="#fff" stroke="#8b6914" stroke-width="4"/><rect x="324" y="196" width="102" height="180" rx="14" fill="#fff" stroke="#8b6914" stroke-width="4"/><text x="137" y="342" font-family="Arial Black" font-weight="900" font-size="120" text-anchor="middle" fill="url(#red)">7</text><text x="256" y="342" font-family="Arial Black" font-weight="900" font-size="120" text-anchor="middle" fill="url(#red)">7</text><text x="375" y="342" font-family="Arial Black" font-weight="900" font-size="120" text-anchor="middle" fill="url(#red)">7</text></svg>`;
-const iconDataUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ICON_SVG);
-{const favLink=document.createElement('link');favLink.rel='icon';favLink.type='image/svg+xml';favLink.href=iconDataUrl;document.head.appendChild(favLink);}
-{const appleLink=document.createElement('link');appleLink.rel='apple-touch-icon';appleLink.href=iconDataUrl;document.head.appendChild(appleLink);}
-{const manifest={name:'Casino Deluxe',short_name:'Casino',start_url:'.',scope:'.',display:'standalone',background_color:'#0b0014',theme_color:'#ffd700',lang:'ru',icons:[{src:iconDataUrl,sizes:'any',type:'image/svg+xml',purpose:'any maskable'}]};const l=document.createElement('link');l.rel='manifest';l.href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(manifest));document.head.appendChild(l);}
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const b=$('installBtn');if(b){b.style.display='block';b.style.animation='pulse 1.5s infinite';}});
-window.addEventListener('appinstalled',()=>{toast('Установлено!','🎉');deferredPrompt=null;const b=$('installBtn');if(b)b.style.display='none';});
+  /* ============================================================
+     СИМВОЛЫ (SVG-иконки)
+     ============================================================ */
+  const SYMBOLS = [
+    { id:'cherry', w:25, pay:50, svgInner:
+      '<path d="M50 20 Q32 32 24 56" stroke="#2e7d32" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      '<path d="M50 20 Q68 32 76 56" stroke="#2e7d32" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      '<path d="M50 20 Q54 8 64 6" stroke="#2e7d32" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="26" cy="66" r="17" fill="url(#g-cherry)"/>' +
+      '<circle cx="74" cy="66" r="17" fill="url(#g-cherry)"/>' +
+      '<ellipse cx="20" cy="60" rx="5" ry="4" fill="#ffb3b3" opacity="0.7"/>' +
+      '<ellipse cx="68" cy="60" rx="5" ry="4" fill="#ffb3b3" opacity="0.7"/>' },
+    { id:'lemon', w:20, pay:70, svgInner:
+      '<ellipse cx="50" cy="54" rx="34" ry="22" fill="url(#g-lemon)" transform="rotate(-20 50 54)"/>' +
+      '<ellipse cx="38" cy="44" rx="9" ry="5" fill="#fff9c4" opacity="0.75" transform="rotate(-20 38 44)"/>' +
+      '<path d="M78 40 q6 -6 8 -12" stroke="#2e7d32" stroke-width="3" fill="none" stroke-linecap="round"/>' },
+    { id:'watermelon', w:15, pay:80, svgInner:
+      '<path d="M12 68 A38 38 0 0 1 88 68 Z" fill="url(#g-watermelon)"/>' +
+      '<path d="M12 68 A38 38 0 0 1 88 68" fill="none" stroke="#2e7d32" stroke-width="6"/>' +
+      '<path d="M15 68 A35 35 0 0 1 85 68" fill="none" stroke="#a7e8b0" stroke-width="3"/>' +
+      '<circle cx="36" cy="54" r="3" fill="#2b1810"/>' +
+      '<circle cx="50" cy="47" r="3" fill="#2b1810"/>' +
+      '<circle cx="64" cy="54" r="3" fill="#2b1810"/>' +
+      '<circle cx="43" cy="61" r="3" fill="#2b1810"/>' +
+      '<circle cx="57" cy="61" r="3" fill="#2b1810"/>' },
+    { id:'grape', w:14, pay:100, svgInner:
+      '<path d="M50 18 q4 -8 12 -10" stroke="#2e7d32" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="50" cy="24" r="9" fill="url(#g-grape)"/>' +
+      '<circle cx="39" cy="32" r="9" fill="url(#g-grape)"/>' +
+      '<circle cx="61" cy="32" r="9" fill="url(#g-grape)"/>' +
+      '<circle cx="45" cy="43" r="9" fill="url(#g-grape)"/>' +
+      '<circle cx="55" cy="43" r="9" fill="url(#g-grape)"/>' +
+      '<circle cx="50" cy="54" r="9" fill="url(#g-grape)"/>' +
+      '<circle cx="45" cy="65" r="9" fill="url(#g-grape)"/>' +
+      '<circle cx="55" cy="65" r="9" fill="url(#g-grape)"/>' +
+      '<circle cx="50" cy="76" r="9" fill="url(#g-grape)"/>' },
+    { id:'star', w:10, pay:150, svgInner:
+      '<path d="M50 8 L60 40 L94 40 L66 60 L77 94 L50 72 L23 94 L34 60 L6 40 L40 40 Z" fill="url(#g-star)" stroke="#7a4a00" stroke-width="3" stroke-linejoin="round"/>' },
+    { id:'bell', w:8, pay:200, svgInner:
+      '<path d="M50 14 q-2 -4 2 -6" stroke="#b26a00" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+      '<path d="M22 72 Q22 30 50 26 Q78 30 78 72 Z" fill="url(#g-bell)" stroke="#7a4a00" stroke-width="3"/>' +
+      '<rect x="16" y="70" width="68" height="10" rx="5" fill="#b26a00"/>' +
+      '<circle cx="50" cy="86" r="7" fill="#ffb300" stroke="#7a4a00" stroke-width="2"/>' },
+    { id:'diamond', w:5, pay:350, svgInner:
+      '<path d="M26 30 L74 30 L92 48 L50 92 L8 48 Z" fill="url(#g-diamond)" stroke="#00363a" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M26 30 L42 48 L50 92 L8 48 Z" fill="url(#g-diamond-light)" opacity="0.5"/>' +
+      '<path d="M26 30 L42 30 L36 48 Z" fill="#fff" opacity="0.45"/>' +
+      '<path d="M8 48 L92 48" stroke="#00363a" stroke-width="2" opacity="0.45"/>' },
+    { id:'seven', w:3, pay:700, svgInner:
+      '<path d="M22 20 L80 20 L80 32 L44 86 L28 86 L62 32 L22 32 Z" fill="url(#g-seven)" stroke="#4a2f00" stroke-width="4" stroke-linejoin="round"/>' },
+  ];
+  const WILD_SYM    = { id:'wild',    w:3, svgInner:
+      '<rect x="6" y="14" width="88" height="72" rx="14" fill="url(#g-wild)" stroke="#fff" stroke-width="3" stroke-opacity="0.85"/>' +
+      '<path d="M50 22 L55 36 L70 36 L58 46 L63 62 L50 52 L37 62 L42 46 L30 36 L45 36 Z" fill="#ffe082" stroke="#4a0080" stroke-width="2" stroke-linejoin="round"/>' +
+      '<text x="50" y="78" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="14" font-weight="900" fill="#fff" stroke="#4a0080" stroke-width="2" paint-order="stroke">WILD</text>' };
+  const SCATTER_SYM = { id:'scatter', w:5, svgInner:
+      '<rect x="4" y="14" width="92" height="72" rx="14" fill="url(#g-scatter)" stroke="#fff" stroke-width="3" stroke-opacity="0.85"/>' +
+      '<text x="50" y="57" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="15" font-weight="900" fill="#fff" stroke="#0d47a1" stroke-width="2" paint-order="stroke">SCATTER</text>' +
+      '<circle cx="22" cy="26" r="2.5" fill="#fff" opacity="0.9"/>' +
+      '<circle cx="78" cy="74" r="2" fill="#fff" opacity="0.9"/>' };
 
-// ===== SERVICE WORKER — ИСПРАВЛЕНО =====
-const SW_CODE=`const CACHE_NAME='casino-deluxe-v8.2';
-const ASSETS=['./','./index.html'];
-self.addEventListener('install',e=>{
-  e.waitUntil(
-    caches.open(CACHE_NAME).then(cache=>Promise.all(ASSETS.map(url=>
-      fetch(url,{cache:'reload'}).then(r=>r&&r.ok?cache.put(url,r.clone()):null).catch(()=>{})
-    ))).then(()=>self.skipWaiting())
-  );
-});
-self.addEventListener('activate',e=>{
-  e.waitUntil(
-    caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim())
-  );
-});
-self.addEventListener('fetch',e=>{
-  const req=e.request;
-  if(req.method!=='GET')return;
-  const url=new URL(req.url);
-  const isHTML=req.mode==='navigate'||url.pathname==='/'||url.pathname.endsWith('/')||url.pathname.endsWith('.html');
-  if(isHTML){
-    e.respondWith(
-      fetch(req).then(r=>{if(r&&r.ok){const cl=r.clone();caches.open(CACHE_NAME).then(c=>c.put(req,cl)).catch(()=>{});}return r;})
-      .catch(async()=>{
-        let c=await caches.match(req);if(c)return c;
-        c=await caches.match('./');if(c)return c;
-        c=await caches.match('./index.html');if(c)return c;
-        const cache=await caches.open(CACHE_NAME);
-        const keys=await cache.keys();
-        for(const k of keys){const r=await cache.match(k);if(r)return r;}
-        return new Response('<h1>Нет соединения</h1><p>Открой игру один раз с интернетом — она закешируется.</p>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8'}});
-      })
-    );
-    return;
-  }
-  e.respondWith(caches.match(req).then(cached=>{
-    if(cached)return cached;
-    return fetch(req).then(r=>{if(r&&r.ok){const cl=r.clone();caches.open(CACHE_NAME).then(c=>c.put(req,cl)).catch(()=>{});}return r;}).catch(()=>caches.match('./'));
-  }));
-});
-`;
-
-const isFileProtocol=location.protocol==='file:';
-const isHosted=location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1';
-
-if(isHosted&&'serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js',{scope:'./'}).then(reg=>{
-    console.log('SW registered:',reg.scope);
-    reg.update().catch(()=>{});
-  }).catch(err=>{console.log('SW не зарегистрирован:',err.message);});
-  let refreshing=false;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{
-    if(refreshing)return;
-    refreshing=true;
-    location.reload();
-  });
-}
-
-function updateOfflineStatus(){
-  const el=$('settingsOffline');if(!el)return;
-  if(isFileProtocol){el.innerHTML='<span style="color:#7bffb0">✅ Файл (офлайн)</span>';}
-  else if(!navigator.onLine){el.innerHTML='<span style="color:#7bffb0">✅ Офлайн (без сети)</span>';}
-  else if(navigator.serviceWorker&&navigator.serviceWorker.controller){el.innerHTML='<span style="color:#7bffb0">✅ Кэш + онлайн</span>';}
-  else{el.innerHTML='<span style="color:#ffd700">⚠️ Онлайн (без кэша)</span>';}
-}
-window.addEventListener('online',updateOfflineStatus);
-window.addEventListener('offline',updateOfflineStatus);
-
-const SYMBOL_WEIGHTS=[[BLOCKER,18],['🍒',20],['🍋',20],['🔔',15],['⭐',10],['7️⃣',5],[WILD,5],[SCATTER,5],[MULTIPLIER,3],[COLLECTOR,3]];
-const SYM_TOTAL=SYMBOL_WEIGHTS.reduce((s,[,w])=>s+w,0);
-function rndSym(){let r=Math.random()*SYM_TOTAL;for(const[s,w]of SYMBOL_WEIGHTS){r-=w;if(r<=0)return s;}return '🍒';}
-const PAY={'7️⃣':{3:20,4:150,5:'JP'},'⭐':{3:15,4:60,5:250},'🍒':{3:8,4:30,5:120},'🔔':{3:5,4:20,5:80},'🍋':{3:4,4:15,5:50},[WILD]:{3:30,4:300,5:3000}};
-const LINES=[[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],[0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[0,1,0,1,0]];
-const WHEEL=[
-  {label:'5×',type:'mult',amount:5,weight:25,color:'#f38181'},{label:'10 FS',type:'fs',amount:10,weight:20,color:'#4ecdc4'},
-  {label:'10×',type:'mult',amount:10,weight:15,color:'#ffd700'},{label:'5 FS',type:'fs',amount:5,weight:18,color:'#aa96da'},
-  {label:'20×',type:'mult',amount:20,weight:10,color:'#95e1d3'},{label:'15 FS',type:'fs',amount:15,weight:6,color:'#ff6b6b'},
-  {label:'50×',type:'mult',amount:50,weight:4,color:'#7b2ff7'},{label:'JP',type:'jackpot',amount:0,weight:2,color:'#ff0044'},
-];
-const DURAK_SUITS=['♠','♥','♦','♣'],DURAK_RANKS=['6','7','8','9','10','J','Q','K','A'];
-const DURAK_VALS={'6':6,'7':7,'8':8,'9':9,'10':10,'J':11,'Q':12,'K':13,'A':14};
-const THEME_NAMES={gold:'Золото',neon:'Неон',classic:'Классика',newyear:'🎄 Новый год'};
-const CRAPS_BETS=[
-  {key:'7',label:'7',payout:5,cond:s=>s===7},{key:'6_8',label:'6 или 8',payout:6,cond:s=>s===6||s===8},
-  {key:'5_9',label:'5 или 9',payout:8,cond:s=>s===5||s===9},{key:'4_10',label:'4 или 10',payout:10,cond:s=>s===4||s===10},
-  {key:'3_11',label:'3 или 11',payout:15,cond:s=>s===3||s===11},{key:'2_12',label:'2 или 12',payout:30,cond:s=>s===2||s===12},
-  {key:'even',label:'Чёт',payout:2,cond:s=>s%2===0},{key:'odd',label:'Нечёт',payout:2,cond:s=>s%2===1},
-];
-const DAILY_COOLDOWN=24*60*60*1000,DAILY_BASE=500,DAILY_STREAK_BONUS=100,DAILY_MAX_STREAK=7;
-
-const S={
-  balance:1000,theme:'gold',soundOn:true,musicOn:false,animSpeed:'normal',currentGame:'slots',achievements:{},
-  lastDailyClaim:0,dailyStreak:0,
-  slots:{bet:10,jackpot:BASE_JACKPOT,freeSpins:0,spinning:false,autoSpin:false,autoSpinPaused:false,
-    xp:0,winStreak:0,inFreeSpins:false,freeSpinMult:1,stickyWilds:[],gambleWin:0,
-    stats:{spins:0,wins:0,biggestWin:0,totalWon:0,jackpots:0,freeSpinsWon:0,wheels:0,gambles:0,cascades:0}},
-  roulette:{chip:10,bets:{},spinning:false,wins:0},
-  blackjack:{deck:[],player:[],dealer:[],bet:50,phase:'idle',doubled:false,wins:0},
-  poker:{phase:'idle',deck:[],community:[],pot:0,currentBet:0,minRaise:10,dealerIndex:0,
-    activePlayer:-1,waitingForHuman:false,revealAI:false,smallBlind:5,bigBlind:10,log:[],wins:0,botCount:2,
-    players:[
-      {name:'ВЫ',hole:[],bet:0,folded:false,isHuman:true,hasActed:false,allIn:false,stack:0,handResult:null},
-      {name:'AI 1',hole:[],bet:0,folded:false,isHuman:false,hasActed:false,allIn:false,stack:10000,handResult:null},
-      {name:'AI 2',hole:[],bet:0,folded:false,isHuman:false,hasActed:false,allIn:false,stack:10000,handResult:null},
-    ]},
-  durak:{deck:[],trump:'♠',trumpCard:null,playerHand:[],botHand:[],table:[],phase:'idle',winner:null,playerWins:0,botWins:0},
-  craps:{chip:10,bets:{},spinning:false,wins:0},
-};
-
-const ACH={
-  firstWin:{icon:'🏆',name:'Первая победа',desc:'Выиграй в первый раз'},
-  jackpot:{icon:'💎',name:'Джекпот!',desc:'Сорви джекпот в слотах'},
-  bigBettor:{icon:'💰',name:'Крупный игрок',desc:'Поставь 100+'},
-  streak:{icon:'🔥',name:'Удачная серия',desc:'5 побед подряд в слотах'},
-  highRoller:{icon:'🎩',name:'Хайроллер',desc:'Накопи 10000 фишек'},
-  rouletteRuler:{icon:'🎡',name:'Король рулетки',desc:'Выиграй 10 ставок'},
-  blackjackMaster:{icon:'🃏',name:'Мастер блэкджека',desc:'Выиграй 5 раз'},
-  luckyChest:{icon:'🎁',name:'Счастливый сундук',desc:'Открой бонусный сундук'},
-  pokerFirst:{icon:'♠️',name:'Первая раздача',desc:'Выиграй в покер'},
-  pokerMaster:{icon:'👑',name:'Покер-мастер',desc:'Выиграй 10 раздач'},
-  freeSpins:{icon:'🎰',name:'Бесплатные вращения',desc:'Получи 10+ фри-спинов'},
-  scatter:{icon:'✨',name:'Скаттер!',desc:'Поймай 3+ скаттера'},
-  wheel:{icon:'🎡',name:'Колесо фортуны',desc:'Крути бонусное колесо'},
-  gambleWin:{icon:'🎲',name:'Азартный игрок',desc:'Выиграй в гэмбле'},
-  bigWheel:{icon:'💥',name:'Крупный куш',desc:'50× на колесе'},
-  stickyWild:{icon:'💎',name:'Липкий вайлд',desc:'Поймай липкий вайлд'},
-  durakWin:{icon:'🃏',name:'Первая победа в дурака',desc:'Оставь бота в дураках'},
-  durakMaster:{icon:'👑',name:'Король дурака',desc:'Выиграй 5 раз в дурака'},
-  crapsWin:{icon:'🎲',name:'Первая победа в крэпсе',desc:'Выиграй в крэпс'},
-  multiplier:{icon:'⚡',name:'Молния!',desc:'Поймай множитель ⚡'},
-  collector:{icon:'💰',name:'Сборщик',desc:'Поймай 💰'},
-};
-
-let audioCtx=null,musicInterval=null;
-function getAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
-function beep(f,d=0.1,t='sine',v=0.08){if(!S.soundOn)return;try{const c=getAudio(),o=c.createOscillator(),g=c.createGain();o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,c.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d);}catch(e){}}
-function winSound(l){const n={0:[523,659],1:[523,659,784],2:[523,659,784,1047],3:[523,659,784,1047,1319,1568,2093]}[l]||[523];n.forEach((f,i)=>setTimeout(()=>beep(f,0.18,'triangle',0.12),i*90));}
-function loseSound(){beep(200,0.12,'sawtooth',0.05);setTimeout(()=>beep(150,0.2,'sawtooth',0.05),90);}
-const MUSIC_NOTES=[523,659,784,659,880,784,659,523,587,740,880,740];
-function startMusic(){if(musicInterval||!S.musicOn)return;try{const ctx=getAudio();let idx=0;const play=()=>{if(!S.musicOn)return;try{const o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=MUSIC_NOTES[idx%MUSIC_NOTES.length];g.gain.setValueAtTime(0.03,ctx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+0.45);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.45);idx++;}catch(e){}};musicInterval=setInterval(play,500);}catch(e){}}
-function stopMusic(){if(musicInterval){clearInterval(musicInterval);musicInterval=null;}}
-function toggleMusic(){S.musicOn=!S.musicOn;if(S.musicOn){getAudio();startMusic();}else{stopMusic();}save();updateUI();}
-
-function animMult(){return S.animSpeed==='slow'?1.5:S.animSpeed==='fast'?0.6:1;}
-function ssleep(ms){return sleep(ms*animMult());}
-
-function buildSnow(){
-  const layer=$('snow');if(!layer)return;layer.innerHTML='';
-  for(let i=0;i<50;i++){
-    const s=document.createElement('div');s.className='snowflake';
-    s.textContent=['❄','❅','❆','✻','✽'][rnd(5)];
-    s.style.left=Math.random()*100+'%';
-    s.style.fontSize=(10+Math.random()*14)+'px';
-    s.style.animationDuration=(5+Math.random()*8)+'s';
-    s.style.animationDelay=(Math.random()*8)+'s';
-    layer.appendChild(s);
-  }
-}
-
-function save(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({
-  balance:S.balance,theme:S.theme,soundOn:S.soundOn,musicOn:S.musicOn,animSpeed:S.animSpeed,
-  achievements:S.achievements,lastDailyClaim:S.lastDailyClaim,dailyStreak:S.dailyStreak,
-  slotsBet:S.slots.bet,slotsJackpot:S.slots.jackpot,slotsStats:S.slots.stats,slotsXp:S.slots.xp,
-  rouletteWins:S.roulette.wins,bjBet:S.blackjack.bet,bjWins:S.blackjack.wins,
-  pokerWins:S.poker.wins,pokerBots:S.poker.botCount,durakPlayerWins:S.durak.playerWins,durakBotWins:S.durak.botWins,
-  crapsWins:S.craps.wins,crapsChip:S.craps.chip,
-}));}catch(e){}}
-function load(){try{const d=JSON.parse(localStorage.getItem(STORAGE_KEY));if(!d)return;
-  S.balance=d.balance??1000;S.theme=d.theme??'gold';S.soundOn=d.soundOn??true;S.musicOn=d.musicOn??false;
-  S.animSpeed=d.animSpeed??'normal';S.achievements=d.achievements||{};
-  S.lastDailyClaim=d.lastDailyClaim??0;S.dailyStreak=d.dailyStreak??0;
-  S.slots.bet=d.slotsBet??10;S.slots.jackpot=d.slotsJackpot??BASE_JACKPOT;
-  if(d.slotsStats)Object.assign(S.slots.stats,d.slotsStats);
-  S.slots.xp=d.slotsXp??0;S.roulette.wins=d.rouletteWins??0;
-  S.blackjack.bet=d.bjBet??50;S.blackjack.wins=d.bjWins??0;S.poker.wins=d.pokerWins??0;
-  if(d.pokerBots)setPokerBotCount(d.pokerBots,true);
-  S.durak.playerWins=d.durakPlayerWins??0;S.durak.botWins=d.durakBotWins??0;
-  S.craps.wins=d.crapsWins??0;S.craps.chip=d.crapsChip??10;
-}catch(e){}}
-
-function checkDailyBonus(){
-  const now=Date.now(),last=S.lastDailyClaim||0,elapsed=now-last;
-  if(last&&elapsed>DAILY_COOLDOWN*2)S.dailyStreak=0;
-  if(!last||elapsed>=DAILY_COOLDOWN){
-    S.dailyStreak=Math.min(S.dailyStreak+1,DAILY_MAX_STREAK);
-    const reward=DAILY_BASE+(S.dailyStreak-1)*DAILY_STREAK_BONUS;
-    S.balance+=reward;S.lastDailyClaim=now;save();
-    setTimeout(()=>{toast(`🎁 Ежедневный бонус: +${reward}! Серия: ${S.dailyStreak} дн.`,'🎁');
-      confetti(50);winSound(1);updateUI();},500);
-    return true;
-  }
-  return false;
-}
-
-function resetProgress(){
-  if(!confirm('⚠️ Весь прогресс будет удалён безвозвратно!\n\nБаланс, достижения, статистика — всё сбросится.'))return;
-  try{localStorage.removeItem(STORAGE_KEY);}catch(e){}
-  S.balance=1000;S.theme='gold';S.soundOn=true;S.musicOn=false;S.animSpeed='normal';S.achievements={};S.currentGame='slots';
-  S.lastDailyClaim=0;S.dailyStreak=0;
-  S.slots={bet:10,jackpot:BASE_JACKPOT,freeSpins:0,spinning:false,autoSpin:false,autoSpinPaused:false,
-    xp:0,winStreak:0,inFreeSpins:false,freeSpinMult:1,stickyWilds:[],gambleWin:0,
-    stats:{spins:0,wins:0,biggestWin:0,totalWon:0,jackpots:0,freeSpinsWon:0,wheels:0,gambles:0,cascades:0}};
-  S.roulette={chip:10,bets:{},spinning:false,wins:0};
-  S.blackjack={deck:[],player:[],dealer:[],bet:50,phase:'idle',doubled:false,wins:0};
-  S.poker.wins=0;S.poker.botCount=2;S.poker.phase='idle';S.poker.community=[];S.poker.pot=0;
-  S.poker.players=[S.poker.players[0],
-    {name:'AI 1',hole:[],bet:0,folded:false,isHuman:false,hasActed:false,allIn:false,stack:10000,handResult:null},
-    {name:'AI 2',hole:[],bet:0,folded:false,isHuman:false,hasActed:false,allIn:false,stack:10000,handResult:null}];
-  S.durak={deck:[],trump:'♠',trumpCard:null,playerHand:[],botHand:[],table:[],phase:'idle',winner:null,playerWins:0,botWins:0};
-  S.craps={chip:10,bets:{},spinning:false,wins:0};
-  stopMusic();document.body.className='theme-gold';
-  [0,1,2,3,4].forEach(i=>{const c=[];for(let r=0;r<3;r++)c.push(rndSym());
-    $('strip'+i).innerHTML=c.map(s=>symHTML(s)).join('');});
-  buildRouletteBoard();buildCrapsBoard();renderPoker();renderDurak();updateUI();save();
-  $('settingsModal').classList.add('hidden');
-  toast('Прогресс полностью сброшен!','🗑️');
-}
-
-function updateSettingsModal(){
-  $('settingsVersion').textContent='v'+VERSION;
-  $('settingsBalance').innerHTML=money(S.balance);
-  const unlocked=Object.values(S.achievements).filter(Boolean).length;
-  $('settingsAch').textContent=`${unlocked} / ${Object.keys(ACH).length}`;
-  $('settingsTheme').textContent=THEME_NAMES[S.theme]||S.theme;
-  $('settingsStreak').textContent=`${S.dailyStreak} дн.`;
-  document.querySelectorAll('[data-anim-speed]').forEach(b=>b.classList.toggle('active',b.dataset.animSpeed===S.animSpeed));
-  updateOfflineStatus();
-}
-
-function toast(t,icon='🏆'){const el=document.createElement('div');el.className='toast';
-  el.innerHTML=`<span style="font-size:18px">${icon}</span><span>${t}</span>`;
-  $('toasts').appendChild(el);setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),300);},3500);}
-function unlockAch(id){if(S.achievements[id])return;S.achievements[id]=true;
-  const a=ACH[id];toast(`Достижение: ${a.name}`,a.icon);
-  beep(1200,0.1,'sine',0.08);setTimeout(()=>beep(1600,0.15,'sine',0.08),100);save();}
-function confetti(count=60){const layer=$('confetti');
-  const colors=['#ffd700','#ff6b6b','#4ecdc4','#95e1d3','#f38181','#aa96da','#7b2ff7'];
-  for(let i=0;i<count;i++){const p=document.createElement('div');p.className='confetti-piece';
-    const size=6+Math.random()*8;p.style.left=Math.random()*100+'%';
-    p.style.width=p.style.height=size+'px';p.style.background=colors[rnd(colors.length)];
-    p.style.animationDuration=(1.4+Math.random()*1.6)+'s';p.style.animationDelay=(Math.random()*0.3)+'s';
-    p.style.borderRadius=Math.random()>0.5?'50%':'2px';layer.appendChild(p);setTimeout(()=>p.remove(),4000);}}
-function money(n){return `<span class="money">${n}${COIN}</span>`;}
-
-function symHTML(s,id,extraClass){
-  let cls='sym5';
-  if(s===BLOCKER)cls+=' bomb';
-  if(s===MULTIPLIER)cls+=' multiplier';
-  if(s===COLLECTOR)cls+=' collector';
-  if(extraClass)cls+=' '+extraClass;
-  return `<div class="${cls}"${id?` id="${id}"`:''}>${s}</div>`;
-}
-
-function updateUI(){
-  $('balance').innerHTML=money(S.balance);
-  $('jackpot').innerHTML=money(S.slots.jackpot);
-  if(S.balance>=10000)unlockAch('highRoller');
-  if(S.currentGame==='slots'){
-    $('spinBtn').disabled=S.slots.spinning||(S.balance<S.slots.bet&&S.slots.freeSpins===0);
-    $('spinBtn').textContent='КРУТИТЬ';
-    const badge=$('freeBadge');
-    if(S.slots.inFreeSpins||S.slots.freeSpins>0){badge.classList.add('show');
-      badge.innerHTML=`🎁 ФРИ-СПИНЫ: ${S.slots.freeSpins} · МНОЖИТЕЛЬ ×${S.slots.freeSpinMult} · СТАВКА ЗАБЛОКИРОВАНА`;
-    }else{badge.classList.remove('show');}
-    const betLocked=S.slots.inFreeSpins||S.slots.freeSpins>0;
-    document.querySelectorAll('[data-bet]').forEach(b=>{
-      if(!b.closest('.roulette-board')&&!b.classList.contains('outside-bet')){
-        b.disabled=betLocked;b.classList.toggle('active',parseInt(b.dataset.bet)===S.slots.bet);}});
-    $('autoBtn').classList.toggle('active',S.slots.autoSpin);
-    $('autoBtn').textContent=S.slots.autoSpin?'АВТО ⏹':'АВТО ▶';
-    $('slotsStats').innerHTML=`
-      <div>Спинов: <b>${S.slots.stats.spins}</b></div>
-      <div>Побед: <b>${S.slots.stats.wins}</b></div>
-      <div>Макс: <b>${S.slots.stats.biggestWin}</b></div>
-      <div>Каскадов: <b>${S.slots.stats.cascades}</b></div>`;
-  }
-  $('soundBtn').textContent=S.soundOn?'🔊':'🔇';
-  $('musicBtn').classList.toggle('active',S.musicOn);
-  if(S.currentGame==='roulette')updateRouletteUI();
-  if(S.currentGame==='craps')updateCrapsUI();
-  document.querySelectorAll('[data-bjbet]').forEach(b=>b.classList.toggle('active',parseInt(b.dataset.bjbet)===S.blackjack.bet));
-  if(S.currentGame==='poker')renderPoker();
-  if(S.currentGame==='durak')renderDurak();
-}
-
-// ===== SLOTS =====
-async function spinReel5(idx,final3,duration){
-  const strip=$('strip'+idx);const COUNT=12;
-  const rand=[];for(let i=0;i<COUNT*3;i++)rand.push(rndSym());
-  strip.innerHTML=[...rand,...final3].map(s=>symHTML(s)).join('');
-  const SYM_H=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sym-h'))||62;
-  strip.style.transition='none';strip.style.transform='translateY(0)';void strip.offsetHeight;
-  strip.style.transition=`transform ${duration}ms cubic-bezier(0.15,0.9,0.3,1)`;
-  strip.style.transform=`translateY(-${COUNT*3*SYM_H}px)`;
-  await sleep(duration);
-  strip.style.transition='none';
-  strip.innerHTML=final3.map((s,r)=>symHTML(s,`sym-${idx}-${r}`)).join('');
-  strip.style.transform='translateY(0)';
-  beep(700+idx*100,0.05,'square',0.04);
-}
-
-function evaluateSlots(grid,bet){
-  let totalWin=0;const wins=[];
-  const flat=grid.flat();
-  const mCount=flat.filter(s=>s===MULTIPLIER).length;
-  const cCount=flat.filter(s=>s===COLLECTOR).length;
-  for(let li=0;li<LINES.length;li++){
-    const line=LINES[li];const syms=line.map((row,reel)=>grid[reel][row]);
-    let matchSym=null,count=0;
-    for(let i=0;i<5;i++){const s=syms[i];
-      if(s===SCATTER||s===BLOCKER||s===MULTIPLIER||s===COLLECTOR)break;
-      if(s===WILD){count++;continue;}
-      if(matchSym===null){matchSym=s;count++;}
-      else if(s===matchSym)count++;else break;}
-    if(count>=3){
-      if(matchSym===null)matchSym=WILD;
-      const mult=PAY[matchSym]?.[count];
-      if(mult){const payout=mult==='JP'?S.slots.jackpot:bet*mult;
-        totalWin+=payout;wins.push({line:li,lineIdx:line,count,sym:matchSym,payout,jp:mult==='JP'});}}}
-  let mult=1;
-  if(mCount>0){mult=Math.pow(2,Math.min(mCount,4));if(totalWin>0)unlockAch('multiplier');}
-  let afterMult=totalWin*mult;
-  let collectorBonus=0;
-  if(cCount>0&&afterMult>0){collectorBonus=Math.floor(afterMult*0.5*cCount);unlockAch('collector');}
-  totalWin=afterMult+collectorBonus;
-  return {totalWin,wins,baseWin:totalWin-collectorBonus,mCount,cCount,mult,collectorBonus};
-}
-
-function showSlotsMsg(t,c){const m=$('slotsMsg');m.textContent=t;m.className='msg '+(c||'');}
-
-async function spinSlots(){
-  if(S.slots.spinning)return;
-  const bet=S.slots.bet;const usingFreeSpin=S.slots.freeSpins>0;
-  if(usingFreeSpin){
-    if(!S.slots.inFreeSpins){S.slots.inFreeSpins=true;S.slots.freeSpinMult=1;S.slots.stickyWilds=[];}
-    S.slots.freeSpins--;
-  }else{
-    if(S.slots.inFreeSpins){S.slots.inFreeSpins=false;S.slots.freeSpinMult=1;S.slots.stickyWilds=[];}
-    if(S.balance<bet){showSlotsMsg('❌ Не хватает фишек!','error');S.slots.autoSpin=false;updateUI();return;}
-    S.balance-=bet;S.slots.jackpot+=Math.floor(bet*0.5);
-    if(bet>=100)unlockAch('bigBettor');
-  }
-  S.slots.spinning=true;updateUI();showSlotsMsg('');
-  document.querySelectorAll('.sym5').forEach(s=>s.classList.remove('win-line','sticky','sticky-expanded','poof','cascade-new'));
-  const AS=animMult();
-  const grid=[];
-  for(let r=0;r<5;r++){const col=[];for(let row=0;row<3;row++)col.push(rndSym());grid.push(col);}
-  if(S.slots.inFreeSpins){for(const sw of S.slots.stickyWilds){grid[sw.reel][sw.row]=WILD;}}
-  const durations=[800,1000,1200,1400,1600].map(d=>d*AS);
-  await Promise.all(grid.map((col,i)=>spinReel5(i,col,durations[i])));
-  const initialFlat=grid.flat();
-  const initialSc=initialFlat.filter(s=>s===SCATTER).length;
-
-  let totalWin=0,cascadeLevel=0,hadJackpot=false,firstEval=null;
-  const MAX_CASCADE=5;
-  while(cascadeLevel<=MAX_CASCADE){
-    const result=evaluateSlots(grid,bet);
-    if(cascadeLevel===0)firstEval=result;
-    if(result.totalWin===0)break;
-    totalWin+=result.totalWin;
-    if(result.wins.some(w=>w.jp))hadJackpot=true;
-    for(const w of result.wins){
-      for(let r=0;r<w.count;r++){
-        const row=w.lineIdx[r];const el=$(`sym-${r}-${row}`);
-        if(el)el.classList.add('win-line');}}
-    await ssleep(650);
-    if(cascadeLevel>=MAX_CASCADE)break;
-    const toRemove=new Set();
-    for(const w of result.wins){
-      for(let r=0;r<w.count;r++)toRemove.add(`${r}-${w.lineIdx[r]}`);}
-    if(toRemove.size===0)break;
-    for(const cell of toRemove){
-      const el=$(`sym-${cell}`);
-      if(el){el.classList.remove('win-line');el.classList.add('poof');}}
-    await ssleep(400);
-    for(let r=0;r<5;r++){
-      const oldCol=grid[r];const remaining=[];
-      for(let row=0;row<3;row++){if(!toRemove.has(`${r}-${row}`))remaining.push(oldCol[row]);}
-      const numNew=3-remaining.length;const newCol=[];
-      for(let i=0;i<numNew;i++)newCol.push(rndSym());
-      newCol.push(...remaining);
-      if(S.slots.inFreeSpins){for(const sw of S.slots.stickyWilds){
-        if(sw.reel===r)newCol[sw.row]=WILD;}}
-      grid[r]=newCol;
-      const strip=$('strip'+r);
-      strip.innerHTML=newCol.map((s,i)=>symHTML(s,`sym-${r}-${i}`,i<numNew?'cascade-new':'')).join('');
+  const svgCache = new Map();
+  function symSvg(sym, size){
+    const key = sym.id + '|' + (size || '');
+    let html = svgCache.get(key);
+    if (!html){
+      const sizeAttr = size ? ' width="' + size + '" height="' + size + '"' : '';
+      html = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"' + sizeAttr + '>' + sym.svgInner + '</svg>';
+      svgCache.set(key, html);
     }
-    await ssleep(450);cascadeLevel++;
-    if(cascadeLevel>1)S.slots.stats.cascades++;
+    return html;
   }
-  if(S.slots.inFreeSpins&&totalWin>0)totalWin=Math.floor(totalWin*S.slots.freeSpinMult);
-  S.slots.stats.spins++;
-  if(totalWin>0){
-    S.slots.stats.wins++;S.slots.stats.totalWon+=totalWin;
-    if(totalWin>S.slots.stats.biggestWin)S.slots.stats.biggestWin=totalWin;
-    S.balance+=totalWin;S.slots.xp+=totalWin;S.slots.winStreak++;
-    unlockAch('firstWin');if(S.slots.winStreak>=5)unlockAch('streak');
-    let msg='✨ Выигрыш';
-    if(firstEval&&firstEval.mult>1)msg+=` ×${firstEval.mult} (⚡)`;
-    if(firstEval&&firstEval.collectorBonus>0)msg+=` +💰${firstEval.collectorBonus}`;
-    if(S.slots.inFreeSpins)msg+=` ×${S.slots.freeSpinMult} (FREE)`;
-    msg+=`: +${totalWin} ${COIN}`;
-    if(hadJackpot){S.slots.stats.jackpots++;S.slots.jackpot=BASE_JACKPOT;confetti(180);winSound(3);
-      showSlotsMsg(`💎 ДЖЕКПОТ! +${totalWin} ${COIN}`,'win');unlockAch('jackpot');}
-    else if(totalWin>=bet*50){confetti(80);winSound(2);showSlotsMsg(`🔥 КРУПНЫЙ! ${msg}`,'win');}
-    else{confetti(25);winSound(1);showSlotsMsg(msg,'win');}
-  }else{S.slots.winStreak=0;loseSound();showSlotsMsg('😔 Мимо...','lose');}
 
-  if(S.slots.inFreeSpins){
-    let newSticky=false,expandedWild=false;
-    for(let r=0;r<5;r++)for(let row=0;row<3;row++){
-      if(grid[r][row]===WILD){
-        if(!S.slots.stickyWilds.some(w=>w.reel===r&&w.row===row)){
-          if(Math.random()<0.4&&S.slots.stickyWilds.filter(w=>w.reel===r).length<3){
-            for(let rr=0;rr<3;rr++){
-              if(!S.slots.stickyWilds.some(w=>w.reel===r&&w.row===rr)){
-                S.slots.stickyWilds.push({reel:r,row:rr,expanded:true});
-              }
-            }
-            expandedWild=true;newSticky=true;
-          }else{S.slots.stickyWilds.push({reel:r,row});newSticky=true;}
-        }
+  function setCellSym(cell, sym){
+    if (cell._sym === sym) return;
+    cell._sym = sym;
+    cell.innerHTML = symSvg(sym);
+  }
+
+  const ALL_SYMS = SYMBOLS.concat([WILD_SYM, SCATTER_SYM]);
+  const TOTAL_W  = ALL_SYMS.reduce((s,x) => s + x.w, 0);
+
+  function pickWeighted(){
+    let r = Math.random() * TOTAL_W;
+    for (let i = 0; i < ALL_SYMS.length; i++){
+      r -= ALL_SYMS[i].w;
+      if (r <= 0) return ALL_SYMS[i];
+    }
+    return ALL_SYMS[ALL_SYMS.length - 1];
+  }
+
+  const PAYLINES = [
+    [1,1,1,1,1], [0,0,0,0,0], [2,2,2,2,2],
+    [0,1,2,1,0], [2,1,0,1,2],
+    [0,0,1,2,2], [2,2,1,0,0],
+    [1,0,0,0,1], [1,2,2,2,1],
+    [0,1,0,1,0]
+  ];
+
+  const BET_STEPS   = [10, 20, 50, 100, 250, 500, 1000];
+  const STRIP_LEN   = 60;
+  const START_IDX   = 10;
+  const REEL_COUNT  = 5;
+  const ROWS        = 3;
+  const SAVE_KEY    = 'lucky7_save_v5';
+  const FS_MULT     = 1.5;
+
+  /* ============================================================
+     СОСТОЯНИЕ
+     ============================================================ */
+  let state = {
+    balance: 1000,
+    betIndex: 0,
+    spins: 0,
+    totalBet: 0,
+    totalWin: 0,
+    maxWin: 0,
+    jackpot: 1000,
+    soundOn: true,
+    turbo: false,
+  };
+
+  let spinning      = false;
+  let freeSpinsLeft = 0;
+  let autoplayLeft  = 0;
+  let CELL          = 90;
+  let shownBalance  = state.balance;
+  let loseTimer     = null;
+  let balanceRafId  = null;
+  let winLineTimeout = null;
+
+  /* ============================================================
+     DOM
+     ============================================================ */
+  const reelsEl   = document.getElementById('reels');
+  const betEl     = document.getElementById('bet');
+  const balEl     = document.getElementById('balance');
+  const jpEl      = document.getElementById('jackpot');
+  const spinBtn   = document.getElementById('spinBtn');
+  const betMinus  = document.getElementById('betMinus');
+  const betPlus   = document.getElementById('betPlus');
+  const maxBtn    = document.getElementById('maxBtn');
+  const addBtn    = document.getElementById('addBtn');
+  const banner    = document.getElementById('winBanner');
+  const bulbsEl   = document.getElementById('bulbs');
+  const machine   = document.querySelector('.machine');
+  const fsBadge   = document.getElementById('fsBadge');
+  const fsCount   = document.getElementById('fsCount');
+  const auto10Btn = document.getElementById('auto10Btn');
+  const auto25Btn = document.getElementById('auto25Btn');
+  const stSpins   = document.getElementById('stSpins');
+  const stBet     = document.getElementById('stBet');
+  const stWin     = document.getElementById('stWin');
+  const stRtp     = document.getElementById('stRtp');
+  const stMax     = document.getElementById('stMax');
+  const winLineSvg = document.getElementById('winLineSvg');
+
+  const winOverlay       = document.getElementById('winOverlay');
+  const winOverlayFlash  = document.getElementById('winOverlayFlash');
+  const winOverlayLabel  = document.getElementById('winOverlayLabel');
+  const winOverlayAmount = document.getElementById('winOverlayAmount');
+
+  const settingsBtn   = document.getElementById('settingsBtn');
+  const settingsModal = document.getElementById('settingsModal');
+  const settingsClose = document.getElementById('settingsClose');
+  const soundToggle   = document.getElementById('soundToggle');
+  const turboToggle   = document.getElementById('turboToggle');
+  const resetStatsBtn = document.getElementById('resetStats');
+
+  const reels = [];
+  const wait  = ms => new Promise(r => setTimeout(r, ms));
+
+  /* ============================================================
+     PWA / ИКОНКА
+     (Service Worker убран — blob URL не работает в браузерах.
+      Для настоящей установки как PWA нужен HTTPS-хостинг с отдельным sw.js.)
+     ============================================================ */
+  (function setupPwa(){
+    const iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">' +
+      '<defs><radialGradient id="b"><stop offset="0" stop-color="#3a2a6a"/><stop offset="1" stop-color="#05050b"/></radialGradient>' +
+      '<linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff5c4"/><stop offset=".4" stop-color="#ffd35c"/><stop offset=".55" stop-color="#e09b1a"/><stop offset="1" stop-color="#ffd76b"/></linearGradient></defs>' +
+      '<rect width="512" height="512" rx="112" fill="url(#b)"/>' +
+      '<rect x="36" y="36" width="440" height="440" rx="84" fill="none" stroke="url(#g)" stroke-width="10" opacity=".55"/>' +
+      '<text x="256" y="360" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="340" font-weight="900" fill="url(#g)" stroke="#4a2f00" stroke-width="12" paint-order="stroke">7</text>' +
+      '</svg>';
+    const iconUri = 'data:image/svg+xml,' + encodeURIComponent(iconSvg);
+
+    function addLink(rel, href, extra){
+      const l = document.createElement('link');
+      l.rel = rel; l.href = href;
+      if (extra) Object.keys(extra).forEach(k => l.setAttribute(k, extra[k]));
+      document.head.appendChild(l);
+    }
+    addLink('icon', iconUri, { type:'image/svg+xml' });
+    addLink('apple-touch-icon', iconUri);
+
+    try {
+      const manifest = {
+        name: 'Lucky 7 — Слоты',
+        short_name: 'Lucky 7',
+        description: 'Красочный игровой автомат с 5 барабанами, 10 линиями, Wild и фриспинами',
+        start_url: '.',
+        scope: '.',
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#05050b',
+        theme_color: '#ffd35c',
+        icons: [
+          { src: iconUri, sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
+          { src: iconUri, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ]
+      };
+      const mUrl = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
+      addLink('manifest', mUrl);
+    } catch(e) {}
+  })();
+
+  /* ============================================================
+     ЗВУК
+     ============================================================ */
+  let audioCtx = null;
+  function initAudio(){
+    if (!audioCtx){
+      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){}
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+  function playTone(freq, dur, type, vol){
+    if (!state.soundOn || !audioCtx) return;
+    try {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = type || 'sine';
+      o.frequency.value = freq;
+      g.gain.value = vol || 0.1;
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + dur);
+    } catch(e){}
+  }
+  function soundClick(){ playTone(600, 0.08, 'square', 0.07); }
+  function soundSpin(){ playTone(180, 0.15, 'sawtooth', 0.05); }
+  function soundReelStop(){ playTone(140, 0.1, 'triangle', 0.09); }
+  function soundWin(){ [0, 4, 7, 12].forEach((s, i) => setTimeout(() => playTone(440 * Math.pow(2, s/12), 0.16, 'sine', 0.11), i * 70)); }
+  function soundBig(){ [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => setTimeout(() => playTone(f, 0.18, 'square', 0.13), i * 90)); }
+  function soundMega(){ [523, 659, 784, 1047, 1319, 1568, 2093].forEach((f, i) => setTimeout(() => playTone(f, 0.22, 'square', 0.15), i * 80)); }
+  function soundJackpot(){ [523, 659, 784, 1047, 1319, 1568, 2093, 2637, 2093, 2637, 3136].forEach((f, i) => setTimeout(() => playTone(f, 0.25, 'square', 0.16), i * 100)); }
+  function soundScatter(){ [880, 1100, 1320].forEach((f, i) => setTimeout(() => playTone(f, 0.2, 'sine', 0.14), i * 100)); }
+
+  function vibrate(pattern){
+    if (navigator.vibrate) try { navigator.vibrate(pattern); } catch(e){}
+  }
+
+  /* ============================================================
+     БАЛАНС / СТАТИСТИКА
+     ============================================================ */
+  function save(){
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); } catch(e){}
+  }
+  function load(){
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (raw){
+        const parsed = JSON.parse(raw);
+        Object.keys(state).forEach(k => {
+          if (parsed[k] !== undefined) state[k] = parsed[k];
+        });
+      }
+    } catch(e){}
+  }
+
+  function setBalance(target){
+    if (balanceRafId) cancelAnimationFrame(balanceRafId);
+    const start = shownBalance;
+    const t0 = performance.now();
+    const dur = 320;
+    function frame(t){
+      const p = Math.min(1, (t - t0) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      shownBalance = start + (target - start) * e;
+      balEl.textContent = Math.round(shownBalance);
+      if (p < 1){
+        balanceRafId = requestAnimationFrame(frame);
+      } else {
+        shownBalance = target;
+        balEl.textContent = Math.round(target);
+        balanceRafId = null;
       }
     }
-    if(newSticky)unlockAch('stickyWild');
-    if(expandedWild)showSlotsMsg('💎 РАСШИРЯЮЩИЙСЯ ВАЙЛД!','win');
-    for(const sw of S.slots.stickyWilds){
-      const el=$(`sym-${sw.reel}-${sw.row}`);
-      if(el)el.classList.add(sw.expanded?'sticky-expanded':'sticky');}
+    balanceRafId = requestAnimationFrame(frame);
   }
 
-  if(initialSc>=3&&!S.slots.inFreeSpins){
-    unlockAch('scatter');showSlotsMsg(`🎁 ${initialSc} SCATTER — КОЛЕСО!`,'win');
-    confetti(80);setTimeout(()=>showBonusWheel(),1200*AS);
-  }else if(initialSc>=3&&S.slots.inFreeSpins){showSlotsMsg('🚫 Фри-спины не копятся!','info');}
-  if(Math.random()<0.05&&initialSc<3&&!S.slots.inFreeSpins)setTimeout(showMinigame,1500*AS);
-  if(totalWin>0&&!S.slots.inFreeSpins&&!S.slots.autoSpin&&!hadJackpot&&S.slots.freeSpins===0){
-    S.slots.gambleWin=totalWin;setTimeout(showGamble,1300*AS);}
-  if(S.slots.inFreeSpins)S.slots.freeSpinMult++;
-  if(usingFreeSpin&&S.slots.freeSpins===0){S.slots.inFreeSpins=false;S.slots.freeSpinMult=1;S.slots.stickyWilds=[];}
-  S.slots.spinning=false;save();updateUI();
-  if(S.slots.autoSpin&&(S.balance>=S.slots.bet||S.slots.freeSpins>0)&&$('wheelModal').classList.contains('hidden')){
-    setTimeout(()=>{if(S.slots.autoSpin&&$('wheelModal').classList.contains('hidden'))spinSlots();},700);
-  }else if(S.slots.autoSpin&&!$('wheelModal').classList.contains('hidden')){
-    S.slots.autoSpinPaused=true;S.slots.autoSpin=false;updateUI();
-  }else if(S.slots.autoSpin&&S.balance<S.slots.bet&&S.slots.freeSpins===0){
-    S.slots.autoSpin=false;updateUI();}
-}
-
-// ===== WHEEL =====
-function buildWheel(){
-  const g=$('wheelRotate');const n=WHEEL.length,segAngle=360/n,R=100;let html='';
-  for(let i=0;i<n;i++){
-    const a1=i*segAngle,a2=(i+1)*segAngle;
-    const a1Rad=a1*Math.PI/180,a2Rad=a2*Math.PI/180;
-    const x1=R*Math.sin(a1Rad),y1=-R*Math.cos(a1Rad);
-    const x2=R*Math.sin(a2Rad),y2=-R*Math.cos(a2Rad);
-    const seg=WHEEL[i];
-    html+=`<path d="M 0 0 L ${x1} ${y1} A ${R} ${R} 0 0 1 ${x2} ${y2} Z" fill="${seg.color}" stroke="#1a1a2e" stroke-width="2"/>`;
-    const midAngle=(a1+a2)/2;
-    html+=`<text x="0" y="0" transform="rotate(${midAngle}) translate(0, -62)" text-anchor="middle" dominant-baseline="middle" class="wheel-seg-label">${seg.label}</text>`;
+  function updateStats(){
+    stSpins.textContent = state.spins;
+    stBet.textContent   = state.totalBet;
+    stWin.textContent   = state.totalWin;
+    stMax.textContent   = state.maxWin;
+    stRtp.textContent   = state.totalBet > 0
+      ? Math.round(state.totalWin / state.totalBet * 100) + '%'
+      : '—';
   }
-  g.innerHTML=html;
-}
-function pickWheelSegment(){const total=WHEEL.reduce((s,w)=>s+w.weight,0);let r=Math.random()*total;
-  for(let i=0;i<WHEEL.length;i++){r-=WHEEL[i].weight;if(r<=0)return i;}return WHEEL.length-1;}
-function showBonusWheel(){
-  if(!$('wheelRotate').innerHTML)buildWheel();
-  if(S.slots.autoSpin){S.slots.autoSpinPaused=true;S.slots.autoSpin=false;updateUI();}
-  $('wheelResult').textContent='';$('spinWheelBtn').disabled=false;$('spinWheelBtn').style.display='block';
-  $('wheelRotate').style.transition='none';$('wheelRotate').style.transform='rotate(0deg)';
-  $('wheelModal').classList.remove('hidden');
-  beep(600,0.15,'triangle',0.1);setTimeout(()=>beep(800,0.15,'triangle',0.1),150);setTimeout(()=>beep(1000,0.2,'triangle',0.1),300);
-}
-function spinWheel(){
-  $('spinWheelBtn').disabled=true;
-  const segIdx=pickWheelSegment();
-  const finalRot=360*5-(segIdx*45+22.5);
-  $('wheelRotate').style.transition='transform 4s cubic-bezier(0.17,0.67,0.12,0.99)';
-  $('wheelRotate').style.transform=`rotate(${finalRot}deg)`;
-  for(let i=0;i<30;i++)setTimeout(()=>beep(500+i*10,0.02,'square',0.03),i*130);
-  setTimeout(()=>applyWheelReward(segIdx),4200);
-}
-function applyWheelReward(segIdx){
-  const seg=WHEEL[segIdx];S.slots.stats.wheels++;unlockAch('wheel');
-  let msg='';
-  if(seg.type==='fs'){
-    if(S.slots.freeSpins===0){S.slots.freeSpins+=seg.amount;S.slots.stats.freeSpinsWon+=seg.amount;
-      msg=`🎁 +${seg.amount} БЕСПЛАТНЫХ ВРАЩЕНИЙ!`;if(seg.amount>=10)unlockAch('freeSpins');}
-    else{const bonus=S.slots.bet*5;S.balance+=bonus;msg=`🚫 Фри-спины не копятся — +${bonus} ${COIN}`;}
-  }else if(seg.type==='mult'){const win=S.slots.bet*seg.amount;S.balance+=win;
-    msg=`💰 +${win} ${COIN} (${seg.amount}× ставка)!`;if(seg.amount>=50)unlockAch('bigWheel');}
-  else if(seg.type==='jackpot'){const win=Math.floor(S.slots.jackpot*0.5);S.balance+=win;S.slots.jackpot=BASE_JACKPOT;
-    msg=`💎 +${win} ${COIN} (половина джекпота!)`;confetti(180);winSound(3);unlockAch('jackpot');unlockAch('bigWheel');}
-  $('wheelResult').innerHTML=msg;$('spinWheelBtn').style.display='none';
-  confetti(60);winSound(2);save();updateUI();setTimeout(closeWheel,2200);
-}
-function closeWheel(){
-  $('wheelModal').classList.add('hidden');
-  if(S.slots.autoSpinPaused){S.slots.autoSpinPaused=false;
-    if(S.balance>=S.slots.bet||S.slots.freeSpins>0){S.slots.autoSpin=true;updateUI();setTimeout(()=>spinSlots(),500);}}
-}
 
-// ===== GAMBLE =====
-function showGamble(){
-  if(S.slots.gambleWin<=0)return;
-  $('gambleWin').innerHTML=money(S.slots.gambleWin);$('gambleResult').innerHTML='';
-  $('gambleRed').disabled=false;$('gambleBlack').disabled=false;$('gambleModal').classList.remove('hidden');
-}
-function gamblePick(color){
-  const isRed=Math.random()<0.5;
-  const suit=isRed?(Math.random()<0.5?'♥':'♦'):(Math.random()<0.5?'♠':'♣');
-  const value=VALS[rnd(VALS.length)];
-  const won=(color==='red'&&isRed)||(color==='black'&&!isRed);
-  $('gambleResult').innerHTML=`<div class="gamble-card" style="color:${isRed?'#ff6b6b':'#ccc'}">${value}${suit}</div>`;
-  if(won){S.slots.stats.gambles++;S.balance+=S.slots.gambleWin;S.slots.gambleWin*=2;unlockAch('gambleWin');
-    $('gambleWin').innerHTML=money(S.slots.gambleWin);
-    $('gambleResult').innerHTML+=`<div style="color:#7bffb0;margin-top:8px">🎉 УГАДАЛ! Теперь ${S.slots.gambleWin} ${COIN}</div>`;
-    winSound(1);confetti(30);save();updateUI();
-    if(S.slots.gambleWin>=10000){$('gambleRed').disabled=true;$('gambleBlack').disabled=true;
-      $('gambleResult').innerHTML+=`<div style="color:#ffd700;margin-top:6px">💎 Максимум! Забирай!</div>`;}
-  }else{S.balance-=S.slots.gambleWin;S.slots.gambleWin=0;
-    $('gambleResult').innerHTML+=`<div style="color:#ff6b6b;margin-top:8px">😞 Не угадал!</div>`;
-    loseSound();$('gambleRed').disabled=true;$('gambleBlack').disabled=true;save();updateUI();
-    setTimeout(()=>{$('gambleModal').classList.add('hidden');},1800);}
-}
-function collectGamble(){S.slots.gambleWin=0;$('gambleModal').classList.add('hidden');beep(1000,0.1,'sine',0.08);}
+  function updateJackpot(){ jpEl.textContent = Math.round(state.jackpot); }
 
-// ===== ROULETTE =====
-function colorOf(n){return n===0?'green':(REDS.has(n)?'red':'black');}
-function buildRouletteBoard(){
-  const grid=$('numbersGrid');grid.innerHTML='';
-  for(let i=1;i<=36;i++){const b=document.createElement('button');
-    b.className='num '+colorOf(i);b.dataset.bet='n'+i;b.textContent=i;grid.appendChild(b);}
-  const out=$('outsideBets');out.innerHTML='';
-  const bets=[{k:'red',l:'🔴 КРАСН'},{k:'black',l:'⚫ ЧЁРН'},{k:'odd',l:'НЕЧЁТ'},{k:'even',l:'ЧЁТ'},
-    {k:'low',l:'1-18'},{k:'high',l:'19-36'},{k:'d1',l:'1-12'},{k:'d2',l:'13-24'},{k:'d3',l:'25-36'}];
-  bets.forEach(b=>{const el=document.createElement('button');
-    el.className='outside-bet';el.dataset.bet=b.k;el.textContent=b.l;out.appendChild(el);});
-  document.querySelectorAll('[data-bet]').forEach(el=>{
-    if(el.dataset.bet.startsWith('n')||el.classList.contains('outside-bet'))
-      el.addEventListener('click',()=>addRouletteBet(el.dataset.bet));});
-}
-function addRouletteBet(key){
-  if(S.roulette.spinning)return;const chip=S.roulette.chip;if(S.balance<chip)return;
-  S.balance-=chip;S.roulette.bets[key]=(S.roulette.bets[key]||0)+chip;
-  beep(500,0.05,'sine',0.05);updateUI();
-}
-function updateRouletteUI(){
-  $('rouletteTotal').textContent=Object.values(S.roulette.bets).reduce((a,b)=>a+b,0);
-  document.querySelectorAll('[data-bet]').forEach(el=>{
-    if(!el.closest('.roulette-board')&&!el.classList.contains('outside-bet'))return;
-    const key=el.dataset.bet;
-    if(S.roulette.bets[key]){el.classList.add('has-bet');el.dataset.betchip=S.roulette.bets[key];}
-    else{el.classList.remove('has-bet');el.removeAttribute('data-betchip');}});
-  document.querySelectorAll('[data-chip]').forEach(b=>b.classList.toggle('active',parseInt(b.dataset.chip)===S.roulette.chip));
-}
-function clearRouletteBets(){
-  if(S.roulette.spinning)return;let ref=0;
-  for(const v of Object.values(S.roulette.bets))ref+=v;
-  S.balance+=ref;S.roulette.bets={};updateUI();
-}
-async function spinRoulette(){
-  if(S.roulette.spinning)return;
-  const total=Object.values(S.roulette.bets).reduce((a,b)=>a+b,0);
-  if(total===0){$('rouletteInfo').textContent='⚠️ Сделайте ставку!';return;}
-  S.roulette.spinning=true;$('spinRouletteBtn').disabled=true;$('rouletteInfo').textContent='🎡 Крутим...';
-  for(let i=0;i<15;i++){$('rouletteInfo').textContent=`🎡 ${rnd(37)}`;beep(400+i*50,0.03,'square',0.03);await sleep(60+i*20);}
-  const result=rnd(37),color=colorOf(result);
-  const emoji=color==='red'?'🔴':color==='black'?'⚫':'🟢';
-  const css=color==='red'?'#ff4444':color==='black'?'#ccc':'#44ff44';
-  $('rouletteInfo').innerHTML=`Выпало: <b style="color:${css}">${result} ${emoji}</b>`;
-  const parity=result===0?null:(result%2===0?'even':'odd');
-  const half=result===0?null:(result<=18?'low':'high');
-  let dozen=null;if(result>=1&&result<=12)dozen='d1';else if(result>=13&&result<=24)dozen='d2';else if(result>=25&&result<=36)dozen='d3';
-  let totalWin=0;
-  for(const[k,a]of Object.entries(S.roulette.bets)){let m=0;
-    if(k==='n'+result)m=36;else if(k===color&&color!=='green')m=2;
-    else if(k===parity&&parity)m=2;else if(k===half&&half)m=2;else if(k===dozen&&dozen)m=3;
-    if(m>0)totalWin+=a*m;}
-  if(total>=100)unlockAch('bigBettor');
-  S.roulette.bets={};
-  if(totalWin>0){S.balance+=totalWin;S.roulette.wins++;winSound(totalWin>total?2:1);confetti(30);
-    unlockAch('firstWin');if(S.roulette.wins>=10)unlockAch('rouletteRuler');
-    setTimeout(()=>{$('rouletteInfo').innerHTML+=`<div style="color:#7bffb0;margin-top:4px">+${totalWin} ${COIN}</div>`;},100);
-  }else{loseSound();setTimeout(()=>{$('rouletteInfo').innerHTML+=`<div style="color:#ff6b6b;margin-top:4px">Проигрыш</div>`;},100);}
-  S.roulette.spinning=false;$('spinRouletteBtn').disabled=false;save();updateUI();
-}
-
-// ===== BLACKJACK =====
-function newDeck(){const d=[];for(const s of SUITS)for(const v of VALS)d.push({s,v});
-  for(let i=d.length-1;i>0;i--){const j=rnd(i+1);[d[i],d[j]]=[d[j],d[i]];}return d;}
-function handValue(h){let t=0,a=0;for(const c of h){if(c.v==='A'){t+=11;a++;}else if(['J','Q','K'].includes(c.v))t+=10;else t+=parseInt(c.v);}while(t>21&&a>0){t-=10;a--;}return t;}
-function cardHTML(c,hidden){if(hidden)return `<div class="card hidden">?</div>`;
-  const red=c.s==='♥'||c.s==='♦';return `<div class="card ${red?'red':''}">${c.v}${c.s}</div>`;}
-function renderBJ(){const bj=S.blackjack;
-  $('dealerCards').innerHTML=bj.dealer.map((c,i)=>cardHTML(c,bj.phase==='playing'&&i===1)).join('');
-  $('playerCards').innerHTML=bj.player.map(c=>cardHTML(c)).join('');
-  if(bj.phase==='playing'){$('dealerScore').textContent='(?)';$('playerScore').textContent=`(${handValue(bj.player)})`;}
-  else{$('dealerScore').textContent=bj.dealer.length?`(${handValue(bj.dealer)})`:'';$('playerScore').textContent=bj.player.length?`(${handValue(bj.player)})`:'';}}
-function showBJMsg(t,c){const m=$('bjMsg');m.textContent=t;m.className='msg '+(c||'');}
-function drawCard(){if(S.blackjack.deck.length===0)S.blackjack.deck=newDeck();return S.blackjack.deck.pop();}
-function dealBJ(){
-  const bj=S.blackjack;if(bj.phase==='playing'||bj.phase==='dealer')return;
-  if(S.balance<bj.bet){showBJMsg('❌ Не хватает фишек','error');return;}
-  S.balance-=bj.bet;if(bj.bet>=100)unlockAch('bigBettor');
-  bj.deck=newDeck();bj.player=[drawCard(),drawCard()];bj.dealer=[drawCard(),drawCard()];
-  bj.phase='playing';bj.doubled=false;showBJMsg('');
-  $('dealBtn').style.display='none';$('bjActions').classList.remove('hidden');$('doubleBtn').disabled=false;
-  renderBJ();updateUI();beep(600,0.05,'sine',0.05);setTimeout(()=>beep(700,0.05,'sine',0.05),100);
-  if(handValue(bj.player)===21)setTimeout(()=>finishBJ('bj'),400);
-}
-function bjHit(){const bj=S.blackjack;if(bj.phase!=='playing')return;
-  bj.player.push(drawCard());$('doubleBtn').disabled=true;renderBJ();beep(600,0.05,'sine',0.05);
-  if(handValue(bj.player)>21)setTimeout(()=>finishBJ('bust'),400);
-  else if(handValue(bj.player)===21)setTimeout(()=>finishBJ('stand'),400);updateUI();}
-function bjStand(){if(S.blackjack.phase!=='playing')return;finishBJ('stand');}
-function bjDouble(){const bj=S.blackjack;if(bj.phase!=='playing'||bj.doubled)return;
-  if(S.balance<bj.bet){showBJMsg('Нет фишек','error');return;}
-  S.balance-=bj.bet;bj.bet*=2;bj.doubled=true;
-  bj.player.push(drawCard());$('doubleBtn').disabled=true;renderBJ();
-  if(handValue(bj.player)>21)setTimeout(()=>finishBJ('bust'),400);
-  else setTimeout(()=>finishBJ('stand'),400);updateUI();}
-async function finishBJ(action){
-  const bj=S.blackjack;bj.phase='dealer';$('bjActions').classList.add('hidden');
-  const pv=handValue(bj.player);let payout=0,msg='',cls='';
-  if(action==='bust'){msg=`💥 Перебор (${pv})`;cls='lose';loseSound();}
-  else if(action==='bj'){if(handValue(bj.dealer)===21){payout=bj.bet;msg='🤝 Пуш';cls='info';}
-    else{payout=Math.floor(bj.bet*2.5);msg=`🃏 BLACKJACK! +${payout} ${COIN}`;cls='win';winSound(2);confetti(40);}}
-  else{renderBJ();await sleep(400);
-    while(handValue(bj.dealer)<17){bj.dealer.push(drawCard());renderBJ();beep(500,0.05,'sine',0.05);await sleep(400);}
-    const dv=handValue(bj.dealer);
-    if(dv>21){payout=bj.bet*2;msg=`🎉 Дилер перебрал! +${payout} ${COIN}`;cls='win';winSound(1);confetti(30);}
-    else if(pv>dv){payout=bj.bet*2;msg=`🎉 Победа! +${payout} ${COIN}`;cls='win';winSound(1);confetti(30);}
-    else if(pv===dv){payout=bj.bet;msg='🤝 Пуш';cls='info';}
-    else{msg=`😔 Дилер выиграл`;cls='lose';loseSound();}}
-  if(payout>0){S.balance+=payout;
-    if(payout>bj.bet||action==='bj'){S.blackjack.wins++;unlockAch('firstWin');
-      if(S.blackjack.wins>=5)unlockAch('blackjackMaster');}}
-  bj.phase='idle';bj.player=[];bj.dealer=[];renderBJ();showBJMsg(msg,cls);
-  $('dealBtn').style.display='block';save();updateUI();
-}
-
-// ===== POKER =====
-function setPokerBotCount(n,silent){
-  const P=S.poker;
-  if(!silent&&P.phase!=='idle'&&P.phase!=='complete')return;
-  while(P.players.length>1+n)P.players.pop();
-  while(P.players.length<1+n){P.players.push({name:`AI ${P.players.length}`,hole:[],bet:0,folded:false,isHuman:false,
-    hasActed:false,allIn:false,stack:10000,handResult:null});}
-  if(P.dealerIndex>=P.players.length)P.dealerIndex=0;
-  P.botCount=n;renderPoker();save();
-}
-function evaluate5(cards){
-  const vals=cards.map(c=>VMAP[c.v]).sort((a,b)=>b-a);
-  const suits=cards.map(c=>c.s);
-  const isFlush=suits.every(s=>s===suits[0]);
-  let isStraight=false,high=0;
-  if(vals[0]-vals[4]===4&&new Set(vals).size===5){isStraight=true;high=vals[0];}
-  if(!isStraight&&vals[0]===14&&vals[1]===5&&vals[2]===4&&vals[3]===3&&vals[4]===2){isStraight=true;high=5;}
-  const cnt={};vals.forEach(v=>cnt[v]=(cnt[v]||0)+1);
-  const grp=Object.entries(cnt).map(([v,c])=>({v:+v,c})).sort((a,b)=>b.c-a.c||b.v-a.v);
-  if(isFlush&&isStraight){if(high===14)return{rank:9,tb:[],name:'Роял-флеш'};return{rank:8,tb:[high],name:'Стрит-флеш'};}
-  if(grp[0].c===4)return{rank:7,tb:[grp[0].v,grp[1].v],name:'Каре'};
-  if(grp[0].c===3&&grp[1].c===2)return{rank:6,tb:[grp[0].v,grp[1].v],name:'Фулл-хаус'};
-  if(isFlush)return{rank:5,tb:vals,name:'Флеш'};
-  if(isStraight)return{rank:4,tb:[high],name:'Стрит'};
-  if(grp[0].c===3)return{rank:3,tb:[grp[0].v,grp[1].v,grp[2].v],name:'Тройка'};
-  if(grp[0].c===2&&grp[1].c===2)return{rank:2,tb:[grp[0].v,grp[1].v,grp[2].v],name:'Две пары'};
-  if(grp[0].c===2)return{rank:1,tb:[grp[0].v,grp[1].v,grp[2].v,grp[3].v],name:'Пара'};
-  return{rank:0,tb:vals,name:'Старшая карта'};
-}
-function evaluate7(cards){let best=null;const n=cards.length;
-  for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=b+1;c<n;c++)
-    for(let d=c+1;d<n;d++)for(let e=d+1;e<n;e++){
-      const h=evaluate5([cards[a],cards[b],cards[c],cards[d],cards[e]]);
-      if(!best||cmpHands(h,best)>0)best=h;}return best;}
-function cmpHands(a,b){if(a.rank!==b.rank)return a.rank-b.rank;
-  for(let i=0;i<Math.max(a.tb.length,b.tb.length);i++){
-    const av=a.tb[i]||0,bv=b.tb[i]||0;if(av!==bv)return av-bv;}return 0;}
-function showPokerMsg(t,c){const m=$('pokerMsg');m.textContent=t;m.className='msg '+(c||'');}
-function getStack(p){return p.isHuman?S.balance:p.stack;}
-function deductStack(p,a){if(p.isHuman)S.balance-=a;else p.stack-=a;}
-function addStack(p,a){if(p.isHuman)S.balance+=a;else p.stack+=a;}
-function renderPoker(){
-  const P=S.poker;
-  let ch='';for(let i=0;i<5;i++)ch+=P.community[i]?cardHTML(P.community[i]):'<div class="card empty"></div>';
-  $('communityCards').innerHTML=ch;
-  let aiHTML='';
-  for(let i=1;i<P.players.length;i++){
-    const p=P.players[i];const hide=!P.revealAI||p.folded||p.hole.length===0;
-    aiHTML+=`<div class="poker-seat"><div class="seat-name">${p.name}<span class="seat-bet">${p.bet>0?p.bet+COIN:(p.folded?'FOLD':'')}</span></div><div class="poker-cards">${p.hole.map(c=>cardHTML(c,hide)).join('')}</div></div>`;
+  function updateBet(){
+    betEl.textContent = BET_STEPS[state.betIndex];
+    betEl.animate([{ transform:'scale(1.35)' }, { transform:'scale(1)' }], { duration:180, easing:'ease-out' });
   }
-  $('aiSeats').innerHTML=aiHTML;
-  const p0=P.players[0];
-  $('cards0').innerHTML=p0.hole.map(c=>cardHTML(c,false)).join('');
-  $('bet0').innerHTML=p0.bet>0?p0.bet+COIN:(p0.folded?'FOLD':'');
-  $('pokerPot').innerHTML=`<b>${P.pot}</b>${COIN}`;
-  $('pokerLog').innerHTML=P.log.slice(-8).map(l=>{
-    const cls=l.includes('выигрывает')?'log-win':(l.includes('ВЫ')?'log-human':'');
-    return `<div class="${cls}">${l}</div>`;}).join('');
-  document.querySelectorAll('[data-poker-bots]').forEach(b=>{
-    b.classList.toggle('active',parseInt(b.dataset.pokerBots)===P.players.length-1);
-    b.disabled=P.phase!=='idle'&&P.phase!=='complete';});
-}
-function firstToAct(street){const P=S.poker,n=P.players.length;
-  const start=street==='preflop'?(P.dealerIndex+3)%n:(P.dealerIndex+1)%n;
-  for(let i=0;i<n;i++){const idx=(start+i)%n;if(!P.players[idx].folded)return idx;}return -1;}
-function getNextActor(fromIdx){const P=S.poker,n=P.players.length;
-  for(let i=1;i<=n;i++){const idx=(fromIdx+i)%n,p=P.players[idx];
-    if(p.folded||p.allIn)continue;if(p.bet<P.currentBet||!p.hasActed)return idx;}return -1;}
-function postBlind(idx,amount){const P=S.poker,p=P.players[idx];
-  const actual=Math.min(amount,getStack(p));
-  deductStack(p,actual);p.bet+=actual;P.pot+=actual;
-  P.currentBet=Math.max(P.currentBet,p.bet);P.log.push(`${p.name} блайнд ${actual}`);}
-function startPokerHand(){
-  const P=S.poker;if(P.phase!=='idle'&&P.phase!=='complete')return;
-  if(S.balance<P.bigBlind){showPokerMsg('❌ Мало фишек','error');return;}
-  P.phase='preflop';P.deck=newDeck();P.community=[];P.pot=0;P.currentBet=0;
-  P.minRaise=P.bigBlind;P.log=[];P.revealAI=false;P.waitingForHuman=false;
-  for(const p of P.players){p.hole=[];p.bet=0;p.folded=false;p.hasActed=false;p.allIn=false;p.handResult=null;
-    if(!p.isHuman&&p.stack<P.bigBlind*2)p.stack=10000;}
-  P.dealerIndex=(P.dealerIndex+1)%P.players.length;
-  for(let i=0;i<2;i++)for(const p of P.players)p.hole.push(P.deck.pop());
-  postBlind((P.dealerIndex+1)%P.players.length,P.smallBlind);
-  postBlind((P.dealerIndex+2)%P.players.length,P.bigBlind);
-  P.activePlayer=firstToAct('preflop');
-  renderPoker();updatePokerUI();$('dealPokerBtn').style.display='none';showPokerMsg('');
-  setTimeout(processPokerAction,600);
-}
-function processPokerAction(){
-  const P=S.poker;if(P.phase==='complete'||P.phase==='showdown')return;
-  const active=P.players.filter(p=>!p.folded);
-  if(active.length===1){endPokerHand(active[0],'Все спасовали');return;}
-  if(active.every(p=>p.allIn)){while(P.community.length<5)P.community.push(P.deck.pop());renderPoker();setTimeout(showdown,800);return;}
-  const actComplete=active.every(p=>p.hasActed&&p.bet===P.currentBet);
-  if(actComplete){advanceStreet();return;}
-  const next=getNextActor(P.activePlayer);if(next===-1){advanceStreet();return;}
-  P.activePlayer=next;const p=P.players[next];
-  if(p.folded||p.allIn){setTimeout(processPokerAction,100);return;}
-  if(p.isHuman){P.waitingForHuman=true;updatePokerUI();
-    const toCall=P.currentBet-p.bet;
-    if(toCall>S.balance){showPokerMsg(`Не хватает (нужно ${toCall})`,'error');$('callBtn').disabled=true;$('raiseBtn').disabled=true;$('foldBtn').disabled=false;}
-    else{$('callBtn').textContent=toCall===0?'CHECK':`CALL ${toCall}`;$('callBtn').disabled=false;
-      $('raiseBtn').textContent=`RAISE ${P.minRaise}`;
-      $('raiseBtn').disabled=S.balance<toCall+P.minRaise;$('foldBtn').disabled=false;}
-    renderPoker();
-  }else{setTimeout(()=>aiPokerAct(next),700);}
-}
-function aiPokerAct(idx){
-  const P=S.poker,p=P.players[idx];const toCall=P.currentBet-p.bet;
-  const strength=aiStrength(p);const potOdds=P.pot>0?toCall/(P.pot+toCall):0;
-  let action='fold',amount=0;
-  if(toCall===0){if(strength>0.55&&Math.random()<0.7){action='raise';amount=Math.min(20,p.stack);}else{action='check';}}
-  else{if(strength>0.7){if(Math.random()<0.45&&p.stack>P.currentBet+20){action='raise';amount=Math.min(20,p.stack);}else{action='call';}}
-    else if(strength>Math.max(0.3,potOdds+0.1)){action='call';}else{action='fold';}}
-  applyPokerAction(idx,action,amount);
-}
-function aiStrength(p){
-  if(S.poker.community.length===0){const[c1,c2]=p.hole;const v1=VMAP[c1.v],v2=VMAP[c2.v];
-    if(v1===v2)return 0.55+(v1-2)/40;if(v1>=12&&v2>=12)return 0.55;
-    if(v1>=13||v2>=13)return 0.38;if(c1.s===c2.s)return 0.32;return 0.18;}
-  const res=evaluate7([...p.hole,...S.poker.community]);
-  const map={0:0.1,1:0.3,2:0.5,3:0.65,4:0.75,5:0.8,6:0.9,7:0.95,8:0.98,9:1.0};
-  return map[res.rank]||0.1;
-}
-function applyPokerAction(idx,action,amount){
-  const P=S.poker,p=P.players[idx],stack=getStack(p);
-  if(action==='fold'){p.folded=true;P.log.push(`${p.name} пас`);}
-  else if(action==='check'){P.log.push(`${p.name} чек`);}
-  else if(action==='call'){const tc=Math.min(P.currentBet-p.bet,stack);deductStack(p,tc);p.bet+=tc;P.pot+=tc;if(tc===stack)p.allIn=true;P.log.push(`${p.name} колл ${tc}`);}
-  else if(action==='raise'){const raiseTo=P.currentBet+amount;const toAdd=Math.min(raiseTo-p.bet,stack);
-    deductStack(p,toAdd);p.bet+=toAdd;P.pot+=toAdd;P.currentBet=p.bet;P.minRaise=Math.max(P.minRaise,amount);
-    for(const o of P.players){if(o!==p&&!o.folded)o.hasActed=false;}
-    if(toAdd===stack)p.allIn=true;P.log.push(`${p.name} рейз ${p.bet}`);}
-  p.hasActed=true;renderPoker();updatePokerUI();
-  const active=P.players.filter(pl=>!pl.folded);
-  if(active.length===1){setTimeout(()=>endPokerHand(active[0],'Все спасовали'),400);return;}
-  setTimeout(processPokerAction,400);
-}
-function advanceStreet(){
-  const P=S.poker;const active=P.players.filter(p=>!p.folded);
-  if(active.length===1){endPokerHand(active[0],'Все спасовали');return;}
-  for(const p of P.players){p.bet=0;p.hasActed=false;}
-  P.currentBet=0;P.minRaise=P.bigBlind;
-  if(P.phase==='preflop'){P.phase='flop';P.community.push(P.deck.pop(),P.deck.pop(),P.deck.pop());}
-  else if(P.phase==='flop'){P.phase='turn';P.community.push(P.deck.pop());}
-  else if(P.phase==='turn'){P.phase='river';P.community.push(P.deck.pop());}
-  else if(P.phase==='river'){showdown();return;}
-  if(active.every(p=>p.allIn)){while(P.community.length<5)P.community.push(P.deck.pop());renderPoker();setTimeout(showdown,800);return;}
-  P.activePlayer=firstToAct(P.phase);P.waitingForHuman=false;
-  renderPoker();updatePokerUI();$('pokerActionBtns').classList.add('hidden');showPokerMsg('');
-  setTimeout(processPokerAction,600);
-}
-function showdown(){
-  const P=S.poker;P.phase='showdown';P.revealAI=true;P.waitingForHuman=false;
-  $('pokerActionBtns').classList.add('hidden');
-  const active=P.players.filter(p=>!p.folded);
-  let best=null,winners=[];
-  for(const p of active){const res=evaluate7([...p.hole,...P.community]);p.handResult=res;
-    if(!best||cmpHands(res,best)>0){best=res;winners=[p];}
-    else if(cmpHands(res,best)===0)winners.push(p);}
-  const share=Math.floor(P.pot/winners.length);const leftover=P.pot-share*winners.length;
-  for(let i=0;i<winners.length;i++)addStack(winners[i],share+(i===0?leftover:0));
-  const names=winners.map(w=>`${w.name} (${w.handResult.name})`).join(' и ');
-  const msg=`${names} выигрывают ${P.pot}${COIN}`;
-  P.log.push(msg);showPokerMsg(msg,'win');
-  if(winners.some(w=>w.isHuman)){winSound(2);confetti(60);S.poker.wins++;
-    if(S.poker.wins===1)unlockAch('pokerFirst');if(S.poker.wins>=10)unlockAch('pokerMaster');}
-  renderPoker();updatePokerUI();
-  setTimeout(()=>{P.phase='complete';$('dealPokerBtn').style.display='block';save();updateUI();},2500);
-}
-function endPokerHand(winner,reason){
-  const P=S.poker;P.phase='showdown';P.revealAI=true;P.waitingForHuman=false;
-  $('pokerActionBtns').classList.add('hidden');
-  addStack(winner,P.pot);
-  const msg=`${winner.name} выигрывает ${P.pot}${COIN} (${reason})`;
-  P.log.push(msg);showPokerMsg(msg,'win');
-  if(winner.isHuman){winSound(2);confetti(40);S.poker.wins++;
-    if(S.poker.wins===1)unlockAch('pokerFirst');if(S.poker.wins>=10)unlockAch('pokerMaster');}
-  renderPoker();updatePokerUI();
-  setTimeout(()=>{P.phase='complete';$('dealPokerBtn').style.display='block';save();updateUI();},1800);
-}
-function updatePokerUI(){
-  const P=S.poker;
-  const show=P.waitingForHuman&&P.phase!=='complete'&&P.phase!=='showdown'&&P.phase!=='idle';
-  $('pokerActionBtns').classList.toggle('hidden',!show);
-  $('dealPokerBtn').style.display=(P.phase==='idle'||P.phase==='complete')?'block':'none';
-}
 
-// ===== DURAK =====
-function buildDurakDeck(){
-  const d=[];
-  for(const s of DURAK_SUITS)for(const r of DURAK_RANKS)d.push({s,r,v:DURAK_VALS[r]});
-  for(let i=d.length-1;i>0;i--){const j=rnd(i+1);[d[i],d[j]]=[d[j],d[i]];}
-  return d;
-}
-function durakCardHTML(c,idx,clickable){
-  const red=c.s==='♥'||c.s==='♦';
-  const cls=`${red?'red':''} ${clickable?'clickable':''} ${c.s===S.durak.trump?'trump':''}`;
-  return `<div class="card ${cls}"${idx!==undefined?` data-durak="${idx}"`:''}>${c.r}${c.s}</div>`;
-}
-function canBeat(attack,defend,trump){
-  if(defend.s===attack.s)return defend.v>attack.v;
-  if(defend.s===trump)return true;
-  return false;
-}
-function durakDraw(){
-  const D=S.durak;
-  while(D.playerHand.length<6&&D.deck.length>0)D.playerHand.push(D.deck.pop());
-  while(D.botHand.length<6&&D.deck.length>0)D.botHand.push(D.deck.pop());
-}
-function startDurak(){
-  const D=S.durak;
-  D.deck=buildDurakDeck();
-  D.trump=D.deck[0].s;
-  D.trumpCard=D.deck.shift();
-  D.playerHand=D.deck.splice(0,6);
-  D.botHand=D.deck.splice(0,6);
-  D.table=[];
-  D.phase='play';
-  D.winner=null;
-  $('durakStartBtn').style.display='none';
-  $('durakMsg').textContent='';$('durakMsg').className='msg';
-  renderDurak();
-}
-function renderDurak(){
-  const D=S.durak;
-  $('durakTrump').textContent=D.trump||'—';
-  $('durakDeckCount').textContent=D.deck.length;
-  $('durakScore').textContent=`${D.playerWins}:${D.botWins}`;
-  $('durakBotCount').textContent=D.botHand.length;
-  $('durakPlayerCount').textContent=D.playerHand.length;
-  $('durakBotHand').innerHTML=D.botHand.map(c=>`<div class="card ${c.s==='♥'||c.s==='♦'?'red':''} hidden">?</div>`).join('');
-  $('durakPlayerHand').innerHTML=D.playerHand.map((c,i)=>durakCardHTML(c,i,true)).join('');
-  if(D.table.length===0){
-    $('durakTable').innerHTML='<div class="durak-empty">Стол пуст — выбери карту в руке для атаки</div>';
-  }else{
-    $('durakTable').innerHTML=D.table.map(pair=>{
-      return `<div class="durak-table-pair">${durakCardHTML(pair.attack)}${pair.defend?durakCardHTML(pair.defend):'<div class="card empty"></div>'}</div>`;
-    }).join('');
+  function updateFreeSpinsUI(){
+    if (freeSpinsLeft > 0){ fsBadge.hidden = false; fsCount.textContent = freeSpinsLeft; }
+    else fsBadge.hidden = true;
   }
-  $('durakPlayerHand').querySelectorAll('.card[data-durak]').forEach(el=>{
-    el.onclick=()=>durakAttack(parseInt(el.dataset.durak));
+
+  function updateControls(){
+    const bet = BET_STEPS[state.betIndex];
+    const canSpin = !spinning && (state.balance >= bet || freeSpinsLeft > 0);
+    spinBtn.disabled  = !canSpin;
+    betMinus.disabled = spinning || state.betIndex === 0;
+    betPlus.disabled  = spinning || state.betIndex === BET_STEPS.length - 1;
+    maxBtn.disabled   = spinning;
+  }
+
+  function shake(el){
+    el.animate([
+      { transform:'translateX(0)' }, { transform:'translateX(-6px)' },
+      { transform:'translateX(6px)' }, { transform:'translateX(-3px)' },
+      { transform:'translateX(0)' }
+    ], { duration:320, easing:'ease-in-out' });
+  }
+
+  /* ============================================================
+     ЛИНИЯ ВЫИГРЫША
+     ============================================================ */
+  const WINLINE_COLORS = ['#ffd35c', '#5ac8fa', '#ff9dff', '#7ae582', '#ff9f1c'];
+
+  function clearWinLines(){
+    if (winLineTimeout){ clearTimeout(winLineTimeout); winLineTimeout = null; }
+    winLineSvg.classList.remove('show');
+    winLineSvg.innerHTML = '';
+  }
+
+  function showWinLines(winningLines){
+    clearWinLines();
+    if (!winningLines || !winningLines.length) return;
+
+    const svgRect = winLineSvg.getBoundingClientRect();
+    winLineSvg.setAttribute('viewBox', `0 0 ${svgRect.width} ${svgRect.height}`);
+    winLineSvg.setAttribute('preserveAspectRatio', 'none');
+
+    winningLines.forEach((wl, idx) => {
+      const color = WINLINE_COLORS[idx % WINLINE_COLORS.length];
+      const points = wl.cells.map(c => {
+        const cell = reels[c.x].cells[START_IDX - 1 + c.y];
+        const r = cell.getBoundingClientRect();
+        return { x: r.left + r.width / 2 - svgRect.left, y: r.top + r.height / 2 - svgRect.top };
+      });
+
+      const polyline = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+      polyline.setAttribute('points', points.map(p => `${p.x},${p.y}`).join(' '));
+      polyline.setAttribute('fill', 'none');
+      polyline.setAttribute('stroke', color);
+      polyline.setAttribute('stroke-width', '5');
+      polyline.setAttribute('stroke-linecap', 'round');
+      polyline.setAttribute('stroke-linejoin', 'round');
+      polyline.style.filter = `drop-shadow(0 0 8px ${color}) drop-shadow(0 0 16px ${color})`;
+      winLineSvg.appendChild(polyline);
+
+      const len = polyline.getTotalLength();
+      polyline.style.strokeDasharray = len + ' ' + len;
+      polyline.style.strokeDashoffset = len;
+      polyline.style.opacity = '0';
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          polyline.style.transition = 'stroke-dashoffset 0.45s cubic-bezier(.2,.9,.3,1), opacity 0.2s ease';
+          polyline.style.opacity = '1';
+          polyline.style.strokeDashoffset = '0';
+        });
+      });
+    });
+
+    winLineSvg.classList.add('show');
+    winLineTimeout = setTimeout(() => {
+      winLineSvg.classList.remove('show');
+      winLineTimeout = setTimeout(() => { winLineSvg.innerHTML = ''; winLineTimeout = null; }, 350);
+    }, 1800);
+  }
+
+  /* ============================================================
+     КОНФЕТТИ + МОНЕТЫ
+     ============================================================ */
+  const fx  = document.getElementById('fx');
+  const ctx = fx.getContext('2d');
+  let parts = [], rafId = null;
+
+  function sizeFx(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    fx.width  = Math.floor(innerWidth * dpr);
+    fx.height = Math.floor(innerHeight * dpr);
+    fx.style.width  = innerWidth + 'px';
+    fx.style.height = innerHeight + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  sizeFx();
+  window.addEventListener('resize', sizeFx);
+
+  function burst(x, y, count, colors){
+    for (let i = 0; i < count; i++){
+      const a = Math.random() * Math.PI * 2;
+      const sp = 3 + Math.random() * 10;
+      parts.push({
+        x, y,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp - 3.5,
+        g: 0.24 + Math.random() * 0.16,
+        size: 4 + Math.random() * 7,
+        color: colors[(Math.random() * colors.length) | 0],
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.35,
+        life: 1,
+        decay: 0.007 + Math.random() * 0.011
+      });
+    }
+    if (!rafId) rafId = requestAnimationFrame(loopFx);
+  }
+
+  /* Монеты — падают сверху, крутятся, с цифрой 7 */
+  function coinShower(count){
+    for (let i = 0; i < count; i++){
+      parts.push({
+        x: Math.random() * innerWidth,
+        y: -30 - Math.random() * 250,
+        vx: (Math.random() - 0.5) * 3,
+        vy: 3 + Math.random() * 4,
+        g: 0.12,
+        size: 16 + Math.random() * 12,
+        color: ['#ffd35c', '#ffb300', '#ff9f1c', '#ffc93c'][(Math.random() * 4) | 0],
+        isCoin: true,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - 0.5) * 0.3,
+        life: 1,
+        decay: 0.003
+      });
+    }
+    if (!rafId) rafId = requestAnimationFrame(loopFx);
+  }
+
+  function loopFx(){
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (let i = parts.length - 1; i >= 0; i--){
+      const p = parts[i];
+      p.vy += p.g; p.vx *= 0.992;
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= p.decay;
+      if (p.life <= 0 || p.y > innerHeight + 60){ parts.splice(i, 1); continue; }
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      if (p.isCoin){
+        const r = p.size / 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(122, 74, 0, 0.75)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.65, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.5)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(74, 47, 0, 0.9)';
+        ctx.font = 'bold ' + (p.size * 0.55) + 'px Arial Black, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('7', 0, 0);
+      } else {
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size * 0.62);
+      }
+      ctx.restore();
+    }
+    if (parts.length) rafId = requestAnimationFrame(loopFx);
+    else { rafId = null; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+
+  /* Тряска автомата */
+  function screenShake(tier){
+    const cfg = { big: {i:8, d:400}, mega: {i:14, d:500}, jackpot: {i:22, d:700} }[tier];
+    if (!cfg) return;
+    const i = cfg.i;
+    machine.animate([
+      { transform: 'translate(0, 0)' },
+      { transform: `translate(${i}px, ${-i}px)` },
+      { transform: `translate(${-i}px, ${i}px)` },
+      { transform: `translate(${i * 0.7}px, ${i * 0.5}px)` },
+      { transform: `translate(${-i * 0.5}px, ${-i * 0.5}px)` },
+      { transform: 'translate(0, 0)' }
+    ], { duration: cfg.d, easing: 'ease-out' });
+  }
+
+  /* Конфетти + монеты + несколько волн */
+  function celebrate(tier, win, bet){
+    const r = machine.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    const colors = ['#ffd35c','#ff9f1c','#ff4d6d','#7ae582','#5ac8fa','#c77dff','#ffffff'];
+
+    const cfg = {
+      mini:    { bursts: [30],              coins: 0 },
+      medium:  { bursts: [50, 40],          coins: 0 },
+      big:     { bursts: [80, 50],          coins: 30 },
+      mega:    { bursts: [120, 80, 60],     coins: 60 },
+      jackpot: { bursts: [160, 120, 100, 80], coins: 100 }
+    }[tier] || { bursts: [30], coins: 0 };
+
+    cfg.bursts.forEach((count, i) => {
+      setTimeout(() => burst(cx, cy, count, colors), i * 200);
+    });
+    if (cfg.coins > 0) coinShower(cfg.coins);
+  }
+
+  /* ============================================================
+     WIN OVERLAY (MEDIUM+)
+     ============================================================ */
+  function animateAmount(el, target, duration = 800){
+    const t0 = performance.now();
+    function frame(t){
+      const p = Math.min(1, (t - t0) / duration);
+      const e = 1 - Math.pow(1 - p, 3);
+      el.textContent = '+' + Math.round(target * e);
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function showWinOverlay(tier, amount){
+    const config = {
+      medium:  { label: 'MEDIUM WIN', cls: 'medium',  dur: 1800 },
+      big:     { label: 'BIG WIN',    cls: 'big',     dur: 2200 },
+      mega:    { label: 'MEGA WIN',   cls: 'mega',    dur: 2800 },
+      jackpot: { label: 'JACKPOT!',   cls: 'jackpot', dur: 3500 }
+    };
+    const cfg = config[tier];
+    if (!cfg) return;
+
+    winOverlayLabel.textContent = cfg.label;
+    winOverlayLabel.className = 'win-overlay-label ' + cfg.cls;
+    winOverlayFlash.className = 'win-overlay-flash ' + cfg.cls;
+
+    winOverlay.classList.remove('show');
+    void winOverlay.offsetWidth;
+    winOverlay.classList.add('show');
+
+    animateAmount(winOverlayAmount, amount);
+
+    clearTimeout(winOverlay._hideTimer);
+    winOverlay._hideTimer = setTimeout(() => {
+      winOverlay.classList.remove('show');
+    }, cfg.dur);
+  }
+
+  /* ============================================================
+     ПОСТРОЕНИЕ ИНТЕРФЕЙСА
+     ============================================================ */
+  function buildReels(){
+    for (let i = 0; i < REEL_COUNT; i++){
+      const reel = document.createElement('div');
+      reel.className = 'reel';
+      const strip = document.createElement('div');
+      strip.className = 'strip';
+      const cells = [];
+      for (let j = 0; j < STRIP_LEN; j++){
+        const c = document.createElement('div');
+        c.className = 'cell';
+        const sym = pickWeighted();
+        c._sym = sym;
+        c.innerHTML = symSvg(sym);
+        strip.appendChild(c);
+        cells.push(c);
+      }
+      reel.appendChild(strip);
+      reelsEl.appendChild(reel);
+      strip.style.transition = 'none';
+      reels.push({ el: reel, strip, cells, idx: START_IDX });
+    }
+  }
+
+  function buildBulbs(){
+    for (let i = 0; i < 16; i++){
+      const b = document.createElement('span');
+      b.style.setProperty('--i', i);
+      bulbsEl.appendChild(b);
+    }
+  }
+
+  function buildPaytable(){
+    const table = document.getElementById('ptTable');
+    let html = '<tr><th></th><th>5</th><th>4</th><th>3</th></tr>';
+    SYMBOLS.forEach(s => {
+      html += '<tr>' +
+        '<td class="sym">' + symSvg(s, 28) + '</td>' +
+        '<td class="pay">' + s.pay + '</td>' +
+        '<td class="pay muted">' + Math.round(s.pay * 0.4) + '</td>' +
+        '<td class="pay muted">' + Math.round(s.pay * 0.1) + '</td>' +
+        '</tr>';
+    });
+    html += '<tr class="wild-row">' +
+      '<td class="sym">' + symSvg(WILD_SYM, 28) + '</td>' +
+      '<td class="pay" colspan="3">Wild — заменяет любой символ</td></tr>';
+    html += '<tr class="wild-row">' +
+      '<td class="sym">' + symSvg(SCATTER_SYM, 28) + '</td>' +
+      '<td class="pay" colspan="3">3+ → бесплатные вращения ×1.5</td></tr>';
+    table.innerHTML = html;
+  }
+
+  function updateCellSizes(){
+    const first = reelsEl.querySelector('.reel');
+    if (first) CELL = first.getBoundingClientRect().width;
+    reels.forEach(d => {
+      d.strip.style.transition = 'none';
+      d.strip.style.transform = 'translateY(' + (1 - d.idx) * CELL + 'px)';
+    });
+  }
+
+  /* ============================================================
+     ОЦЕНКА ВЫИГРЫША
+     ============================================================ */
+  function evaluate(results, perLineBet, isFreeSpin){
+    let totalWin = 0;
+    const winningCells = [];
+    const winningLines = [];
+    let scatterCount = 0;
+    let jackpotWon = false;
+
+    for (let x = 0; x < REEL_COUNT; x++){
+      for (let y = 0; y < ROWS; y++){
+        if (results[x][y].id === 'scatter') scatterCount++;
+      }
+    }
+
+    for (const line of PAYLINES){
+      const syms = [];
+      for (let x = 0; x < REEL_COUNT; x++) syms.push(results[x][line[x]]);
+
+      let matchSym = syms[0];
+      let matchLen = 1;
+
+      for (let i = 1; i < REEL_COUNT; i++){
+        const s = syms[i];
+        if (s.id === 'scatter') break;
+        if (s.id === 'wild' || matchSym.id === 'wild'){
+          matchLen++;
+          if (matchSym.id === 'wild' && s.id !== 'wild') matchSym = s;
+        } else if (s.id === matchSym.id){
+          matchLen++;
+        } else {
+          break;
+        }
+      }
+
+      if (matchLen >= 3){
+        let paySym = matchSym;
+        if (matchSym.id === 'wild'){
+          paySym = SYMBOLS.find(s => s.id === 'seven');
+          jackpotWon = true;
+        }
+        const mult = matchLen === 5 ? 1 : (matchLen === 4 ? 0.4 : 0.1);
+        let win = paySym.pay * mult * perLineBet;
+        if (matchLen === 5 && paySym.id === 'seven') jackpotWon = true;
+        totalWin += win;
+
+        const lineCells = [];
+        for (let i = 0; i < matchLen; i++){
+          const c = { x: i, y: line[i] };
+          winningCells.push(c);
+          lineCells.push(c);
+        }
+        winningLines.push({ cells: lineCells, win });
+      }
+    }
+
+    if (isFreeSpin) totalWin *= FS_MULT;
+    if (jackpotWon) totalWin += state.jackpot;
+
+    return { totalWin, winningCells, winningLines, scatterCount, jackpotWon };
+  }
+
+  function getFreeSpins(scatterCount){
+    if (scatterCount >= 5) return 20;
+    if (scatterCount === 4) return 15;
+    if (scatterCount === 3) return 10;
+    return 0;
+  }
+
+  /* ============================================================
+     ОДИН СПИН
+     ============================================================ */
+  async function oneSpin(isFreeSpin){
+    const bet = BET_STEPS[state.betIndex];
+    const perLineBet = bet / PAYLINES.length;
+
+    if (!isFreeSpin){
+      state.balance -= bet;
+      state.totalBet += bet;
+      state.spins++;
+      state.jackpot += bet * 0.02;
+      setBalance(state.balance);
+      updateJackpot();
+      save();
+    }
+
+    const results = [];
+    for (let x = 0; x < REEL_COUNT; x++){
+      const col = [];
+      for (let y = 0; y < ROWS; y++) col.push(pickWeighted());
+      results.push(col);
+    }
+
+    const durations = state.turbo
+      ? [500, 650, 800, 950, 1100]
+      : [1100, 1350, 1600, 1850, 2100];
+
+    const travel = 30 + Math.floor(Math.random() * 11);
+
+    reels.forEach((d, i) => {
+      d.cells.forEach(c => { c.classList.remove('win'); });
+
+      const target = d.idx + travel;
+      setCellSym(d.cells[target - 1], results[i][0]);
+      setCellSym(d.cells[target],     results[i][1]);
+      setCellSym(d.cells[target + 1], results[i][2]);
+
+      d.strip.style.transition = 'transform ' + durations[i] + 'ms cubic-bezier(.22,1,.36,1)';
+      d.strip.style.transform  = 'translateY(' + (1 - target) * CELL + 'px)';
+      d.idx = target;
+
+      setTimeout(() => soundReelStop(), durations[i]);
+    });
+
+    soundSpin();
+    await wait(durations[REEL_COUNT - 1] + 120);
+
+    reels.forEach((d, i) => {
+      d.strip.style.transition = 'none';
+      d.strip.style.transform  = 'translateY(' + (1 - START_IDX) * CELL + 'px)';
+      d.idx = START_IDX;
+
+      setCellSym(d.cells[START_IDX - 1], results[i][0]);
+      setCellSym(d.cells[START_IDX],     results[i][1]);
+      setCellSym(d.cells[START_IDX + 1], results[i][2]);
+
+      void d.strip.offsetHeight;
+    });
+
+    const ev = evaluate(results, perLineBet, isFreeSpin);
+
+    ev.winningCells.forEach(w => {
+      const idx = START_IDX - 1 + w.y;
+      const cell = reels[w.x].cells[idx];
+      if (cell) cell.classList.add('win');
+    });
+
+    if (ev.totalWin > 0){
+      state.balance += ev.totalWin;
+      state.totalWin += ev.totalWin;
+      if (ev.totalWin > state.maxWin) state.maxWin = ev.totalWin;
+      if (ev.jackpotWon) state.jackpot = 1000;
+
+      setBalance(state.balance);
+      updateStats();
+      updateJackpot();
+      save();
+
+      /* === Определяем тир === */
+      const mult = ev.totalWin / bet;
+      let tier;
+      if (mult >= 100) tier = 'jackpot';
+      else if (mult >= 30) tier = 'mega';
+      else if (mult >= 10) tier = 'big';
+      else if (mult >= 3) tier = 'medium';
+      else tier = 'mini';
+
+      /* === Баннер === */
+      banner.textContent = 'ВЫИГРЫШ  +' + Math.round(ev.totalWin);
+      banner.classList.remove('dim', 'big', 'mega', 'jackpot');
+      if (tier === 'jackpot') banner.classList.add('jackpot');
+      else if (tier === 'mega') banner.classList.add('mega');
+      else if (tier === 'big') banner.classList.add('big');
+      banner.classList.add('show');
+
+      /* === Overlay для medium+ === */
+      if (tier !== 'mini'){
+        showWinOverlay(tier, ev.totalWin);
+      }
+
+      /* === Тряска для big+ === */
+      if (tier === 'big' || tier === 'mega' || tier === 'jackpot'){
+        screenShake(tier);
+      }
+
+      /* === Звук по тиру === */
+      if (tier === 'jackpot'){ soundJackpot(); vibrate([15, 50, 15, 50, 30, 50, 15]); }
+      else if (tier === 'mega'){ soundMega(); vibrate([15, 50, 15, 50, 30]); }
+      else if (tier === 'big'){ soundBig(); vibrate([15, 30, 15]); }
+      else { soundWin(); vibrate(20); }
+
+      showWinLines(ev.winningLines);
+      celebrate(tier, ev.totalWin, bet);
+    } else {
+      banner.textContent = 'Нет совпадений';
+      banner.classList.remove('big', 'mega', 'jackpot');
+      banner.classList.add('show', 'dim');
+      if (loseTimer) clearTimeout(loseTimer);
+      loseTimer = setTimeout(() => {
+        banner.classList.remove('show', 'dim');
+        loseTimer = null;
+      }, 850);
+    }
+
+    return { ev, bet };
+  }
+
+  /* ============================================================
+     ОСНОВНОЙ ЦИКЛ
+     ============================================================ */
+  async function doSpin(){
+    if (spinning) return;
+    const bet = BET_STEPS[state.betIndex];
+    if (state.balance < bet && freeSpinsLeft === 0){
+      shake(document.querySelector('.balance-box'));
+      return;
+    }
+
+    initAudio();
+    soundClick();
+
+    spinning = true;
+    updateControls();
+    clearWinLines();
+
+    if (loseTimer){ clearTimeout(loseTimer); loseTimer = null; }
+    banner.classList.remove('show', 'big', 'mega', 'jackpot', 'dim');
+    banner.textContent = '';
+
+    const r = await oneSpin(false);
+
+    if (r.ev.scatterCount >= 3 && freeSpinsLeft === 0){
+      freeSpinsLeft = getFreeSpins(r.ev.scatterCount);
+      soundScatter();
+      banner.textContent = 'FREE SPINS  ×' + freeSpinsLeft;
+      banner.classList.add('show', 'big');
+      updateFreeSpinsUI();
+      await wait(1600);
+    }
+
+    while (freeSpinsLeft > 0){
+      freeSpinsLeft--;
+      updateFreeSpinsUI();
+      await wait(300);
+      clearWinLines();
+      const fr = await oneSpin(true);
+      if (fr.ev.scatterCount >= 3){
+        const extra = getFreeSpins(fr.ev.scatterCount);
+        freeSpinsLeft += extra;
+        soundScatter();
+        banner.textContent = 'FREE SPINS  +' + extra;
+        banner.classList.add('show', 'big');
+        updateFreeSpinsUI();
+        await wait(1400);
+      }
+    }
+
+    spinning = false;
+    updateControls();
+
+    if (autoplayLeft > 0){
+      if (state.balance >= BET_STEPS[state.betIndex]){
+        autoplayLeft--;
+        updateAutoButtons();
+        setTimeout(doSpin, 450);
+      } else {
+        autoplayLeft = 0;
+        updateAutoButtons();
+      }
+    }
+  }
+
+  /* ============================================================
+     АВТОПЛЕЙ
+     ============================================================ */
+  function updateAutoButtons(){
+    auto10Btn.classList.toggle('active', autoplayLeft > 0);
+    auto25Btn.classList.toggle('active', autoplayLeft > 0);
+    auto10Btn.textContent = autoplayLeft > 0 ? 'STOP (' + autoplayLeft + ')' : 'AUTO ×10';
+    auto25Btn.textContent = autoplayLeft > 0 ? 'STOP (' + autoplayLeft + ')' : 'AUTO ×25';
+  }
+
+  auto10Btn.addEventListener('click', () => {
+    if (spinning) return;
+    if (autoplayLeft > 0){ autoplayLeft = 0; updateAutoButtons(); return; }
+    if (state.balance < BET_STEPS[state.betIndex]) return;
+    autoplayLeft = 10; updateAutoButtons(); doSpin();
   });
-}
-function durakAttack(idx){
-  const D=S.durak;
-  if(D.phase!=='play')return;
-  const attack=D.playerHand[idx];
-  if(!attack)return;
-  let defIdx=-1;
-  for(let i=0;i<D.botHand.length;i++){
-    if(canBeat(attack,D.botHand[i],D.trump)){defIdx=i;break;}
-  }
-  D.playerHand.splice(idx,1);
-  if(defIdx===-1){
-    D.botHand.push(attack);
-    $('durakMsg').textContent='🤖 Бот берёт карту';$('durakMsg').className='msg lose';
-    durakDraw();
-    renderDurak();
-    checkDurakWin();
-    return;
-  }
-  const defend=D.botHand.splice(defIdx,1)[0];
-  D.table.push({attack,defend});
-  $('durakMsg').textContent=`🤖 Бот отбился: ${defend.r}${defend.s}`;$('durakMsg').className='msg info';
-  durakDraw();
-  renderDurak();
-  checkDurakWin();
-}
-function checkDurakWin(){
-  const D=S.durak;
-  if(D.playerHand.length===0&&D.deck.length===0){endDurak('player');return;}
-  if(D.botHand.length===0&&D.deck.length===0){endDurak('bot');return;}
-  if(D.playerHand.length===0||D.botHand.length===0){
-    // кто-то остался без карт и колода пуста
-    durakDraw();
-  }
-}
-function endDurak(winner){
-  const D=S.durak;
-  D.phase='over';D.winner=winner;
-  if(winner==='player'){
-    S.durak.playerWins++;unlockAch('durakWin');
-    if(S.durak.playerWins>=5)unlockAch('durakMaster');
-    $('durakMsg').textContent='🎉 ВЫ ВЫИГРАЛИ!';$('durakMsg').className='msg win';
-    winSound(2);confetti(60);
-  }else{
-    S.durak.botWins++;
-    $('durakMsg').textContent='😔 БОТ ВЫИГРАЛ';$('durakMsg').className='msg lose';
-    loseSound();
-  }
-  renderDurak();
-  $('durakStartBtn').style.display='block';
-  $('durakStartBtn').textContent='ИГРАТЬ СНОВА 🃏';
-  save();updateUI();
-}
 
-// ===== CRAPS =====
-function buildCrapsBoard(){
-  $('crapsBets').innerHTML=CRAPS_BETS.map(b=>
-    `<button class="craps-bet" data-craps-bet="${b.key}">${b.label}<br><span style="font-size:9px;color:#888">${b.payout}×</span></button>`
-  ).join('');
-  document.querySelectorAll('[data-craps-bet]').forEach(b=>{
-    b.onclick=()=>addCrapsBet(b.dataset.crapsBet);
+  auto25Btn.addEventListener('click', () => {
+    if (spinning) return;
+    if (autoplayLeft > 0){ autoplayLeft = 0; updateAutoButtons(); return; }
+    if (state.balance < BET_STEPS[state.betIndex]) return;
+    autoplayLeft = 25; updateAutoButtons(); doSpin();
   });
-}
-function addCrapsBet(key){
-  if(S.craps.spinning)return;
-  const chip=S.craps.chip;
-  if(S.balance<chip)return;
-  S.balance-=chip;
-  S.craps.bets[key]=(S.craps.bets[key]||0)+chip;
-  beep(500,0.05,'sine',0.05);
-  updateUI();
-}
-function updateCrapsUI(){
-  $('crapsTotal').textContent=Object.values(S.craps.bets).reduce((a,b)=>a+b,0);
-  document.querySelectorAll('[data-craps-bet]').forEach(el=>{
-    const k=el.dataset.crapsBet;
-    if(S.craps.bets[k]){el.classList.add('has-bet');el.dataset.betchip=S.craps.bets[k];}
-    else{el.classList.remove('has-bet');el.removeAttribute('data-betchip');}
+
+  /* ============================================================
+     НАСТРОЙКИ
+     ============================================================ */
+  settingsBtn.addEventListener('click', () => { settingsModal.hidden = false; });
+  settingsClose.addEventListener('click', () => { settingsModal.hidden = true; });
+  settingsModal.addEventListener('click', (e) => {
+    if (e.target === settingsModal) settingsModal.hidden = true;
   });
-  document.querySelectorAll('[data-craps-chip]').forEach(b=>b.classList.toggle('active',parseInt(b.dataset.crapsChip)===S.craps.chip));
-}
-function clearCrapsBets(){
-  if(S.craps.spinning)return;
-  let ref=0;
-  for(const v of Object.values(S.craps.bets))ref+=v;
-  S.balance+=ref;S.craps.bets={};updateUI();
-}
-async function rollCraps(){
-  if(S.craps.spinning)return;
-  const total=Object.values(S.craps.bets).reduce((a,b)=>a+b,0);
-  if(total===0){$('crapsMsg').textContent='⚠️ Сделайте ставку!';$('crapsMsg').className='msg error';return;}
-  S.craps.spinning=true;
-  $('rollCrapsBtn').disabled=true;
-  $('die1').classList.add('rolling');
-  $('die2').classList.add('rolling');
-  for(let i=0;i<10;i++){
-    $('die1').textContent=DICE[rnd(6)];
-    $('die2').textContent=DICE[rnd(6)];
-    beep(400+i*50,0.03,'square',0.03);
-    await sleep(80);
-  }
-  const d1=rnd(6)+1,d2=rnd(6)+1;
-  $('die1').textContent=DICE[d1-1];
-  $('die2').textContent=DICE[d2-1];
-  $('die1').classList.remove('rolling');
-  $('die2').classList.remove('rolling');
-  const sum=d1+d2;
-  $('crapsSum').textContent=`Сумма: ${sum}`;
-  let totalWin=0;
-  for(const[k,a]of Object.entries(S.craps.bets)){
-    const bet=CRAPS_BETS.find(b=>b.key===k);
-    if(bet&&bet.cond(sum))totalWin+=a*bet.payout;
-  }
-  if(total>=100)unlockAch('bigBettor');
-  S.craps.bets={};
-  if(totalWin>0){
-    S.balance+=totalWin;S.craps.wins++;
-    winSound(1);confetti(30);
-    $('crapsMsg').textContent=`🎉 +${totalWin} ${COIN}`;$('crapsMsg').className='msg win';
-    if(S.craps.wins===1)unlockAch('crapsWin');
-  }else{
-    loseSound();
-    $('crapsMsg').textContent='😔 Мимо';$('crapsMsg').className='msg lose';
-  }
-  S.craps.spinning=false;$('rollCrapsBtn').disabled=false;save();updateUI();
-}
 
-// ===== THEMES =====
-function cycleTheme(){
-  const order=['gold','neon','classic','newyear'];
-  const i=order.indexOf(S.theme);
-  S.theme=order[(i+1)%order.length];
-  document.body.className='theme-'+S.theme;
-  if(S.theme==='newyear')buildSnow();
-  save();
-  toast('Тема: '+(THEME_NAMES[S.theme]||S.theme),'🎨');
-}
+  soundToggle.addEventListener('click', () => {
+    state.soundOn = !state.soundOn;
+    soundToggle.textContent = state.soundOn ? '🔊 Звук вкл' : '🔇 Звук выкл';
+    soundToggle.classList.toggle('active', state.soundOn);
+    if (state.soundOn) initAudio();
+    save();
+  });
 
-// ===== MINIGAME (СУНДУКИ) =====
-function showMinigame(){
-  $('minigameModal').classList.remove('hidden');
-  $('chestResult').textContent='';
-  document.querySelectorAll('.chest').forEach(c=>{c.classList.remove('opened');c.disabled=false;c.textContent='🎁';});
-}
+  turboToggle.addEventListener('click', () => {
+    state.turbo = !state.turbo;
+    turboToggle.classList.toggle('active', state.turbo);
+    save();
+  });
 
-// ===== ACHIEVEMENTS + STATS =====
-function showAchievements(){
-  const a=$('achContent');
-  a.innerHTML=Object.entries(ACH).map(([id,d])=>{
-    const u=S.achievements[id];
-    return `<div class="ach-item ${u?'unlocked':'locked'}"><div class="ach-icon">${d.icon}</div><div class="ach-info"><div class="ach-name">${d.name}</div><div class="ach-desc">${d.desc}</div></div></div>`;
-  }).join('');
-  const sc=$('statsContent');
-  sc.innerHTML=`
-    <div>Спинов: <b>${S.slots.stats.spins}</b></div>
-    <div>Побед в слотах: <b>${S.slots.stats.wins}</b></div>
-    <div>Макс выигрыш: <b>${S.slots.stats.biggestWin}</b></div>
-    <div>Всего выиграно: <b>${S.slots.stats.totalWon}</b></div>
-    <div>Джекпотов: <b>${S.slots.stats.jackpots}</b></div>
-    <div>Фри-спинов: <b>${S.slots.stats.freeSpinsWon}</b></div>
-    <div>Колёс: <b>${S.slots.stats.wheels}</b></div>
-    <div>Каскадов: <b>${S.slots.stats.cascades}</b></div>
-    <div>Рулетка: <b>${S.roulette.wins}</b></div>
-    <div>Блэкджек: <b>${S.blackjack.wins}</b></div>
-    <div>Покер: <b>${S.poker.wins}</b></div>
-    <div>Дурак: <b>${S.durak.playerWins}</b></div>
-    <div>Крэпс: <b>${S.craps.wins}</b></div>
-  `;
-  $('statsModal').classList.remove('hidden');
-}
+  resetStatsBtn.addEventListener('click', () => {
+    state.spins = 0; state.totalBet = 0; state.totalWin = 0; state.maxWin = 0;
+    updateStats(); save();
+    resetStatsBtn.textContent = 'Статистика сброшена ✓';
+    setTimeout(() => { resetStatsBtn.textContent = 'Сбросить статистику'; }, 1500);
+  });
 
-// ===== DOWNLOAD SW =====
-function downloadSw(){
-  const blob=new Blob([SW_CODE],{type:'application/javascript'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download='sw.js';
-  document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-  toast('sw.js скачан! Положи рядом с HTML','💾');
-}
+  /* ============================================================
+     ОБРАБОТЧИКИ
+     ============================================================ */
+  spinBtn.addEventListener('click', doSpin);
 
-// ===== INIT =====
-function init(){
+  betMinus.addEventListener('click', () => {
+    if (spinning) return;
+    if (state.betIndex > 0){ state.betIndex--; updateBet(); updateControls(); save(); }
+  });
+
+  betPlus.addEventListener('click', () => {
+    if (spinning) return;
+    if (state.betIndex < BET_STEPS.length - 1){ state.betIndex++; updateBet(); updateControls(); save(); }
+  });
+
+  maxBtn.addEventListener('click', () => {
+    if (spinning) return;
+    let idx = 0;
+    for (let k = 0; k < BET_STEPS.length; k++){
+      if (BET_STEPS[k] <= state.balance) idx = k;
+    }
+    state.betIndex = idx;
+    updateBet(); updateControls(); save();
+  });
+
+  addBtn.addEventListener('click', () => {
+    initAudio();
+    soundClick();
+    state.balance += 1000;
+    setBalance(state.balance);
+    updateControls();
+    updateStats();
+    save();
+    vibrate(15);
+  });
+
+  banner.addEventListener('click', () => {
+    banner.classList.remove('show', 'big', 'mega', 'jackpot', 'dim');
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!settingsModal.hidden) return;
+    if (e.code === 'Space' || e.code === 'Enter'){
+      if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
+      e.preventDefault();
+      doSpin();
+    }
+  });
+
+  window.addEventListener('resize', () => { updateCellSizes(); });
+
+  /* ============================================================
+     СТАРТ
+     ============================================================ */
   load();
-  document.body.className='theme-'+S.theme;
-  if(S.theme==='newyear')buildSnow();
-  [0,1,2,3,4].forEach(i=>{
-    const c=[];
-    for(let r=0;r<3;r++)c.push(rndSym());
-    $('strip'+i).innerHTML=c.map(s=>symHTML(s)).join('');
-  });
-  buildRouletteBoard();
-  buildCrapsBoard();
-  renderPoker();
-  renderDurak();
-  updateUI();
-  updateOfflineStatus();
+  buildReels();
+  buildBulbs();
+  buildPaytable();
+  updateBet();
+  updateStats();
+  updateJackpot();
+  balEl.textContent = state.balance;
+  shownBalance = state.balance;
+  updateCellSizes();
 
-  // header
-  $('addBtn').onclick=()=>{S.balance+=1000;save();updateUI();toast('+1000 фишек','💰');beep(1000,0.1,'sine',0.08);};
-  $('themeBtn').onclick=cycleTheme;
-  $('achBtn').onclick=showAchievements;
-  $('soundBtn').onclick=()=>{S.soundOn=!S.soundOn;save();updateUI();};
-  $('musicBtn').onclick=toggleMusic;
-  $('settingsBtn').onclick=()=>{updateSettingsModal();$('settingsModal').classList.remove('hidden');};
-  $('installBtn').onclick=async()=>{
-    if(!deferredPrompt)return;
-    deferredPrompt.prompt();
-    const r=await deferredPrompt.userChoice;
-    if(r.outcome==='accepted')toast('Установлено!','🎉');
-    deferredPrompt=null;
-    $('installBtn').style.display='none';
-  };
+  soundToggle.textContent = state.soundOn ? '🔊 Звук вкл' : '🔇 Звук выкл';
+  soundToggle.classList.toggle('active', state.soundOn);
+  turboToggle.classList.toggle('active', state.turbo);
 
-  // nav
-  document.querySelectorAll('.nav-btn').forEach(b=>{
-    b.onclick=()=>{
-      S.currentGame=b.dataset.game;
-      document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x.dataset.game===S.currentGame));
-      document.querySelectorAll('.game').forEach(g=>g.classList.toggle('hidden',g.id!=='game-'+S.currentGame));
-      updateUI();
-    };
-  });
+  updateControls();
+  updateAutoButtons();
 
-  // slots
-  document.querySelectorAll('[data-bet]').forEach(b=>{
-    if(b.closest('.roulette-board')||b.classList.contains('outside-bet'))return;
-    b.onclick=()=>{if(S.slots.inFreeSpins)return;S.slots.bet=parseInt(b.dataset.bet);save();updateUI();};
-  });
-  $('spinBtn').onclick=spinSlots;
-  $('autoBtn').onclick=()=>{
-    S.slots.autoSpin=!S.slots.autoSpin;
-    if(S.slots.autoSpin&&!S.slots.spinning)spinSlots();
-    updateUI();
-  };
-
-  // roulette
-  document.querySelectorAll('[data-chip]').forEach(b=>{
-    b.onclick=()=>{S.roulette.chip=parseInt(b.dataset.chip);updateUI();};
-  });
-  $('spinRouletteBtn').onclick=spinRoulette;
-  $('clearBetsBtn').onclick=clearRouletteBets;
-
-  // blackjack
-  document.querySelectorAll('[data-bjbet]').forEach(b=>{
-    b.onclick=()=>{if(S.blackjack.phase==='playing')return;S.blackjack.bet=parseInt(b.dataset.bjbet);save();updateUI();};
-  });
-  $('dealBtn').onclick=dealBJ;
-  $('hitBtn').onclick=bjHit;
-  $('standBtn').onclick=bjStand;
-  $('doubleBtn').onclick=bjDouble;
-
-  // poker
-  document.querySelectorAll('[data-poker-bots]').forEach(b=>{
-    b.onclick=()=>setPokerBotCount(parseInt(b.dataset.pokerBots));
-  });
-  $('dealPokerBtn').onclick=startPokerHand;
-  $('foldBtn').onclick=()=>{if(S.poker.waitingForHuman){S.poker.waitingForHuman=false;applyPokerAction(0,'fold',0);}};
-  $('callBtn').onclick=()=>{
-    if(!S.poker.waitingForHuman)return;
-    const toCall=S.poker.currentBet-S.poker.players[0].bet;
-    S.poker.waitingForHuman=false;
-    applyPokerAction(0,toCall===0?'check':'call',0);
-  };
-  $('raiseBtn').onclick=()=>{
-    if(!S.poker.waitingForHuman)return;
-    S.poker.waitingForHuman=false;
-    applyPokerAction(0,'raise',S.poker.minRaise);
-  };
-
-  // durak
-  $('durakStartBtn').onclick=startDurak;
-
-  // craps
-  document.querySelectorAll('[data-craps-chip]').forEach(b=>{
-    b.onclick=()=>{S.craps.chip=parseInt(b.dataset.crapsChip);updateUI();};
-  });
-  $('rollCrapsBtn').onclick=rollCraps;
-  $('clearCrapsBtn').onclick=clearCrapsBets;
-
-  // wheel
-  $('spinWheelBtn').onclick=spinWheel;
-
-  // gamble
-  $('gambleRed').onclick=()=>gamblePick('red');
-  $('gambleBlack').onclick=()=>gamblePick('black');
-  $('gambleCollect').onclick=collectGamble;
-
-  // minigame
-  $('closeMinigameBtn').onclick=()=>{$('minigameModal').classList.add('hidden');S.slots.autoSpinPaused=false;};
-  document.querySelectorAll('.chest').forEach(c=>{
-    c.onclick=()=>{
-      if(c.classList.contains('opened'))return;
-      document.querySelectorAll('.chest').forEach(x=>{x.classList.add('opened');x.disabled=true;});
-      const reward=[50,100,200,500,1000][rnd(5)];
-      S.balance+=reward;
-      $('chestResult').textContent=`🎉 +${reward} фишек!`;
-      unlockAch('luckyChest');winSound(1);save();updateUI();
-    };
-  });
-
-  // settings
-  $('resetBtn').onclick=resetProgress;
-  $('downloadSwBtn').onclick=downloadSw;
-  document.querySelectorAll('[data-anim-speed]').forEach(b=>{
-    b.onclick=()=>{S.animSpeed=b.dataset.animSpeed;save();updateSettingsModal();};
-  });
-  document.querySelectorAll('[data-close]').forEach(b=>{
-    b.onclick=()=>$(b.dataset.close).classList.add('hidden');
-  });
-
-  checkDailyBonus();
-}
-
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
-else init();
+  if (document.fonts && document.fonts.ready){
+    document.fonts.ready.then(() => updateCellSizes());
+  }
+})();
 </script>
 </body>
 </html>
